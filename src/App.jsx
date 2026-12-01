@@ -1,8 +1,13 @@
+import NavBar from "./components/NavBar";
+import HeroSection from "./components/HeroSection";
+import FlowerBackground from "./components/FlowerBackground";
+
 function App() {
   return (
-    <section>
-      <h1 className="text-3xl font-bold text-blue-500">My First React App on Vite</h1>
-    </section>
+    <>
+      <NavBar />
+      <HeroSection />
+    </>
   )
 }
 
