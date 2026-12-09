@@ -35,15 +35,37 @@ body {
   font-family: var(--font-body);
 }
 
-/* พื้นหลังไล่สีพาสเทลของทั้งหน้า: ครีม → ชมพู → ฟ้า → ครีม → ชมพู → ฟ้า */
-@utility bg-page {
+/* พื้นหลังแต่ละ section: สีล่างสุดของ section หนึ่ง = สีบนสุดของ section ถัดไป
+   รอยต่อจึงไล่สีกันเนียน ไม่ว่า section จะสูงเท่าไหร่ */
+@utility bg-mood {
+  /* ครีม (ต่อจาก Hero) → ชมพู */
+  background-image: linear-gradient(to bottom, var(--color-cream), var(--color-blush));
+}
+@utility bg-break {
+  /* ชมพู → ฟ้า → ครีม */
   background-image: linear-gradient(
     to bottom,
-    var(--color-cream) 0%,
-    var(--color-blush) 14%,
-    var(--color-sky) 30%,
-    var(--color-butter-light) 52%,
-    var(--color-blush) 74%,
+    var(--color-blush) 0%,
+    var(--color-sky) 35%,
+    var(--color-sky) 75%,
+    var(--color-butter-light) 100%
+  );
+}
+@utility bg-articles {
+  /* ครีม → ชมพู */
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-butter-light) 0%,
+    var(--color-butter-light) 75%,
+    var(--color-blush) 100%
+  );
+}
+@utility bg-stories {
+  /* ชมพู → ฟ้า (ต่อกับ Footer) */
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-blush) 0%,
+    var(--color-blush) 55%,
     var(--color-sky) 100%
   );
 }

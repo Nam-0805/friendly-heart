@@ -11,11 +11,21 @@ function App() {
     <>
       <NavBar />
       <HeroSection />
-      <main className="bg-page">
-        <MoodSection />
-        <BreakSection />
-        <ArticleSection />
-        <GoodStoriesSection />
+      {/* แต่ละ section ห่อด้วย div พื้นหลังเต็มความกว้างจอ
+          (ตัว section เองกว้างแค่ max-w-6xl จึงใส่พื้นหลังตรงนั้นไม่ได้) */}
+      <main>
+        <div className="bg-mood">
+          <MoodSection />
+        </div>
+        <div className="bg-break">
+          <BreakSection />
+        </div>
+        <div className="bg-articles">
+          <ArticleSection />
+        </div>
+        <div className="bg-stories">
+          <GoodStoriesSection />
+        </div>
       </main>
       <Footer />
     </>
