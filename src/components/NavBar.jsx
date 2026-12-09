@@ -17,7 +17,10 @@ function NavBar() {
         {/* ซ้าย: โลโก้ */}
         <a href="/" className="flex shrink-0 items-center gap-2">
           <img src={logo} alt="" className="h-10 w-auto" />
-          <span className="font-hand text-2xl font-bold text-rose">Friendly Heart</span>
+          {/* จอเล็กซ่อนชื่อ (แต่โปรแกรมอ่านหน้าจอยังอ่านได้) ไม่ให้แถบเมนูล้นจอ */}
+          <span className="sr-only font-hand text-2xl font-bold text-rose sm:not-sr-only">
+            Friendly Heart
+          </span>
         </a>
 
         {/* กลาง: เมนู (ซ่อนบนจอเล็ก) */}
