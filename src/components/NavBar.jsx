@@ -1,40 +1,63 @@
+import { Search } from "lucide-react";
 import logo from "../assets/logo-icon.png";
+
+// ข้อมูลเมนู (ตอนนี้กำหนด active ไว้ตายตัวก่อน เพราะยังไม่มี logic)
+const menus = [
+  { label: "หน้าแรก", href: "#", active: true },
+  { label: "บทความ", href: "#articles" },
+  { label: "สวนเรื่องดี ๆ", href: "#stories" },
+  { label: "พักใจ", href: "#breathe" },
+  { label: "เกี่ยวกับเรา", href: "#about" },
+];
 
 function NavBar() {
   return (
-    <nav className="absolute inset-x-0 top-0 z-20">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 md:px-10 md:py-7">
-        {/* โลโก้ */}
-        <a href="/" className="flex items-center gap-3">
-          <img src={logo} alt="Friendly Heart" className="h-11 w-auto md:h-14 lg:h-16" />
-          <span className="hidden font-hand text-2xl font-bold text-rose sm:inline md:text-3xl">
-            Friendly Heart
-          </span>
+    <header className="sticky top-0 z-30 border-b border-cocoa/10 bg-paper/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
+        {/* ซ้าย: โลโก้ */}
+        <a href="/" className="flex shrink-0 items-center gap-2">
+          <img src={logo} alt="" className="h-10 w-auto" />
+          <span className="font-hand text-2xl font-bold text-rose">Friendly Heart</span>
         </a>
 
-        {/* เมนู + ปุ่ม */}
-        <div className="flex items-center gap-2 md:gap-3">
-          <a href="#articles" className="hidden px-4 py-3 text-lg hover:text-rose lg:block">
-            บทความ
-          </a>
-          <a href="#about" className="hidden px-4 py-3 text-lg hover:text-rose lg:block">
-            เกี่ยวกับ Friendly Heart
-          </a>
-          <a
-            href="#login"
-            className="rounded-full border border-cocoa/35 bg-white/60 px-4 py-2 text-sm hover:bg-white md:px-7 md:py-3 md:text-lg"
+        {/* กลาง: เมนู (ซ่อนบนจอเล็ก) */}
+        <nav className="hidden h-full items-center gap-1 lg:flex">
+          {menus.map((menu) => (
+            <a
+              key={menu.label}
+              href={menu.href}
+              className={`flex h-full items-center border-b-2 px-3 text-sm transition ${
+                menu.active
+                  ? "border-sage-dark font-bold text-cocoa"
+                  : "border-transparent text-cocoa-soft hover:text-cocoa"
+              }`}
+            >
+              {menu.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* ขวา: ค้นหา + ปุ่ม */}
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            aria-label="ค้นหา"
+            className="rounded-full p-2 hover:bg-cocoa/5"
           >
-            Log in
+            <Search className="size-5" />
+          </button>
+          <a href="#login" className="hidden px-3 py-2 text-sm hover:text-rose sm:block">
+            เข้าสู่ระบบ
           </a>
           <a
             href="#signup"
-            className="rounded-full bg-sage px-4 py-2 text-sm font-semibold hover:bg-sage-dark md:px-7 md:py-3 md:text-lg"
+            className="rounded-full bg-sage px-5 py-2.5 text-sm font-semibold hover:bg-sage-dark"
           >
-            Sign up
+            สมัครสมาชิก
           </a>
         </div>
       </div>
-    </nav>
+    </header>
   );
 }
 
