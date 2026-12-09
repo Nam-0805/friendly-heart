@@ -7,9 +7,11 @@ function App() {
     <>
       <NavBar />
       <HeroSection />
-      <ArticleSection />
+      <main className="bg-page">
+        <ArticleSection />
+      </main>
     </>
-  )
+  );
 }
 
-export default App
+export default App;

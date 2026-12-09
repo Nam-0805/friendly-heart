@@ -35,6 +35,19 @@ body {
   font-family: var(--font-body);
 }
 
+/* พื้นหลังไล่สีพาสเทลของทั้งหน้า: ครีม → ชมพู → ฟ้า → ครีม → ชมพู → ฟ้า */
+@utility bg-page {
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-cream) 0%,
+    var(--color-blush) 14%,
+    var(--color-sky) 30%,
+    var(--color-butter-light) 52%,
+    var(--color-blush) 74%,
+    var(--color-sky) 100%
+  );
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Inter Variable', sans-serif;
