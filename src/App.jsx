@@ -3,6 +3,7 @@ import HeroSection from "./components/HeroSection";
 import MoodSection from "./components/MoodSection";
 import BreakSection from "./components/BreakSection";
 import ArticleSection from "./components/ArticleSection";
+import GoodStoriesSection from "./components/GoodStoriesSection";
 
 function App() {
   return (
@@ -13,6 +14,7 @@ function App() {
         <MoodSection />
         <BreakSection />
         <ArticleSection />
+        <GoodStoriesSection />
       </main>
     </>
   );
