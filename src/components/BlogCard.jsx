@@ -5,7 +5,7 @@ function BlogCard({ image, category, title, description, author, date, coverColo
   const [saved, setSaved] = useState(false);
 
   return (
-    <article className="flex flex-col overflow-hidden rounded-3xl border border-cocoa/10 bg-white transition hover:shadow-md motion-safe:hover:-translate-y-1">
+    <article className="flex w-full max-w-md flex-col overflow-hidden md:max-w-none rounded-3xl border border-cocoa/10 bg-white transition hover:shadow-md motion-safe:hover:-translate-y-1">
       {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล */}
       <a href="#" className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}>
         {image ? (
