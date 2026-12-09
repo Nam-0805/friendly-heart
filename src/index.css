@@ -18,6 +18,15 @@
 
   --font-hand: "Mali", cursive;
   --font-body: "IBM Plex Sans Thai", sans-serif;
+
+  --color-ink: #4A3F38;
+  --color-ink-soft: #6E6058;
+  --color-sage-light: #DDEBCB;
+  --color-leaf: #4C6A34;
+  --color-heart: #D98C9A;
+  --color-heart-fill: #F4A9B5;
+  --color-sky: #E7F1FB;
+  --color-butter-light: #FFFCEB;
 }
 
 body {

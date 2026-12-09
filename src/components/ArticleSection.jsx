@@ -1,80 +1,60 @@
-import { BookHeart, Coffee, Flower2, Clock, Heart, ChevronRight } from "lucide-react";
+import { useState } from "react";
+import BlogCard from "./BlogCard";
+import { blogPosts } from "../data/blogPosts";
 
-// ข้อมูลบทความ: การ์ดแต่ละใบต่างกันแค่ตรงนี้
-const articles = [
-  {
-    id: 1,
-    title: "วันที่เราใจดีกับตัวเอง",
-    category: "รักตัวเอง",
-    readTime: 5,
-    icon: BookHeart,
-    bg: "bg-blush",
-  },
-  {
-    id: 2,
-    title: "ไม่เป็นไร ถ้าวันนี้ยังไม่เก่ง",
-    category: "เยียวยาหัวใจ",
-    readTime: 7,
-    icon: Coffee,
-    bg: "bg-sage/40",
-  },
-  {
-    id: 3,
-    title: "ค่อย ๆ เติบโตในแบบของเรา",
-    category: "กำลังใจ",
-    readTime: 6,
-    icon: Flower2,
-    bg: "bg-butter/60",
-  },
-];
+// สีปกวนไปเรื่อย ๆ: เหลือง ชมพู เขียว ครีม
+const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-[#F3E6D6]"];
 
 function ArticleSection() {
+  const [selected, setSelected] = useState("ทั้งหมด");
+
+  // ดึงชื่อหมวดจากข้อมูล ไม่ให้ซ้ำ แล้วใส่ "ทั้งหมด" ไว้หน้าสุด
+  const categories = ["ทั้งหมด", ...new Set(blogPosts.map((post) => post.category))];
+
+  const shownPosts =
+    selected === "ทั้งหมด" ? blogPosts : blogPosts.filter((post) => post.category === selected);
+
   return (
     <section id="articles" className="mx-auto max-w-6xl px-6 py-20">
-      {/* ส่วนหัว */}
-      <div className="mb-8 flex items-end justify-between gap-4">
-        <div>
-          <h2 className="font-hand text-4xl font-bold">บทความ</h2>
-          <p className="mt-2 text-cocoa-soft">มาค่อยๆลองอ่านอย่างช้า ๆ กัน</p>
-        </div>
-        <a
-          href="#"
-          className="flex shrink-0 items-center gap-1 font-semibold text-sage-dark underline underline-offset-4 hover:text-cocoa"
-        >
-          ดูทั้งหมด <ChevronRight className="size-4" />
-        </a>
+      <h2 className="font-hand text-4xl font-bold">บทความ</h2>
+      <p className="mt-2 text-cocoa-soft">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
+
+      {/* ปุ่มกรองหมวด */}
+      <div role="group" aria-label="กรองตามหมวดหมู่" className="mt-8 flex flex-wrap gap-2">
+        {categories.map((category) => {
+          const isActive = category === selected;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setSelected(category)}
+              aria-pressed={isActive}
+              className={`min-h-11 rounded-full border px-5 text-sm transition ${
+                isActive
+                  ? "border-cocoa bg-cocoa text-white"
+                  : "border-cocoa/15 bg-white text-cocoa hover:bg-cocoa/5"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
       </div>
 
       {/* การ์ด */}
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {articles.map((article) => {
-          const Icon = article.icon;
-          return (
-            <article
-              key={article.id}
-              className="overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-            >
-              {/* ภาพประกอบ */}
-              <div className={`flex h-44 items-center justify-center ${article.bg}`}>
-                <Icon className="size-16 text-cocoa-soft" strokeWidth={1.2} />
-              </div>
-
-              {/* เนื้อหา */}
-              <div className="p-6">
-                <span className="rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
-                  {article.category}
-                </span>
-                <h3 className="mt-4 font-hand text-xl font-semibold">{article.title}</h3>
-                <div className="mt-4 flex items-center justify-between text-sm text-cocoa-soft">
-                  <span className="flex items-center gap-1">
-                    <Clock className="size-4" /> อ่าน {article.readTime} นาที
-                  </span>
-                  <Heart className="size-5 text-rose" />
-                </div>
-              </div>
-            </article>
-          );
-        })}
+      <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {shownPosts.map((post, index) => (
+          <BlogCard
+            key={post.id}
+            image={post.image}
+            category={post.category}
+            title={post.title}
+            description={post.description}
+            author={post.author}
+            date={post.date}
+            coverColor={coverColors[index % coverColors.length]}
+          />
+        ))}
       </div>
     </section>
   );
