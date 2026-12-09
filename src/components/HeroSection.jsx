@@ -1,13 +1,10 @@
-import { useState } from "react";
-import { ArrowRight, RotateCcw } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import FlowerBackground from "./FlowerBackground";
 
 function HeroSection() {
-  const [bloomKey, setBloomKey] = useState(0);
-
   return (
     <section className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden bg-cream px-6 py-20 text-center">
-      <FlowerBackground key={bloomKey} />
+      <FlowerBackground />
 
       {/* ข้อความ */}
       <div className="relative z-10 flex flex-col items-center gap-5 [text-shadow:0_1px_14px_rgba(255,246,220,.95)]">
@@ -41,16 +38,6 @@ function HeroSection() {
           </a>
         </div>
       </div>
-
-      {/* ปุ่มให้ดอกไม้บานอีกครั้ง */}
-      <button
-        type="button"
-        onClick={() => setBloomKey(bloomKey + 1)}
-        aria-label="ให้ดอกไม้บานอีกครั้ง"
-        className="absolute right-4 bottom-4 z-10 flex size-10 items-center justify-center rounded-full border border-cocoa/20 bg-white/80 hover:bg-white md:right-8 md:bottom-8"
-      >
-        <RotateCcw className="size-4" />
-      </button>
     </section>
   );
 }

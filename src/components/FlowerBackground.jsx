@@ -11,6 +11,8 @@ const FLOWER_TYPES = [
 const TOTAL_WEIGHT = FLOWER_TYPES.reduce((sum, type) => sum + type.weight, 0);
 const BG_COLOR = "#FFF6DC";
 const BLOOM_TIME = 0.9; // วินาทีที่ดอกแต่ละดอกใช้บาน
+const CLOSE_TIME = 0.7; // วินาทีที่ดอกใช้หุบ
+const REST_TIME = 0.4; // วินาทีที่หุบค้างไว้ก่อนบานใหม่
 
 const rand = (min, max) => min + Math.random() * (max - min);
 const pickFrom = (list) => list[Math.floor(Math.random() * list.length)];
@@ -29,6 +31,29 @@ function easeOutBack(t) {
   return 1 + 2.6 * Math.pow(t - 1, 3) + 1.6 * Math.pow(t - 1, 2);
 }
 
+// ขนาดดอก ณ เวลาหนึ่ง: บานครั้งแรก แล้ววนหุบ-บานใหม่ไปเรื่อย ๆ
+function flowerGrow(flower, time) {
+  const sinceBorn = time - flower.born;
+  if (sinceBorn < 0) return 0;
+  if (sinceBorn < BLOOM_TIME) return easeOutBack(sinceBorn / BLOOM_TIME);
+
+  const sinceLoop = time - flower.loopStart;
+  if (sinceLoop < 0) return 1;
+
+  // เวลาในรอบปัจจุบัน (% คือเศษจากการหาร ทำให้วนซ้ำ)
+  const p = sinceLoop % flower.period;
+  if (p < CLOSE_TIME) return 1 - Math.pow(p / CLOSE_TIME, 2); // กำลังหุบ
+  if (p < CLOSE_TIME + REST_TIME) return 0; // หุบอยู่
+  const opening = p - CLOSE_TIME - REST_TIME;
+  if (opening < BLOOM_TIME) return easeOutBack(opening / BLOOM_TIME); // บานใหม่
+  return 1; // บานเต็ม
+}
+
+// ลมพัด: คลื่นเคลื่อนจากซ้ายไปขวา ดอกที่อยู่ใกล้กันจะเอนไปพร้อม ๆ กัน
+function windOffset(flower, time) {
+  return Math.sin(time * 1.3 - flower.x * 0.008 + flower.swayPhase * 0.3) * flower.size * 0.3;
+}
+
 // สุ่มตำแหน่งดอกไม้ ดอกที่อยู่ใกล้กลางจอจะบานก่อน
 function createFlowers(width, height, density, bloomSeconds) {
   const cx = width / 2;
@@ -43,6 +68,8 @@ function createFlowers(width, height, density, bloomSeconds) {
     const dist = Math.sqrt(Math.random()) * maxR;
     const type = pickType();
     const size = baseSize * rand(0.6, 1.4) * (type.count === 0 ? 0.45 : 1);
+    const born = Math.pow(dist / maxR, 1.25) * bloomSeconds + rand(0, 0.5);
+    const period = rand(9, 16); // แต่ละดอกวนรอบยาวไม่เท่ากัน จะได้ไม่หุบพร้อมกัน
 
     flowers.push({
       x: cx + Math.cos(angle) * dist,
@@ -52,7 +79,9 @@ function createFlowers(width, height, density, bloomSeconds) {
       color: pickFrom(type.petals),
       rotation: Math.random() * Math.PI * 2,
       swayPhase: Math.random() * Math.PI * 2,
-      born: Math.pow(dist / maxR, 1.25) * bloomSeconds + rand(0, 0.5),
+      born,
+      period,
+      loopStart: born + BLOOM_TIME + rand(4, period),
       blades: [0, 1, 2].map(() => ({ angle: rand(-0.6, 0.6), length: size * rand(1.4, 2.6) })),
     });
   }
@@ -60,30 +89,31 @@ function createFlowers(width, height, density, bloomSeconds) {
   return flowers.sort((a, b) => a.y - b.y);
 }
 
-function drawGrass(ctx, flower, grow) {
+// โคนหญ้าอยู่กับที่ ส่วนปลายเอนตามลม
+function drawGrass(ctx, flower, grow, wind) {
   const baseY = flower.y + flower.size * 0.6;
   for (const blade of flower.blades) {
     const len = blade.length * grow;
     ctx.beginPath();
     ctx.moveTo(flower.x, baseY);
     ctx.quadraticCurveTo(
-      flower.x + Math.sin(blade.angle) * len * 0.3,
+      flower.x + Math.sin(blade.angle) * len * 0.3 + wind * 0.4,
       baseY - len * 0.5,
-      flower.x + Math.sin(blade.angle) * len,
+      flower.x + Math.sin(blade.angle) * len + wind,
       baseY - len * Math.cos(blade.angle)
     );
     ctx.stroke();
   }
 }
 
-function drawFlower(ctx, flower, grow, time) {
+function drawFlower(ctx, flower, grow, time, wind) {
   const { type } = flower;
   const r = flower.size * grow;
-  const sway = Math.sin(time * 1.2 + flower.swayPhase) * 0.06;
+  const spin = Math.sin(time * 0.5 + flower.swayPhase) * 0.15; // หมุนช้า ๆ
 
   ctx.save();
-  ctx.translate(flower.x, flower.y);
-  ctx.rotate(flower.rotation + sway);
+  ctx.translate(flower.x + wind, flower.y);
+  ctx.rotate(flower.rotation + spin);
   ctx.fillStyle = flower.color;
 
   if (type.count > 0) {
@@ -121,15 +151,16 @@ function drawScene(ctx, flowers, width, height, time) {
   ctx.strokeStyle = "rgba(150,185,120,.7)";
   ctx.lineWidth = 1.2;
   ctx.lineCap = "round";
+  // (หญ้าโตครั้งเดียวแล้วอยู่ตลอด มีแค่ดอกที่วนหุบ-บาน)
   for (const f of flowers) {
     const grow = Math.min(1, Math.max(0, (time - f.born + 0.3) / BLOOM_TIME));
-    if (grow > 0) drawGrass(ctx, f, grow);
+    if (grow > 0) drawGrass(ctx, f, grow, windOffset(f, time));
   }
 
   // ชั้นที่ 2: ดอกไม้
   for (const f of flowers) {
-    const t = Math.min(1, Math.max(0, (time - f.born) / BLOOM_TIME));
-    if (t > 0) drawFlower(ctx, f, easeOutBack(t), time);
+    const grow = flowerGrow(f, time);
+    if (grow > 0) drawFlower(ctx, f, grow, time, windOffset(f, time));
   }
 
   // ไล่สีครีมด้านบน ให้อ่านตัวหนังสือง่าย
