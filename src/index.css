@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
 
 @theme {
   --color-cream: #FFF6DC;
@@ -13,10 +18,186 @@
 
   --font-hand: "Mali", cursive;
   --font-body: "IBM Plex Sans Thai", sans-serif;
+
+  --color-ink: #4A3F38;
+  --color-ink-soft: #6E6058;
+  --color-sage-light: #DDEBCB;
+  --color-leaf: #4C6A34;
+  --color-heart: #D98C9A;
+  --color-heart-fill: #F4A9B5;
+  --color-sky: #E7F1FB;
+  --color-butter-light: #FFFCEB;
 }
 
 body {
   background-color: var(--color-paper);
   color: var(--color-cocoa);
   font-family: var(--font-body);
+}
+
+/* กรอบบอกตำแหน่งตอนใช้คีย์บอร์ด (กด Tab): สีเขียวเข้ม เห็นชัดบนทุกพื้นหลัง
+   (รายการในเมนู Dropdown ไม่ต้องมีกรอบ เพราะมีสีพื้นบอกอยู่แล้ว) */
+:focus-visible:not([role="menuitem"], [role="option"]) {
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 2px;
+}
+
+/* พื้นหลังแต่ละ section: สีล่างสุดของ section หนึ่ง = สีบนสุดของ section ถัดไป
+   รอยต่อจึงไล่สีกันเนียน ไม่ว่า section จะสูงเท่าไหร่ */
+@utility bg-mood {
+  /* ครีม (ต่อจาก Hero) → ชมพู */
+  background-image: linear-gradient(to bottom, var(--color-cream), var(--color-blush));
+}
+@utility bg-break {
+  /* ชมพู → ฟ้า → ครีม */
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-blush) 0%,
+    var(--color-sky) 35%,
+    var(--color-sky) 75%,
+    var(--color-butter-light) 100%
+  );
+}
+@utility bg-articles {
+  /* ครีม → ชมพู */
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-butter-light) 0%,
+    var(--color-butter-light) 75%,
+    var(--color-blush) 100%
+  );
+}
+@utility bg-stories {
+  /* ชมพู → ฟ้า (ต่อกับ Footer) */
+  background-image: linear-gradient(
+    to bottom,
+    var(--color-blush) 0%,
+    var(--color-blush) 55%,
+    var(--color-sky) 100%
+  );
+}
+
+@theme inline {
+  --font-heading: var(--font-sans);
+  --font-sans: 'Inter Variable', sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* สีของ component จาก shadcn (Select, Dropdown) ปรับให้เข้ากับชุดสีของเว็บ */
+:root {
+  --background: #FAF6EF;
+  --foreground: #3B2E26;
+  --card: oklch(1 0 0);
+  --card-foreground: #3B2E26;
+  --popover: #FFFFFF;
+  --popover-foreground: #3B2E26;
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: #6A5A4E;
+  --accent: #DDEBCB;
+  --accent-foreground: #3B2E26;
+  --destructive: oklch(0.577 0.245 27.325);
+  --border: rgb(59 46 38 / 0.15);
+  --input: rgb(59 46 38 / 0.15);
+  --ring: #4C6A34;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
 }

@@ -1,0 +1,56 @@
+import { useState } from "react";
+import { ArrowRight } from "lucide-react";
+import MoodFace from "./MoodFace";
+import { moods } from "../data/moods";
+
+function MoodSection() {
+  const [selectedId, setSelectedId] = useState(null);
+  const selectedMood = moods.find((mood) => mood.id === selectedId);
+
+  return (
+    <section id="mood" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 text-center">
+      <h2 className="font-hand text-3xl font-bold md:text-4xl">วันนี้ใจเป็นยังไงบ้าง?</h2>
+      <p className="mt-3 text-sm text-cocoa-soft md:text-base">
+        เลือกได้เลยไม่ต้องคิดนาน แล้วเราจะชวนทำสิ่งที่ช่วยได้ · ไม่มีการบันทึกคำตอบของคุณ
+      </p>
+
+      {/* การ์ดอารมณ์ */}
+      <div className="mx-auto mt-10 grid max-w-4xl grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
+        {moods.map((mood) => {
+          const isSelected = mood.id === selectedId;
+          return (
+            <button
+              key={mood.id}
+              type="button"
+              onClick={() => setSelectedId(isSelected ? null : mood.id)}
+              aria-pressed={isSelected}
+              className={`flex flex-col items-center gap-3 rounded-3xl border bg-white/60 px-2 py-6 transition hover:-translate-y-1 hover:bg-white ${
+                isSelected ? "border-sage-dark bg-white shadow-md" : "border-transparent shadow-sm"
+              }`}
+            >
+              <MoodFace face={mood.id} colorClass={mood.faceColor} />
+              <span className="font-semibold">{mood.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* ข้อความชวนทำ: แสดงเมื่อเลือกอารมณ์แล้ว */}
+      <div aria-live="polite" className="mx-auto mt-6 max-w-2xl">
+        {selectedMood && (
+          <div className="flex flex-col items-center gap-4 rounded-3xl bg-white/80 p-6 shadow-sm sm:flex-row sm:text-left">
+            <p className="flex-1 leading-relaxed">{selectedMood.message}</p>
+            <a
+              href={selectedMood.link.href}
+              className="flex shrink-0 items-center gap-2 rounded-full bg-sage px-5 py-2.5 text-sm font-semibold hover:bg-sage-dark"
+            >
+              {selectedMood.link.label} <ArrowRight className="size-4" />
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+export default MoodSection;
