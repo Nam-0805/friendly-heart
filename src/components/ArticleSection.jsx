@@ -16,7 +16,7 @@ function ArticleSection() {
     selected === "ทั้งหมด" ? blogPosts : blogPosts.filter((post) => post.category === selected);
 
   return (
-    <section id="articles" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+    <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
       {/* หัวข้อ */}
       <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
       <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>

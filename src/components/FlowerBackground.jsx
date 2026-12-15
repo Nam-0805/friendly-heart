@@ -1,15 +1,7 @@
 import { useEffect, useRef } from "react";
+import { FLOWER_TYPES, TOTAL_WEIGHT } from "./garden/flowerTypes";
 
-// ชนิดดอกไม้: สีกลีบ, สีเกสร, จำนวนกลีบ, ความกว้างกลีบ, โอกาสสุ่มได้
-const FLOWER_TYPES = [
-  { petals: ["#FFD98A", "#FFE2A3", "#FCCB6E"], center: "#B8865E", count: 12, width: 0.42, weight: 34 },
-  { petals: ["#F2B8C1", "#E9A0AE"], center: "#FFF3D6", count: 5, width: 0.9, weight: 22 },
-  { petals: ["#FFFFFF"], center: "#FFD98A", count: 12, width: 0.34, weight: 22 },
-  { petals: ["#C9DDB0", "#B5CF94"], center: "#FFFFFF", count: 6, width: 0.6, weight: 12 },
-  { petals: ["#F6C977"], center: "#B8865E", count: 0, width: 0, weight: 10 }, // ดอกกลมเล็ก
-];
-const TOTAL_WEIGHT = FLOWER_TYPES.reduce((sum, type) => sum + type.weight, 0);
-const BG_COLOR = "#FFF6DC";
+const BG_COLOR = "#FFFCEB";
 const BLOOM_TIME = 0.9; // วินาทีที่ดอกแต่ละดอกใช้บาน
 const CLOSE_TIME = 0.7; // วินาทีที่ดอกใช้หุบ
 const REST_TIME = 0.4; // วินาทีที่หุบค้างไว้ก่อนบานใหม่
@@ -165,8 +157,8 @@ function drawScene(ctx, flowers, width, height, time) {
 
   // ไล่สีครีมด้านบน ให้อ่านตัวหนังสือง่าย
   const fade = ctx.createLinearGradient(0, 0, 0, height * 0.6);
-  fade.addColorStop(0, "rgba(255,246,220,.92)");
-  fade.addColorStop(1, "rgba(255,246,220,0)");
+  fade.addColorStop(0, "rgba(255,252,235,.92)");
+  fade.addColorStop(1, "rgba(255,252,235,0)");
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, width, height * 0.6);
 }

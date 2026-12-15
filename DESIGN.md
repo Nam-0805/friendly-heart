@@ -12,6 +12,8 @@ colors:
   butter: "#FFE29A"
   cream: "#FFF6DC"
   butter-light: "#FFFCEB"
+  petal: "#FFF1F2"
+  peach: "#FFF0E4"
   sky: "#E7F1FB"
   paper: "#FAF6EF"
   cocoa: "#3B2E26"
@@ -110,7 +112,7 @@ components:
 
 **Creative North Star: "The Sunny Garden Path"**
 
-Friendly Heart feels like walking slowly through a warm morning garden. The visit starts in a field of blooming flowers (the animated Hero), then moves through small, quiet stops: a mood check-in, a one-minute breathing corner, gentle articles, and a garden of good stories. Each section is a stop on the path. The background colors shift softly from one to the next like light changing through the day: cream, then blush, sky, butter and blush again. Nothing shouts. Every stop asks for only one small action.
+Friendly Heart feels like walking slowly through a warm morning garden. The visit starts in a field of blooming flowers (the animated Hero), then moves through small, quiet stops: a mood check-in, a one-minute breathing corner, gentle articles, and a garden of good stories. Each section is a stop on the path. The background colors shift softly from one to the next like light changing through the day: butter light, then petal pink, peach, butter light again, petal pink and peach. Nothing shouts. Every stop asks for only one small action.
 
 The look is warm, soft and friendly but still grown-up. Pastel surfaces sit on warm off-white paper. Text is always warm cocoa brown, never pure black. Headings are written in a rounded hand-written Thai font, as if a kind friend wrote them. Long text and controls use a clean, highly readable Thai sans so the page stays calm and easy to scan.
 
@@ -140,11 +142,13 @@ A warm garden palette: sage for growth and action, blush and heart-pink for care
 
 ### Tertiary
 - **Morning Butter** (#FFE29A): sunlight accent. Grounding card (at 50%), selected story-tag chip in the form (at 60%), article cover backgrounds.
-- **Clear Sky** (#E7F1FB): calm. Footer background and middle of the break-section gradient.
+- **Clear Sky** (#E7F1FB): calm. Icon circle of the "ขอบคุณ" story tag; no longer a section background.
 
 ### Neutral
-- **Garden Cream** (#FFF6DC): Hero background and the flower-field canvas.
-- **Butter Light** (#FFFCEB): articles section background.
+- **Garden Cream** (#FFF6DC): warm cream accent (kept as a token; the hero now uses Butter Light).
+- **Butter Light** (#FFFCEB): Hero background and flower-field canvas, start of the mood section, and the articles section.
+- **Petal Mist** (#FFF1F2): pale pink between sections (end of mood, start of break, end of articles, start of stories).
+- **Peach** (#FFF0E4): middle of the break section, end of the stories section, and the Footer background.
 - **Warm Paper** (#FAF6EF): page background and the NavBar (at 90% with blur).
 - **Cocoa** (#3B2E26): all main text and headings. Also used at 10–15% opacity for hairline borders and at 5% for quiet hover backgrounds.
 - **Soft Cocoa** (#6A5A4E): secondary text: subtitles, hints, captions, author/date, counters.
@@ -153,7 +157,7 @@ A warm garden palette: sage for growth and action, blush and heart-pink for care
 ### Named Rules
 **The Warm Ink Rule.** All text is cocoa (#3B2E26) or soft cocoa (#6A5A4E). Never use pure black or cold gray.
 
-**The Changing Light Rule.** Each full-width section uses a vertical gradient whose last color equals the next section's first color (cream → blush → sky → butter-light → blush → sky), so section edges never show a hard line.
+**The Changing Light Rule.** Each full-width section uses a vertical gradient whose last color equals the next section's first color (butter-light → petal → peach → butter-light → petal → peach), so section edges never show a hard line.
 
 **The Sage Means Go Rule.** Sage fill is reserved for the main action and the selected state. Don't use it for decoration.
 
@@ -233,12 +237,13 @@ Soft, round and inviting; never sharp or loud.
 
 ### Navigation
 - **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; text links in soft cocoa in the middle (lg+), with the active link in bold cocoa and a 2px grown-sage underline. Features that do not work yet (search, login, sign up) are disabled quiet text with a butter "เร็ว ๆ นี้" badge, never a sage pill. Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the "coming soon" account item and a "สายด่วนสุขภาพจิต 1323" call link.
-- **Footer:** sky background, full logo, two-column link list, the disclaimer with a shield icon, and the white 1323 hotline card (large bold number).
+- **Footer:** peach background, full logo, two-column link list, the disclaimer with a shield icon, and the white 1323 hotline card (large bold number).
 
 ### Signature Components
 - **Flower Field (Hero):** a canvas of pastel flowers and grass that bloom outward from the center and sway in a gentle wind, with a cream fade at the top so the headline stays readable. Shows a still, fully bloomed field when reduced motion is on.
 - **Breathing Circle:** a sage circle that slowly grows on inhale and shrinks on exhale (4s ease-in-out), with a large countdown in Mali; 5 rounds, about 40 seconds.
 - **Mood Faces:** hand-drawn SVG faces on pastel circles, one per mood (เหนื่อย, กังวล, เหงา, เศร้า, …).
+- **Flower Scatter (section backgrounds):** below the hero, small still flower heads (the hero's flower set, weighted toward pink and white) are scattered behind the content: a full-width band under the mood faces, heaps in the four corners of the break section (bottom corners only on mobile), light columns down both sides of the articles (xl and up), and another band at the end of the stories before the footer. Positions are seeded, so the pattern is the same on every visit. All of it is `aria-hidden` and clipped by the section wrapper.
 
 ## Do's and Don'ts
 
@@ -248,6 +253,7 @@ Soft, round and inviting; never sharp or loud.
 - **Do** write headings and short emotional lines in Mali, and everything people read at length or tap in IBM Plex Sans Thai.
 - **Do** round everything: pills for buttons and chips, 22px for cards, 18px for fields.
 - **Do** chain section gradients so the last color of one section is the first color of the next.
+- **Do** reuse the shared flower set (`src/components/garden/flowerTypes.js`) and `FlowerScatter` for any new flower detail, and keep it still, small and behind content.
 - **Do** keep tap targets at least 44px tall for main buttons and filters, and use `aria-pressed` for toggle chips.
 - **Do** show keyboard focus with the global 2px leaf outline (`:focus-visible`, 2px offset); never remove it with `outline-none`.
 - **Do** mark features that are not built yet as disabled with a "เร็ว ๆ นี้" badge instead of dead links.
