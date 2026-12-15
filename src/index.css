@@ -27,6 +27,8 @@
   --color-heart-fill: #F4A9B5;
   --color-sky: #E7F1FB;
   --color-butter-light: #FFFCEB;
+  --color-petal: #FFF1F2;
+  --color-peach: #FFF0E4;
 }
 
 body {
@@ -45,36 +47,31 @@ body {
 /* พื้นหลังแต่ละ section: สีล่างสุดของ section หนึ่ง = สีบนสุดของ section ถัดไป
    รอยต่อจึงไล่สีกันเนียน ไม่ว่า section จะสูงเท่าไหร่ */
 @utility bg-mood {
-  /* ครีม (ต่อจาก Hero) → ชมพู */
-  background-image: linear-gradient(to bottom, var(--color-cream), var(--color-blush));
+  /* ครีม (ต่อจาก Hero) → ชมพูอ่อน */
+  background-image: linear-gradient(to bottom, var(--color-butter-light) 0%, var(--color-petal) 75%);
 }
 @utility bg-break {
-  /* ชมพู → ฟ้า → ครีม */
+  /* ชมพูอ่อน → พีช → ครีม */
   background-image: linear-gradient(
     to bottom,
-    var(--color-blush) 0%,
-    var(--color-sky) 35%,
-    var(--color-sky) 75%,
+    var(--color-petal) 0%,
+    var(--color-peach) 30%,
+    var(--color-peach) 85%,
     var(--color-butter-light) 100%
   );
 }
 @utility bg-articles {
-  /* ครีม → ชมพู */
+  /* ครีม → ชมพูอ่อน */
   background-image: linear-gradient(
     to bottom,
     var(--color-butter-light) 0%,
-    var(--color-butter-light) 75%,
-    var(--color-blush) 100%
+    var(--color-butter-light) 85%,
+    var(--color-petal) 100%
   );
 }
 @utility bg-stories {
-  /* ชมพู → ฟ้า (ต่อกับ Footer) */
-  background-image: linear-gradient(
-    to bottom,
-    var(--color-blush) 0%,
-    var(--color-blush) 55%,
-    var(--color-sky) 100%
-  );
+  /* ชมพูอ่อน → พีช (ต่อกับ Footer) */
+  background-image: linear-gradient(to bottom, var(--color-petal) 0%, var(--color-petal) 60%, var(--color-peach) 100%);
 }
 
 @theme inline {

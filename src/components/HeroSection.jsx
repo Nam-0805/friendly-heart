@@ -3,11 +3,11 @@ import FlowerBackground from "./FlowerBackground";
 
 function HeroSection() {
   return (
-    <section className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden bg-cream px-6 py-20 text-center">
+    <section className="relative flex min-h-[520px] flex-col items-center justify-center overflow-hidden bg-butter-light px-6 py-20 text-center">
       <FlowerBackground />
 
       {/* ข้อความ */}
-      <div className="relative z-10 flex flex-col items-center gap-5 [text-shadow:0_1px_14px_rgba(255,246,220,.95)]">
+      <div className="relative z-10 flex flex-col items-center gap-5 [text-shadow:0_1px_14px_rgba(255,252,235,.95)]">
         <p className="font-hand text-sm text-cocoa-soft md:text-base">
           พื้นที่พักใจ · a soft place for your feelings
         </p>

@@ -10,7 +10,7 @@ const footerLinks = [
 
 function Footer() {
   return (
-    <footer id="about" className="bg-sky">
+    <footer id="about" className="bg-peach">
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-8">
         <div className="flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
           {/* โลโก้ */}

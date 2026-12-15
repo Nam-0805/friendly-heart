@@ -24,7 +24,7 @@ function GoodStoriesSection() {
   }
 
   return (
-    <section id="stories" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+    <section id="stories" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
       <h2 className="font-hand text-3xl font-bold md:text-4xl">สวนเรื่องดี ๆ</h2>
       <p className="mt-2 text-sm text-cocoa-soft md:text-base">
         เรื่องเล็ก ๆ ที่ทำให้ใจฟู จากเพื่อน ๆ ในชุมชน
