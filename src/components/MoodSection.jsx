@@ -8,7 +8,7 @@ function MoodSection() {
   const selectedMood = moods.find((mood) => mood.id === selectedId);
 
   return (
-    <section id="mood" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20 text-center">
+    <section id="mood" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20 text-center">
       <h2 className="font-hand text-3xl font-bold md:text-4xl">วันนี้ใจเป็นยังไงบ้าง?</h2>
       <p className="mt-3 text-sm text-cocoa-soft md:text-base">
         เลือกได้เลยไม่ต้องคิดนาน แล้วเราจะชวนทำสิ่งที่ช่วยได้ · ไม่มีการบันทึกคำตอบของคุณ
