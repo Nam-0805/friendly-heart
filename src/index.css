@@ -35,6 +35,13 @@ body {
   font-family: var(--font-body);
 }
 
+/* กรอบบอกตำแหน่งตอนใช้คีย์บอร์ด (กด Tab): สีเขียวเข้ม เห็นชัดบนทุกพื้นหลัง
+   (รายการในเมนู Dropdown ไม่ต้องมีกรอบ เพราะมีสีพื้นบอกอยู่แล้ว) */
+:focus-visible:not([role="menuitem"], [role="option"]) {
+  outline: 2px solid var(--color-leaf);
+  outline-offset: 2px;
+}
+
 /* พื้นหลังแต่ละ section: สีล่างสุดของ section หนึ่ง = สีบนสุดของ section ถัดไป
    รอยต่อจึงไล่สีกันเนียน ไม่ว่า section จะสูงเท่าไหร่ */
 @utility bg-mood {

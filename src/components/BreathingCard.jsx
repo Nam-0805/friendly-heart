@@ -36,6 +36,8 @@ function BreathingCard() {
     }
   }
 
+  // circleText = ข้อความที่โปรแกรมอ่านหน้าจออ่านออกเสียง (เปลี่ยนแค่ทุก 4 วินาที)
+  // ตัวเลขนับถอยหลังแยกออกมา ไม่ให้ถูกอ่านทุกวินาที
   let circleText = (
     <>
       พร้อมเมื่อไหร่
@@ -45,12 +47,7 @@ function BreathingCard() {
   );
   let hint = `หายใจตามวงกลม ${ROUNDS} รอบ ใช้เวลาประมาณ ${TOTAL_TIME} วินาที`;
   if (isActive) {
-    circleText = (
-      <>
-        {isInhale ? "หายใจเข้า" : "หายใจออก"}
-        <span className="block text-3xl">{countdown}</span>
-      </>
-    );
+    circleText = `${isInhale ? "หายใจเข้า" : "หายใจออก"} รอบที่ ${round}`;
     hint = `รอบที่ ${round} จาก ${ROUNDS}`;
   } else if (isDone) {
     circleText = "เก่งมากเลย";
@@ -66,9 +63,22 @@ function BreathingCard() {
             isActive && isInhale ? "scale-125" : "scale-100"
           }`}
         >
-          <p aria-live="polite" className="font-hand text-lg font-semibold leading-snug text-leaf">
-            {circleText}
-          </p>
+          <div className="font-hand text-lg font-semibold leading-snug text-leaf">
+            {/* sr-only: อ่านออกเสียงอย่างเดียว / aria-hidden: เห็นอย่างเดียว */}
+            <p aria-live="polite" className="sr-only">
+              {circleText}
+            </p>
+            <div aria-hidden="true">
+              {isActive ? (
+                <>
+                  {isInhale ? "หายใจเข้า" : "หายใจออก"}
+                  <span className="block text-3xl">{countdown}</span>
+                </>
+              ) : (
+                circleText
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
