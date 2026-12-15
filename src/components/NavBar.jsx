@@ -1,4 +1,10 @@
-import { Search } from "lucide-react";
+import { Menu, Search } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import logo from "../assets/logo-icon.png";
 
 // ข้อมูลเมนู (ตอนนี้กำหนด active ไว้ตายตัวก่อน เพราะยังไม่มี logic)
@@ -58,6 +64,29 @@ function NavBar() {
           >
             สมัครสมาชิก
           </a>
+
+          {/* มือถือ/แท็บเล็ต: ปุ่มเปิดเมนู Dropdown */}
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="เปิดเมนู"
+              className="grid size-11 place-items-center rounded-full hover:bg-cocoa/5 lg:hidden"
+            >
+              <Menu className="size-6" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-64 rounded-2xl bg-white p-1.5 text-cocoa">
+              {menus.map((menu) => (
+                <DropdownMenuItem
+                  key={menu.label}
+                  asChild
+                  className={`min-h-11 rounded-xl px-3 text-base focus:bg-sage-light ${
+                    menu.active ? "font-bold" : ""
+                  }`}
+                >
+                  <a href={menu.href}>{menu.label}</a>
+                </DropdownMenuItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         </div>
       </div>
     </header>

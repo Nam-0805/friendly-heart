@@ -113,25 +113,26 @@ body {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* สีของ component จาก shadcn (Select, Dropdown) ปรับให้เข้ากับชุดสีของเว็บ */
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --background: #FAF6EF;
+  --foreground: #3B2E26;
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
+  --card-foreground: #3B2E26;
+  --popover: #FFFFFF;
+  --popover-foreground: #3B2E26;
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
+  --muted-foreground: #6A5A4E;
+  --accent: #DDEBCB;
+  --accent-foreground: #3B2E26;
   --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
+  --border: rgb(59 46 38 / 0.15);
+  --input: rgb(59 46 38 / 0.15);
+  --ring: #4C6A34;
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

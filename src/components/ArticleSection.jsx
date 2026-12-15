@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { ChevronRight } from "lucide-react";
 import BlogCard from "./BlogCard";
+import CategoryFilter from "./CategoryFilter";
 import { blogPosts } from "../data/blogPosts";
 
 // สีปกวนไปเรื่อย ๆ: เหลือง ชมพู เขียว ครีม
@@ -17,40 +17,18 @@ function ArticleSection() {
 
   return (
     <section id="articles" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
-      {/* หัวข้อ + ลิงก์ดูทั้งหมด */}
-      <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
-          <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
-        </div>
-        <a
-          href="#articles"
-          className="flex shrink-0 items-center gap-1 text-sm font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
-        >
-          ดูทั้งหมด <ChevronRight className="size-4" aria-hidden="true" />
-        </a>
-      </div>
+      {/* หัวข้อ */}
+      <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
+      <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
 
-      {/* ปุ่มกรองหมวด */}
-      <div role="group" aria-label="กรองตามหมวดหมู่" className="mt-8 flex flex-wrap gap-2">
-        {categories.map((category) => {
-          const isActive = category === selected;
-          return (
-            <button
-              key={category}
-              type="button"
-              onClick={() => setSelected(category)}
-              aria-pressed={isActive}
-              className={`min-h-11 rounded-full border px-5 text-sm transition ${
-                isActive
-                  ? "border-sage-dark bg-sage font-semibold text-cocoa"
-                  : "border-cocoa/15 bg-white text-cocoa hover:bg-cocoa/5"
-              }`}
-            >
-              {category}
-            </button>
-          );
-        })}
+      {/* ตัวกรองหมวด (มือถือเป็น Dropdown / จอใหญ่เป็นปุ่ม) */}
+      <div className="mt-8">
+        <CategoryFilter
+          categories={categories}
+          selected={selected}
+          onSelect={setSelected}
+          label="กรองตามหมวดหมู่"
+        />
       </div>
 
       {/* การ์ด: มือถือ 1 คอลัมน์ (อยู่กึ่งกลาง) / ตั้งแต่ md ขึ้นไป 2 คอลัมน์ */}
