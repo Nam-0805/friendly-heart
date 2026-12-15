@@ -1,4 +1,11 @@
-import { Search } from "lucide-react";
+import { Menu, Phone, Search } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import logo from "../assets/logo-icon.png";
 
 // ข้อมูลเมนู (ตอนนี้กำหนด active ไว้ตายตัวก่อน เพราะยังไม่มี logic)
@@ -9,6 +16,11 @@ const menus = [
   { label: "พักใจ", href: "#breathe" },
   { label: "เกี่ยวกับเรา", href: "#about" },
 ];
+
+// ป้ายบอกว่าฟีเจอร์นี้ยังไม่เปิดใช้
+function SoonBadge() {
+  return <span className="rounded-full bg-butter/60 px-2 py-0.5 text-xs text-cocoa">เร็ว ๆ นี้</span>;
+}
 
 function NavBar() {
   return (
@@ -40,25 +52,60 @@ function NavBar() {
           ))}
         </nav>
 
-        {/* ขวา: ค้นหา + ปุ่ม */}
-        <div className="flex shrink-0 items-center gap-2">
-          <button
-            type="button"
-            aria-label="ค้นหา"
-            className="rounded-full p-2 hover:bg-cocoa/5"
-          >
-            <Search className="size-5" />
+        {/* ขวา (จอใหญ่): ค้นหา + บัญชี ยังไม่เปิดใช้ จึงกดไม่ได้และแสดงแบบเบา ๆ */}
+        <div className="hidden shrink-0 items-center gap-1 text-sm text-cocoa-soft lg:flex">
+          <button type="button" disabled aria-label="ค้นหา (เร็ว ๆ นี้)" className="p-2">
+            <Search className="size-5 opacity-60" />
           </button>
-          <a href="#login" className="hidden px-3 py-2 text-sm hover:text-rose sm:block">
+          <button type="button" disabled className="px-2 py-2">
             เข้าสู่ระบบ
-          </a>
-          <a
-            href="#signup"
-            className="rounded-full bg-sage px-5 py-2.5 text-sm font-semibold hover:bg-sage-dark"
-          >
+          </button>
+          <span aria-hidden="true">·</span>
+          <button type="button" disabled className="px-2 py-2">
             สมัครสมาชิก
-          </a>
+          </button>
+          <SoonBadge />
         </div>
+
+        {/* ขวา (มือถือ/แท็บเล็ต): ปุ่มเปิดเมนู Dropdown */}
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label="เปิดเมนู"
+            className="grid size-11 place-items-center rounded-full hover:bg-cocoa/5 lg:hidden"
+          >
+            <Menu className="size-6" />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-64 rounded-2xl bg-white p-1.5 text-cocoa">
+            {menus.map((menu) => (
+              <DropdownMenuItem
+                key={menu.label}
+                asChild
+                className={`min-h-11 rounded-xl px-3 text-base focus:bg-sage-light ${
+                  menu.active ? "font-bold" : ""
+                }`}
+              >
+                <a href={menu.href}>{menu.label}</a>
+              </DropdownMenuItem>
+            ))}
+
+            <DropdownMenuSeparator />
+            <DropdownMenuItem disabled className="min-h-11 justify-between rounded-xl px-3 text-base">
+              เข้าสู่ระบบ / สมัครสมาชิก <SoonBadge />
+            </DropdownMenuItem>
+
+            <DropdownMenuSeparator />
+            {/* สายด่วนอยู่ในเมนูเสมอ ไม่ต้องเลื่อนลงไปหาท้ายเว็บ */}
+            <DropdownMenuItem
+              asChild
+              className="min-h-11 rounded-xl px-3 text-base focus:bg-blush"
+            >
+              <a href="tel:1323">
+                <Phone className="size-4" aria-hidden="true" />
+                สายด่วนสุขภาพจิต 1323
+              </a>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );

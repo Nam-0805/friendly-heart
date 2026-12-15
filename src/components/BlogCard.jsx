@@ -5,15 +5,16 @@ function BlogCard({ image, category, title, description, author, date, coverColo
   const [saved, setSaved] = useState(false);
 
   return (
-    <article className="flex w-full max-w-md flex-col overflow-hidden md:max-w-none rounded-3xl border border-cocoa/10 bg-white transition hover:shadow-md motion-safe:hover:-translate-y-1">
-      {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล */}
-      <a href="#" className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}>
+    // ยังไม่มีหน้าอ่านบทความเต็ม จึงยังไม่ทำการ์ดเป็นลิงก์ (กดแล้วจะไม่พาไปไหน)
+    <article className="flex w-full max-w-md flex-col overflow-hidden md:max-w-none rounded-3xl border border-cocoa/10 bg-white">
+      {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล (alt ว่าง เพราะชื่อเรื่องอยู่ใต้รูปแล้ว) */}
+      <div className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}>
         {image ? (
-          <img src={image} alt={title} className="h-full w-full object-cover" />
+          <img src={image} alt="" className="h-full w-full object-cover" />
         ) : (
           <Flower2 className="size-14 text-cocoa-soft" strokeWidth={1.2} aria-hidden="true" />
         )}
-      </a>
+      </div>
 
       {/* เนื้อหา */}
       <div className="flex flex-1 flex-col p-6">
@@ -21,7 +22,7 @@ function BlogCard({ image, category, title, description, author, date, coverColo
           {category}
         </span>
         <h3 className="mt-4 line-clamp-2 font-hand text-xl font-semibold leading-snug">
-          <a href="#" className="hover:underline">{title}</a>
+          {title}
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-cocoa-soft">{description}</p>
 

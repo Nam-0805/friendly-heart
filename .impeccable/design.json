@@ -1,0 +1,441 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T15:27:36.427Z",
+  "title": "Design System: Friendly Heart",
+  "extensions": {
+    "colorMeta": {
+      "sage": {
+        "role": "primary",
+        "displayName": "Sprout Sage",
+        "canonical": "#CFE2B8",
+        "tonalRamp": [
+          "#27301d",
+          "#486228",
+          "#678d3a",
+          "#87b74e",
+          "#a4c879",
+          "#c2daa4",
+          "#ddeacc",
+          "#f3f5ef"
+        ]
+      },
+      "sage-dark": {
+        "role": "primary",
+        "displayName": "Grown Sage",
+        "canonical": "#A9C98A",
+        "tonalRamp": [
+          "#262f1e",
+          "#445e2b",
+          "#63883f",
+          "#81b054",
+          "#a0c37e",
+          "#bfd7a8",
+          "#dbe8ce",
+          "#f2f5ef"
+        ]
+      },
+      "leaf": {
+        "role": "primary",
+        "displayName": "Leaf Green",
+        "canonical": "#4C6A34",
+        "tonalRamp": [
+          "#252e1e",
+          "#425c2d",
+          "#608541",
+          "#7dad57",
+          "#9dc180",
+          "#bdd5a9",
+          "#dae8cf",
+          "#f2f5f0"
+        ]
+      },
+      "blush": {
+        "role": "secondary",
+        "displayName": "Petal Blush",
+        "canonical": "#FBE3E6",
+        "tonalRamp": [
+          "#371519",
+          "#78111e",
+          "#ae192c",
+          "#e0243c",
+          "#e75a6c",
+          "#ef8f9b",
+          "#f6c1c7",
+          "#f8edee"
+        ]
+      },
+      "heart": {
+        "role": "secondary",
+        "displayName": "Heart Pink",
+        "canonical": "#D98C9A",
+        "tonalRamp": [
+          "#321b1f",
+          "#68222f",
+          "#963144",
+          "#c1435a",
+          "#d07182",
+          "#df9fab",
+          "#edc9d0",
+          "#f6eef0"
+        ]
+      },
+      "heart-fill": {
+        "role": "secondary",
+        "displayName": "Heart Fill",
+        "canonical": "#F4A9B5",
+        "tonalRamp": [
+          "#38151a",
+          "#7a1021",
+          "#b0172f",
+          "#e32140",
+          "#ea586f",
+          "#f18e9e",
+          "#f7c0c9",
+          "#f8ecee"
+        ]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rose",
+        "canonical": "#B05568",
+        "tonalRamp": [
+          "#2f1e21",
+          "#5e2c36",
+          "#883f4e",
+          "#b05467",
+          "#c37e8d",
+          "#d7a8b2",
+          "#e8ced4",
+          "#f5eff1"
+        ]
+      },
+      "butter": {
+        "role": "tertiary",
+        "displayName": "Morning Butter",
+        "canonical": "#FFE29A",
+        "tonalRamp": [
+          "#3d300f",
+          "#8a6200",
+          "#c78e00",
+          "#ffb705",
+          "#ffc942",
+          "#ffda80",
+          "#ffeab8",
+          "#faf6eb"
+        ]
+      },
+      "sky": {
+        "role": "tertiary",
+        "displayName": "Clear Sky",
+        "canonical": "#E7F1FB",
+        "tonalRamp": [
+          "#162637",
+          "#144576",
+          "#1c63aa",
+          "#2982db",
+          "#5da1e4",
+          "#92bfed",
+          "#c2dbf5",
+          "#edf2f8"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Garden Cream",
+        "canonical": "#FFF6DC",
+        "tonalRamp": [
+          "#3d310f",
+          "#8a6600",
+          "#c79400",
+          "#ffbf05",
+          "#ffce42",
+          "#ffde80",
+          "#ffedb8",
+          "#faf6eb"
+        ]
+      },
+      "butter-light": {
+        "role": "neutral",
+        "displayName": "Butter Light",
+        "canonical": "#FFFCEB",
+        "tonalRamp": [
+          "#3d360f",
+          "#8a7500",
+          "#c7a900",
+          "#ffda05",
+          "#ffe342",
+          "#ffec80",
+          "#fff4b8",
+          "#faf8eb"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#FAF6EF",
+        "tonalRamp": [
+          "#322a1a",
+          "#694f21",
+          "#98722f",
+          "#c39441",
+          "#d2ae6f",
+          "#e1c89e",
+          "#eee0c9",
+          "#f6f3ee"
+        ]
+      },
+      "cocoa": {
+        "role": "neutral",
+        "displayName": "Cocoa",
+        "canonical": "#3B2E26",
+        "tonalRamp": [
+          "#2b2521",
+          "#544136",
+          "#795e4e",
+          "#9d7c67",
+          "#b59c8c",
+          "#cdbcb1",
+          "#e3d9d4",
+          "#f4f2f1"
+        ]
+      },
+      "cocoa-soft": {
+        "role": "neutral",
+        "displayName": "Soft Cocoa",
+        "canonical": "#6A5A4E",
+        "tonalRamp": [
+          "#2a2623",
+          "#4f433a",
+          "#736154",
+          "#957f6f",
+          "#af9f92",
+          "#c9beb6",
+          "#e1dbd6",
+          "#f3f2f1"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#454545",
+          "#636363",
+          "#828282",
+          "#a1a1a1",
+          "#bfbfbf",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card titles, quote text, form heading, breathing-circle text."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Story text, mood messages, subtitles."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, chips, nav links."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Small notes, author line, footer credit."
+      }
+    },
+    "shadows": [
+      {
+        "name": "rest",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Resting cards and mood buttons."
+      },
+      {
+        "name": "lift",
+        "value": "0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1)",
+        "purpose": "Hover on blog/hotline cards and the selected mood."
+      }
+    ],
+    "motion": [
+      {
+        "name": "hover-transition",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default Tailwind transition on buttons, chips and cards."
+      },
+      {
+        "name": "hover-rise",
+        "value": "translateY(-4px)",
+        "purpose": "Clickable cards rise on hover (motion-safe only)."
+      },
+      {
+        "name": "breath",
+        "value": "4000ms ease-in-out",
+        "purpose": "Breathing circle scale 1 → 1.25 on inhale."
+      },
+      {
+        "name": "bloom",
+        "value": "900ms easeOutBack",
+        "purpose": "Flower-field bloom in the Hero canvas."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Main action on each stop of the path.",
+      "html": "<button class=\"ds-btn-primary\">พักใจ 1 นาที</button>",
+      "css": ".ds-btn-primary{font-family:'IBM Plex Sans Thai',sans-serif;background:#CFE2B8;color:#3B2E26;font-weight:600;font-size:1rem;min-height:44px;padding:12px 28px;border:none;border-radius:9999px;cursor:pointer;transition:background 150ms cubic-bezier(.4,0,.2,1)}.ds-btn-primary:hover{background:#A9C98A}.ds-btn-primary:focus-visible{outline:2px solid #4C6A34;outline-offset:2px}.ds-btn-primary:active{background:#A9C98A;transform:translateY(1px)}.ds-btn-primary:disabled{background:rgba(59,46,38,.1);color:#6A5A4E;cursor:not-allowed}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Second choice beside a primary button.",
+      "html": "<button class=\"ds-btn-secondary\">เลือกตามความรู้สึก</button>",
+      "css": ".ds-btn-secondary{font-family:'IBM Plex Sans Thai',sans-serif;background:rgba(255,255,255,.8);color:#3B2E26;font-weight:600;font-size:1rem;min-height:44px;padding:12px 28px;border:1px solid #A9C98A;border-radius:9999px;cursor:pointer;transition:background 150ms}.ds-btn-secondary:hover{background:#fff}.ds-btn-secondary:focus-visible{outline:2px solid #4C6A34;outline-offset:2px}.ds-btn-secondary:active{background:#FAF6EF}"
+    },
+    {
+      "name": "Category Filter",
+      "kind": "chip",
+      "refersTo": "chip-filter",
+      "description": "Desktop category filter: buttons in a tray; selected is sage and disabled, hover is lighter than the tray.",
+      "html": "<div class=\"ds-tray\"><button class=\"ds-chip\" aria-pressed=\"true\" disabled>ทั้งหมด</button><button class=\"ds-chip\" aria-pressed=\"false\">กำลังใจ</button><button class=\"ds-chip\" aria-pressed=\"false\">ใจสงบ</button></div>",
+      "css": ".ds-tray{display:inline-flex;gap:4px;padding:6px;border-radius:22px;background:rgba(59,46,38,.05)}.ds-chip{font-family:'IBM Plex Sans Thai',sans-serif;min-height:44px;padding:0 20px;font-size:.875rem;color:#3B2E26;background:transparent;border:none;border-radius:9999px;cursor:pointer;transition:background 150ms}.ds-chip:hover{background:rgba(255,255,255,.8)}.ds-chip:disabled{background:#CFE2B8;font-weight:600;cursor:default}.ds-chip:focus-visible{outline:2px solid #4C6A34;outline-offset:2px}.ds-chip:active{background:#fff}"
+    },
+    {
+      "name": "Reaction Chip",
+      "kind": "chip",
+      "refersTo": "chip-reaction-active",
+      "description": "Send a feeling to a story; pressed state uses blush.",
+      "html": "<div style=\"display:flex;gap:8px\"><button class=\"ds-react\" aria-pressed=\"true\">กอด <span>5</span></button><button class=\"ds-react\" aria-pressed=\"false\">ดีใจด้วย <span>12</span></button></div>",
+      "css": ".ds-react{font-family:'IBM Plex Sans Thai',sans-serif;min-height:36px;padding:0 16px;font-size:.875rem;color:#3B2E26;background:#fff;border:1px solid rgba(59,46,38,.15);border-radius:9999px;cursor:pointer}.ds-react span{margin-left:6px;color:#6A5A4E}.ds-react:hover{background:#F7F5F4}.ds-react[aria-pressed=true]{background:#FBE3E6;border-color:#D98C9A;font-weight:600}.ds-react:focus-visible{outline:2px solid #4C6A34;outline-offset:2px}.ds-react:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Blog Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Article card with pastel cover, tag, title and meta.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-cover\"><svg width=\"56\" height=\"56\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#6A5A4E\" stroke-width=\"1.2\"><circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 9a3 3 0 1 1 3-3M15 12a3 3 0 1 1 3 3M12 15a3 3 0 1 1-3 3M9 12a3 3 0 1 1-3-3\"/></svg></div><div class=\"ds-card-body\"><span class=\"ds-tag\">กำลังใจ</span><h3>วันที่ไม่ไหว ก็พักได้นะ</h3><p>ความเหนื่อยไม่ใช่ความอ่อนแอ บางวันแค่ผ่านไปได้ก็เก่งมากแล้ว</p></div></article>",
+      "css": ".ds-card{font-family:'IBM Plex Sans Thai',sans-serif;max-width:360px;background:#fff;color:#3B2E26;border:1px solid rgba(59,46,38,.1);border-radius:22px;overflow:hidden;transition:box-shadow 150ms,transform 150ms}.ds-card:hover{box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);transform:translateY(-4px)}.ds-card:focus-within{outline:2px solid #4C6A34;outline-offset:2px}.ds-card-cover{height:176px;display:grid;place-items:center;background:rgba(255,226,154,.6)}.ds-card-body{padding:24px}.ds-tag{display:inline-block;background:rgba(207,226,184,.5);border-radius:9999px;padding:4px 12px;font-size:.75rem;font-weight:600}.ds-card h3{font-family:'Mali',cursive;font-size:1.25rem;font-weight:600;line-height:1.375;margin:16px 0 8px}.ds-card p{font-size:.875rem;line-height:1.625;color:#6A5A4E;margin:0}"
+    },
+    {
+      "name": "Quote Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Blush encouragement card with a shuffle button.",
+      "html": "<div class=\"ds-quote\"><p class=\"ds-quote-label\">การ์ดกำลังใจวันนี้</p><p class=\"ds-quote-text\">“วันนี้แค่ผ่านไปได้ ก็เก่งมากแล้ว”</p><button class=\"ds-quote-btn\">สุ่มการ์ดใหม่</button></div>",
+      "css": ".ds-quote{font-family:'IBM Plex Sans Thai',sans-serif;max-width:360px;background:#FBE3E6;color:#3B2E26;border-radius:22px;padding:24px;box-shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1)}.ds-quote-label{font-size:.75rem;color:#6A5A4E;margin:0}.ds-quote-text{font-family:'Mali',cursive;font-size:1.25rem;font-weight:700;line-height:1.375;margin:8px 0 16px}.ds-quote-btn{font-family:'IBM Plex Sans Thai',sans-serif;min-height:40px;padding:0 16px;border:none;border-radius:9999px;background:rgba(255,255,255,.8);color:#3B2E26;font-weight:600;font-size:.875rem;cursor:pointer}.ds-quote-btn:hover{background:#fff}.ds-quote-btn:focus-visible{outline:2px solid #4C6A34;outline-offset:2px}.ds-quote-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Story Textarea",
+      "kind": "input",
+      "refersTo": "input-textarea",
+      "description": "Write a good story; focus turns the border sage.",
+      "html": "<textarea class=\"ds-textarea\" rows=\"4\" placeholder=\"เช่น เช้านี้เห็นเมฆรูปกระต่ายน้อย\"></textarea>",
+      "css": ".ds-textarea{font-family:'IBM Plex Sans Thai',sans-serif;width:320px;padding:16px;font-size:1rem;color:#3B2E26;background:#fff;border:1px solid rgba(59,46,38,.15);border-radius:18px;resize:vertical}.ds-textarea::placeholder{color:rgba(106,90,78,.7)}.ds-textarea:hover{border-color:rgba(59,46,38,.3)}.ds-textarea:focus,.ds-textarea:focus-visible{border-color:#A9C98A;outline:none}.ds-textarea:active{border-color:#A9C98A}"
+    },
+    {
+      "name": "NavBar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky translucent top bar with brand, links and signup.",
+      "html": "<nav class=\"ds-nav\"><span class=\"ds-brand\">Friendly Heart</span><a href=\"#\" class=\"ds-link ds-active\">หน้าแรก</a><a href=\"#\" class=\"ds-link\">บทความ</a><a href=\"#\" class=\"ds-link\">สวนเรื่องดี ๆ</a><span class=\"ds-soon\"><button disabled>เข้าสู่ระบบ</button> · <button disabled>สมัครสมาชิก</button> <span class=\"ds-badge\">เร็ว ๆ นี้</span></span></nav>",
+      "css": ".ds-nav{font-family:'IBM Plex Sans Thai',sans-serif;display:flex;align-items:center;gap:4px;height:64px;padding:0 24px;background:rgba(250,246,239,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(59,46,38,.1)}.ds-brand{font-family:'Mali',cursive;font-size:1.5rem;font-weight:700;color:#B05568;margin-right:24px}.ds-link{display:flex;align-items:center;height:100%;padding:0 12px;font-size:.875rem;color:#6A5A4E;text-decoration:none;border-bottom:2px solid transparent}.ds-link:hover{color:#3B2E26}.ds-link:focus-visible{outline:2px solid #4C6A34;outline-offset:-2px}.ds-link:active{color:#3B2E26}.ds-active{color:#3B2E26;font-weight:700;border-bottom-color:#A9C98A}.ds-soon{margin-left:auto;font-size:.875rem;color:#6A5A4E}.ds-soon button{font-family:'IBM Plex Sans Thai',sans-serif;font-size:.875rem;color:#6A5A4E;background:none;border:none;padding:8px}.ds-badge{font-size:.75rem;color:#3B2E26;background:rgba(255,226,154,.6);border-radius:9999px;padding:2px 8px}"
+    },
+    {
+      "name": "Hotline Card",
+      "kind": "custom",
+      "description": "Footer link to the 1323 mental-health hotline.",
+      "html": "<a href=\"tel:1323\" class=\"ds-hotline\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"#3B2E26\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z\"/></svg><span><small>ต้องการคุยกับใครสักคน · 24 ชม.</small><strong>1323</strong></span></a>",
+      "css": ".ds-hotline{font-family:'IBM Plex Sans Thai',sans-serif;display:inline-flex;align-items:center;gap:16px;padding:16px 24px;background:#fff;color:#3B2E26;border-radius:22px;text-decoration:none;box-shadow:0 1px 3px 0 rgb(0 0 0/.1),0 1px 2px -1px rgb(0 0 0/.1);transition:box-shadow 150ms}.ds-hotline small{display:block;font-size:.75rem;color:#6A5A4E}.ds-hotline strong{font-size:1.5rem;font-weight:700}.ds-hotline:hover{box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1)}.ds-hotline:focus-visible{outline:2px solid #4C6A34;outline-offset:2px}.ds-hotline:active{transform:translateY(1px)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sunny Garden Path",
+    "overview": "**Creative North Star: \"The Sunny Garden Path\"**\n\nFriendly Heart feels like walking slowly through a warm morning garden. The visit starts in a field of blooming flowers (the animated Hero), then moves through small, quiet stops: a mood check-in, a one-minute breathing corner, gentle articles, and a garden of good stories. Each section is a stop on the path. The background colors shift softly from one to the next like light changing through the day: cream, then blush, sky, butter and blush again. Nothing shouts. Every stop asks for only one small action.\n\nThe look is warm, soft and friendly but still grown-up. Pastel surfaces sit on warm off-white paper. Text is always warm cocoa brown, never pure black. Headings are written in a rounded hand-written Thai font, as if a kind friend wrote them. Long text and controls use a clean, highly readable Thai sans so the page stays calm and easy to scan.\n\nThis system deliberately rejects four looks: a hospital or clinic (cold white and blue, medical), a loud tech app (neon, purple–blue gradients, urgency), something too childish or cartoon-heavy (cute until adults stop taking it seriously), and a dense news board (crowded, many columns, stressful).",
+    "keyCharacteristics": [
+      "Warm pastel surfaces on cream/paper, cocoa-brown text, no pure black.",
+      "Hand-written Mali headings + IBM Plex Sans Thai body.",
+      "Soft, fully rounded shapes: pill buttons and chips, 22px cards.",
+      "Light, low shadows that lift a little on hover.",
+      "One action per section, generous space between sections.",
+      "Gentle, optional motion that respects reduced-motion settings."
+    ],
+    "rules": [
+      {
+        "name": "The Warm Ink Rule",
+        "body": "All text is cocoa (#3B2E26) or soft cocoa (#6A5A4E). Never use pure black or cold gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Changing Light Rule",
+        "body": "Each full-width section uses a vertical gradient whose last color equals the next section's first color (cream → blush → sky → butter-light → blush → sky), so section edges never show a hard line.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sage Means Go Rule",
+        "body": "Sage fill is reserved for the main action and the selected state. Don't use it for decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hand-and-Print Rule",
+        "body": "Mali is only for headings and short emotional lines (titles, quotes, the brand name). Anything people read at length or tap (body text, buttons, chips, forms) uses IBM Plex Sans Thai.",
+        "section": "typography"
+      },
+      {
+        "name": "The Barely-There Shadow Rule",
+        "body": "Only the Rest and Lift shadows exist. No large, dark or colored shadows, and no glow effects.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use cocoa (#3B2E26) for text and soft cocoa (#6A5A4E) for secondary text on every surface.",
+      "**Do** keep sage (#CFE2B8, hover #A9C98A) for the main action and selected states.",
+      "**Do** write headings and short emotional lines in Mali, and everything people read at length or tap in IBM Plex Sans Thai.",
+      "**Do** round everything: pills for buttons and chips, 22px for cards, 18px for fields.",
+      "**Do** chain section gradients so the last color of one section is the first color of the next.",
+      "**Do** keep tap targets at least 44px tall for main buttons and filters, and use `aria-pressed` for toggle chips.",
+      "**Do** show keyboard focus with the global 2px leaf outline (`:focus-visible`, 2px offset); never remove it with `outline-none`.",
+      "**Do** mark features that are not built yet as disabled with a \"เร็ว ๆ นี้\" badge instead of dead links.",
+      "**Do** respect `prefers-reduced-motion` for every animation (flower field, breathing circle, hover rise).",
+      "**Do** keep the disclaimer and the 1323 hotline visible in the Footer."
+    ],
+    "donts": [
+      "**Don't** make it look like a hospital or clinic: no cold white-and-blue medical look.",
+      "**Don't** make it look like a loud tech app: no neon colors, purple–blue gradients or urgent badges.",
+      "**Don't** make it too childish or cartoon-heavy; cute details stay small and soft.",
+      "**Don't** pack it like a news board: no dense multi-column grids or crowded text.",
+      "**Don't** use pure black text, gray-on-gray text, or heavy dark shadows.",
+      "**Don't** put long paragraphs in Mali.",
+      "**Don't** add sharp corners or new radius values outside 18px, 22px and pill."
+    ]
+  }
+}

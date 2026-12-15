@@ -62,7 +62,7 @@ function StoryForm({ onAddStory }) {
         maxLength={MAX_LENGTH}
         rows={4}
         placeholder="เช่น เช้านี้เห็นเมฆรูปกระต่ายน้อย"
-        className="mt-4 w-full resize-y rounded-2xl border border-cocoa/15 bg-white p-4 placeholder:text-cocoa-soft/70 focus:border-sage-dark focus:outline-none"
+        className="mt-4 w-full resize-y rounded-2xl border border-cocoa/15 bg-white p-4 placeholder:text-cocoa-soft/70 focus:border-sage-dark"
       />
 
       <div className="mt-3 flex items-center justify-between text-sm">
@@ -89,7 +89,7 @@ function StoryForm({ onAddStory }) {
       </button>
 
       <p className="mt-3 text-xs text-cocoa-soft">
-        ใจดีต่อกัน ไม่ตัดสิน · เรื่องแรกของสมาชิกใหม่จะผ่านการตรวจก่อนขึ้นสวน
+        ใจดีต่อกัน ไม่ตัดสิน · ตอนนี้เรื่องของคุณจะอยู่แค่ในหน้านี้ และหายไปเมื่อรีเฟรชหน้าเว็บ
       </p>
     </form>
   );

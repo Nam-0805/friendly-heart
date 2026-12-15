@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ChevronRight } from "lucide-react";
 import StoryForm from "./StoryForm";
 import StoryCard from "./StoryCard";
+import CategoryFilter from "./CategoryFilter";
 import { initialStories, storyTags } from "../data/stories";
 
 const PREVIEW_COUNT = 3; // จำนวนเรื่องที่โชว์ก่อนกด "ดูทั้งหมด"
@@ -29,26 +30,14 @@ function GoodStoriesSection() {
         เรื่องเล็ก ๆ ที่ทำให้ใจฟู จากเพื่อน ๆ ในชุมชน
       </p>
 
-      {/* ปุ่มกรองหมวด */}
-      <div role="group" aria-label="กรองเรื่องตามหมวด" className="mt-8 flex flex-wrap gap-2">
-        {filters.map((name) => {
-          const isActive = name === selected;
-          return (
-            <button
-              key={name}
-              type="button"
-              onClick={() => setSelected(name)}
-              aria-pressed={isActive}
-              className={`min-h-11 rounded-full border px-5 text-sm transition ${
-                isActive
-                  ? "border-sage-dark bg-sage font-semibold"
-                  : "border-cocoa/15 bg-white hover:bg-cocoa/5"
-              }`}
-            >
-              {name}
-            </button>
-          );
-        })}
+      {/* ตัวกรองหมวด (มือถือเป็น Dropdown / จอใหญ่เป็นปุ่ม) */}
+      <div className="mt-8">
+        <CategoryFilter
+          categories={filters}
+          selected={selected}
+          onSelect={setSelected}
+          label="กรองเรื่องตามหมวด"
+        />
       </div>
 
       {/* ซ้าย: ฟอร์ม / ขวา: รายการเรื่อง */}
