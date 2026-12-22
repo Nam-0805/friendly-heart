@@ -21,7 +21,7 @@ function ArticleSection() {
   const [selected, setSelected] = useState(ALL_CATEGORIES);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true); // เปิดหน้ามาก็กำลังโหลดเลย
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0); // เพิ่มเลขนี้ = สั่งให้โหลดใหม่
 
@@ -87,6 +87,7 @@ function ArticleSection() {
         {posts.map((post, index) => (
           <BlogCard
             key={post.id}
+            id={post.id}
             image={post.image}
             category={post.category}
             title={post.title}
@@ -98,12 +99,13 @@ function ArticleSection() {
         ))}
       </div>
 
-      {/* ระหว่างรอ Server (ยังไม่มีการ์ดเลย: เผื่อที่ว่างไว้ หน้าเว็บจะได้ไม่กระโดด) */}
+      {/* ระหว่างรอ Server (ยังไม่มีการ์ดเลย: เผื่อที่ว่างไว้สูงใกล้เคียงการ์ด 4 ใบ
+          หน้าเว็บจะได้ไม่กระโดด และกดย้อนกลับจากหน้าอ่านแล้วอยู่ที่เดิม) */}
       {isLoading && (
         <div
           role="status"
-          className={`flex flex-col items-center justify-center gap-3 text-cocoa-soft ${
-            posts.length === 0 ? "min-h-96" : "mt-10"
+          className={`flex flex-col items-center gap-3 text-cocoa-soft ${
+            posts.length === 0 ? "min-h-[1840px] pt-24 md:min-h-[900px]" : "mt-10"
           }`}
         >
           <LoaderCircle className="size-9 text-leaf motion-safe:animate-spin" aria-hidden="true" />
