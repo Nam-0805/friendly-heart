@@ -26,7 +26,7 @@ Visitors come on phones and desktops, often in a short pause during the day. Mai
 
 ## Capabilities and Constraints
 
-- Stack: React 19 + Vite, Tailwind CSS v4, shadcn/radix UI, lucide-react icons. Frontend only; no backend yet.
+- Stack: React 19 + Vite, Tailwind CSS v4, shadcn/radix UI, lucide-react icons. Frontend only; no backend of our own. Articles come from the course API (read-only GET).
 - Built by a student learning React: code should stay readable and explainable.
 - Not working yet (planned for later):
   - Login / sign-up (the buttons exist but do nothing)
@@ -44,7 +44,7 @@ Visitors come on phones and desktops, often in a short pause during the day. Mai
 
 ## Evidence on Hand
 
-- Article cards: `src/data/blogPosts.js` with images in `src/assets/` (sample content).
+- Article cards: loaded with axios from the course API (`https://blog-post-project-api.vercel.app/posts`), English sample content. The earlier Thai samples stay in `src/data/blogPosts.js` but are not used on the page.
 - Moods and suggestions: `src/data/moods.js`. Quotes: `src/data/quotes.js`.
 - Garden stories, tags and reactions: `src/data/stories.js` (sample stories, not real user posts).
 - No real users, testimonials, statistics or partnerships yet. Do not invent them.
