@@ -12,7 +12,7 @@ Thai-speaking people of any age who feel tired, stressed, anxious, lonely or sad
 
 ## Product Purpose
 
-Friendly Heart (พื้นที่พักใจ · a soft place for your feelings) is a single-page website that offers emotional comfort and small self-care actions. It started as a React course assignment and is intended to grow into a site real people use (deploy target: Vercel).
+Friendly Heart (พื้นที่พักใจ · a soft place for your feelings) is a small website that offers emotional comfort and small self-care actions. It started as a React course assignment and is intended to grow into a site real people use (deploy target: Vercel).
 
 Success means: the assignment is complete and working, and visitors leave feeling a bit lighter after one quick visit, with a clear way to get professional help if they need it.
 
@@ -22,7 +22,7 @@ Not a therapy or clinical tool. A gentle, friendly Thai-language space built aro
 
 ## Operating Context
 
-Visitors come on phones and desktops, often in a short pause during the day. Main flow on the page: Hero → Mood check-in (วันนี้ใจเป็นยังไงบ้าง?) suggesting a next step per mood → 1-minute break (breathing, 5-4-3-2-1 grounding, quote card) → Articles (บทความ) → Good Stories garden (สวนเรื่องดี ๆ) with tag filters, a story form and reactions (กอด / ดีใจด้วย / ฉันก็เคย) → Footer with disclaimer and hotline.
+Visitors come on phones and desktops, often in a short pause during the day. Main flow on the page: Hero → Mood check-in (วันนี้ใจเป็นยังไงบ้าง?) suggesting a next step per mood → 1-minute break (breathing, 5-4-3-2-1 grounding, quote card) → Articles (บทความ) → Good Stories garden (สวนเรื่องดี ๆ) with tag filters, a story form and reactions (กอด / ดีใจด้วย / ฉันก็เคย) → Footer with disclaimer and hotline. Clicking an article opens its own page (`/post/:postId`) to read it in full, copy or share the link; liking and commenting ask the visitor to log in (accounts are not built yet). Unknown URLs show a Not Found page.
 
 ## Capabilities and Constraints
 

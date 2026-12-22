@@ -1,4 +1,5 @@
 import { Menu, Phone, Search } from "lucide-react";
+import { Link, useLocation } from "react-router";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -6,49 +7,50 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import SoonBadge from "./SoonBadge";
 import logo from "../assets/logo-icon.png";
 
-// ข้อมูลเมนู (ตอนนี้กำหนด active ไว้ตายตัวก่อน เพราะยังไม่มี logic)
+// ข้อมูลเมนู: ใส่ / นำหน้า # เพื่อให้กดจากหน้าอ่านบทความแล้วกลับมาที่หน้าแรกได้ถูกจุด
 const menus = [
-  { label: "หน้าแรก", href: "#", active: true },
-  { label: "บทความ", href: "#articles" },
-  { label: "สวนเรื่องดี ๆ", href: "#stories" },
-  { label: "พักใจ", href: "#breathe" },
-  { label: "เกี่ยวกับเรา", href: "#about" },
+  { label: "หน้าแรก", to: "/" },
+  { label: "บทความ", to: "/#articles" },
+  { label: "สวนเรื่องดี ๆ", to: "/#stories" },
+  { label: "พักใจ", to: "/#breathe" },
+  { label: "เกี่ยวกับเรา", to: "/#about" },
 ];
 
-// ป้ายบอกว่าฟีเจอร์นี้ยังไม่เปิดใช้
-function SoonBadge() {
-  return <span className="rounded-full bg-butter/60 px-2 py-0.5 text-xs text-cocoa">เร็ว ๆ นี้</span>;
-}
-
 function NavBar() {
+  const { pathname } = useLocation();
+  // ไฮไลต์ "หน้าแรก" เฉพาะตอนอยู่หน้าแรก
+  const isActive = (menu) => menu.to === pathname;
+
   return (
     <header className="sticky top-0 z-30 border-b border-cocoa/10 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-6">
         {/* ซ้าย: โลโก้ */}
-        <a href="/" className="flex shrink-0 items-center gap-2">
+        <Link to="/" className="flex shrink-0 items-center gap-2">
           <img src={logo} alt="" className="h-10 w-auto" />
           {/* จอเล็กซ่อนชื่อ (แต่โปรแกรมอ่านหน้าจอยังอ่านได้) ไม่ให้แถบเมนูล้นจอ */}
           <span className="sr-only font-hand text-2xl font-bold text-rose sm:not-sr-only">
             Friendly Heart
           </span>
-        </a>
+        </Link>
 
         {/* กลาง: เมนู (ซ่อนบนจอเล็ก) */}
         <nav className="hidden h-full items-center gap-1 lg:flex">
           {menus.map((menu) => (
-            <a
+            <Link
               key={menu.label}
-              href={menu.href}
+              to={menu.to}
+              aria-current={isActive(menu) ? "page" : undefined}
               className={`flex h-full items-center border-b-2 px-3 text-sm transition ${
-                menu.active
+                isActive(menu)
                   ? "border-sage-dark font-bold text-cocoa"
                   : "border-transparent text-cocoa-soft hover:text-cocoa"
               }`}
             >
               {menu.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -81,10 +83,10 @@ function NavBar() {
                 key={menu.label}
                 asChild
                 className={`min-h-11 rounded-xl px-3 text-base focus:bg-sage-light ${
-                  menu.active ? "font-bold" : ""
+                  isActive(menu) ? "font-bold" : ""
                 }`}
               >
-                <a href={menu.href}>{menu.label}</a>
+                <Link to={menu.to}>{menu.label}</Link>
               </DropdownMenuItem>
             ))}
 
