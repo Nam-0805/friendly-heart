@@ -8,7 +8,7 @@ function BlogCard({ image, category, title, description, author, date, coverColo
     // ยังไม่มีหน้าอ่านบทความเต็ม จึงยังไม่ทำการ์ดเป็นลิงก์ (กดแล้วจะไม่พาไปไหน)
     <article className="flex w-full max-w-md flex-col overflow-hidden md:max-w-none rounded-3xl border border-cocoa/10 bg-white">
       {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล (alt ว่าง เพราะชื่อเรื่องอยู่ใต้รูปแล้ว) */}
-      <div className={`flex h-52 items-center justify-center overflow-hidden md:h-80 ${coverColor}`}>
+      <div className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}>
         {image ? (
           <img src={image} alt="" className="h-full w-full object-cover" />
         ) : (

@@ -1,16 +1,17 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { LoaderCircle } from "lucide-react";
 import BlogCard from "./BlogCard";
 import CategoryFilter from "./CategoryFilter";
+import { getPosts } from "@/api/posts";
 import { formatDate } from "@/lib/formatDate";
 
-const API_URL = "https://blog-post-project-api.vercel.app/posts";
-const POSTS_PER_PAGE = 6;
+// โจทย์กำหนด 6 แต่ตอนนี้มีบทความแค่ 6 เรื่อง จึงใช้ 4 ให้มีปุ่ม View more
+// มีบทความเกิน 6 เรื่องแล้วค่อยเปลี่ยนเป็น 6
+const POSTS_PER_PAGE = 4;
 
-// Highlight = ดูทุกหมวด ส่วนชื่ออื่นต้องสะกดตรงกับหมวดใน Server
-const ALL_CATEGORIES = "Highlight";
-const categories = [ALL_CATEGORIES, "Cat", "Inspiration", "General"];
+// "ทั้งหมด" = Highlight ในโจทย์ (ดูทุกหมวด) ส่วนชื่ออื่นต้องสะกดตรงกับ category ใน posts.json
+const ALL_CATEGORIES = "ทั้งหมด";
+const categories = [ALL_CATEGORIES, "กำลังใจ", "รักตัวเอง", "ใจสงบ", "เรื่องเล่า"];
 
 // สีปกวนไปเรื่อย ๆ: เหลือง ชมพู เขียว ครีม
 const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-[#F3E6D6]"];
@@ -32,19 +33,16 @@ function ArticleSection() {
       setIsLoading(true);
       setHasError(false);
       try {
-        const response = await axios.get(API_URL, {
-          params: {
-            page,
-            limit: POSTS_PER_PAGE,
-            // Highlight ไม่ใช่หมวดจริงใน Server จึงไม่ส่ง category ไป (axios ข้ามค่า undefined ให้เอง)
-            category: selected === ALL_CATEGORIES ? undefined : selected,
-          },
+        const data = await getPosts({
+          page,
+          limit: POSTS_PER_PAGE,
+          // "ทั้งหมด" ไม่ใช่หมวดจริงในข้อมูล จึงไม่ส่ง category ไป (undefined = ไม่กรอง)
+          category: selected === ALL_CATEGORIES ? undefined : selected,
           signal: controller.signal,
         });
-        const { posts: newPosts, currentPage, totalPages } = response.data;
         // หน้าแรก: เริ่มรายการใหม่ / หน้าถัดไป: ต่อท้ายของเดิม
-        setPosts((oldPosts) => (page === 1 ? newPosts : [...oldPosts, ...newPosts]));
-        setHasMore(currentPage < totalPages);
+        setPosts((oldPosts) => (page === 1 ? data.posts : [...oldPosts, ...data.posts]));
+        setHasMore(data.currentPage < data.totalPages);
         setIsLoading(false);
       } catch {
         // ถ้าเรายกเลิก Request เอง ไม่นับว่าเป็น error
