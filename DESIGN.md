@@ -233,10 +233,12 @@ Soft, round and inviting; never sharp or loud.
 
 ### Inputs
 - **Textarea:** white, 18px radius, 1px 15% cocoa border, 16px padding, soft cocoa placeholder at 70%. Focus: border turns grown sage. A character counter (e.g. 0/500) sits below on the right.
+- **Article search (`SearchBox.jsx`):** 48px white pill input beside the category filter (above it on phones). Results open in a white 18px-radius list with 44px rows that turn sage-light on hover; loading, empty and error messages use the same panel.
+- **Toast (Sonner, set up in `Layout.jsx`):** bottom right, 18px radius, cocoa text; sage for success, blush for errors, with a close button.
 - **Checkbox:** native, 16px, sage-dark accent color.
 
 ### Navigation
-- **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; text links in soft cocoa in the middle (lg+), with the active link in bold cocoa and a 2px grown-sage underline. Features that do not work yet (search, login, sign up) are disabled quiet text with a butter "เร็ว ๆ นี้" badge, never a sage pill. Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the "coming soon" account item and a "สายด่วนสุขภาพจิต 1323" call link.
+- **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; text links in soft cocoa in the middle (lg+), with the active link in bold cocoa and a 2px grown-sage underline. The search icon links to the article search box. Features that do not work yet (login, sign up) are disabled quiet text with a butter "เร็ว ๆ นี้" badge, never a sage pill. Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the "coming soon" account item and a "สายด่วนสุขภาพจิต 1323" call link.
 - **Footer:** peach background, full logo, two-column link list, the disclaimer with a shield icon, and the white 1323 hotline card (large bold number).
 
 - **Article page (`PostPage.jsx`):** cover on top, a reading column with the Markdown body (`.markdown` in `index.css`: Mali headings, leaf bullets and links, blush quote box), and a white author card beside it (below the comments on phones). Under the text, a tray holds the like, copy-link and share pills.
