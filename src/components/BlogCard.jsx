@@ -1,20 +1,27 @@
 import { useState } from "react";
 import { CalendarDays, Flower2, Heart, UserRound } from "lucide-react";
+import { Link } from "react-router";
 
-function BlogCard({ image, category, title, description, author, date, coverColor = "bg-butter/60" }) {
+function BlogCard({ id, image, category, title, description, author, date, coverColor = "bg-butter/60" }) {
   const [saved, setSaved] = useState(false);
+  const postUrl = `/post/${id}`; // หน้าอ่านบทความเต็ม
 
   return (
-    // ยังไม่มีหน้าอ่านบทความเต็ม จึงยังไม่ทำการ์ดเป็นลิงก์ (กดแล้วจะไม่พาไปไหน)
     <article className="flex w-full max-w-md flex-col overflow-hidden md:max-w-none rounded-3xl border border-cocoa/10 bg-white">
-      {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล (alt ว่าง เพราะชื่อเรื่องอยู่ใต้รูปแล้ว) */}
-      <div className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}>
+      {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล (alt ว่าง เพราะชื่อเรื่องอยู่ใต้รูปแล้ว)
+          กดรูปไปหน้าอ่านได้ แต่ให้คีย์บอร์ดข้ามไป เพราะชื่อเรื่องเป็นลิงก์เดียวกันอยู่แล้ว */}
+      <Link
+        to={postUrl}
+        tabIndex={-1}
+        aria-hidden="true"
+        className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}
+      >
         {image ? (
           <img src={image} alt="" className="h-full w-full object-cover" />
         ) : (
           <Flower2 className="size-14 text-cocoa-soft" strokeWidth={1.2} aria-hidden="true" />
         )}
-      </div>
+      </Link>
 
       {/* เนื้อหา */}
       <div className="flex flex-1 flex-col p-6">
@@ -22,7 +29,9 @@ function BlogCard({ image, category, title, description, author, date, coverColo
           {category}
         </span>
         <h3 className="mt-4 line-clamp-2 font-hand text-xl font-semibold leading-snug">
-          {title}
+          <Link to={postUrl} className="underline-offset-4 hover:underline">
+            {title}
+          </Link>
         </h3>
         <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-cocoa-soft">{description}</p>
 

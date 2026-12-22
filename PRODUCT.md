@@ -12,7 +12,7 @@ Thai-speaking people of any age who feel tired, stressed, anxious, lonely or sad
 
 ## Product Purpose
 
-Friendly Heart (พื้นที่พักใจ · a soft place for your feelings) is a single-page website that offers emotional comfort and small self-care actions. It started as a React course assignment and is intended to grow into a site real people use (deploy target: Vercel).
+Friendly Heart (พื้นที่พักใจ · a soft place for your feelings) is a small website that offers emotional comfort and small self-care actions. It started as a React course assignment and is intended to grow into a site real people use (deploy target: Vercel).
 
 Success means: the assignment is complete and working, and visitors leave feeling a bit lighter after one quick visit, with a clear way to get professional help if they need it.
 
@@ -22,15 +22,14 @@ Not a therapy or clinical tool. A gentle, friendly Thai-language space built aro
 
 ## Operating Context
 
-Visitors come on phones and desktops, often in a short pause during the day. Main flow on the page: Hero → Mood check-in (วันนี้ใจเป็นยังไงบ้าง?) suggesting a next step per mood → 1-minute break (breathing, 5-4-3-2-1 grounding, quote card) → Articles (บทความ) → Good Stories garden (สวนเรื่องดี ๆ) with tag filters, a story form and reactions (กอด / ดีใจด้วย / ฉันก็เคย) → Footer with disclaimer and hotline.
+Visitors come on phones and desktops, often in a short pause during the day. Main flow on the page: Hero → Mood check-in (วันนี้ใจเป็นยังไงบ้าง?) suggesting a next step per mood → 1-minute break (breathing, 5-4-3-2-1 grounding, quote card) → Articles (บทความ) → Good Stories garden (สวนเรื่องดี ๆ) with tag filters, a story form and reactions (กอด / ดีใจด้วย / ฉันก็เคย) → Footer with disclaimer and hotline. A search box above the articles finds them by title, description or content. Clicking an article opens its own page (`/post/:postId`) to read it in full, copy the link (confirmed with a toast) or share it; liking and commenting ask the visitor to log in (simulated accounts). Unknown URLs show a Not Found page.
 
 ## Capabilities and Constraints
 
 - Stack: React 19 + Vite, Tailwind CSS v4, shadcn/radix UI, lucide-react icons. Frontend only; no backend yet.
 - Built by a student learning React: code should stay readable and explainable.
 - Not working yet (planned for later):
-  - Login / sign-up (the buttons exist but do nothing)
-  - Search (the icon does nothing)
+  - Real accounts: `/signup` and `/login` are a simulation (`src/auth/`). Accounts, likes and comments live in React state only and disappear on refresh; passwords are never written to storage.
   - Saving stories (new garden stories are lost when the page is refreshed)
   - About page (the `#about` link has no content)
 - NavBar active state is hard-coded.

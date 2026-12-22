@@ -1,11 +1,12 @@
 import { Heart, Phone, ShieldCheck } from "lucide-react";
+import { Link } from "react-router";
 import logo from "../assets/logo-full.png";
 
 const footerLinks = [
-  { label: "เรื่องราว", href: "#articles" },
-  { label: "สวนเรื่องดี ๆ", href: "#stories" },
-  { label: "พักใจ", href: "#breathe" },
-  { label: "เกี่ยวกับเรา", href: "#about" },
+  { label: "เรื่องราว", to: "/#articles" },
+  { label: "สวนเรื่องดี ๆ", to: "/#stories" },
+  { label: "พักใจ", to: "/#breathe" },
+  { label: "เกี่ยวกับเรา", to: "/#about" },
 ];
 
 function Footer() {
@@ -14,18 +15,18 @@ function Footer() {
       <div className="mx-auto max-w-6xl px-6 pt-12 pb-8">
         <div className="flex flex-col items-center gap-8 text-center md:flex-row md:text-left">
           {/* โลโก้ */}
-          <a href="/" className="shrink-0">
+          <Link to="/" className="shrink-0">
             <img src={logo} alt="Friendly Heart หน้าแรก" className="h-20 w-auto" />
-          </a>
+          </Link>
 
           {/* ลิงก์ 2 คอลัมน์ */}
           <nav aria-label="เมนูท้ายเว็บ" className="md:border-l md:border-cocoa/15 md:pl-8">
             <ul className="grid grid-cols-2 gap-x-10 gap-y-2 text-sm">
               {footerLinks.map((link) => (
                 <li key={link.label}>
-                  <a href={link.href} className="hover:text-rose hover:underline">
+                  <Link to={link.to} className="hover:text-rose hover:underline">
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
