@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { X } from "lucide-react";
+import { Link, useLocation } from "react-router";
 import {
   AlertDialog,
   AlertDialogCancel,
@@ -7,10 +8,11 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import SoonBadge from "@/components/SoonBadge";
 
 // กล่องแจ้งให้เข้าสู่ระบบก่อน ตัวแม่เป็นคนสั่งเปิด-ปิดผ่าน open และ onOpenChange
 function LoginDialog({ open, onOpenChange }) {
+  const { pathname } = useLocation();
+  const authState = { from: pathname }; // เข้าสู่ระบบเสร็จแล้วพากลับมาบทความนี้
   const openerRef = useRef(null); // จำไว้ว่ากดจากปุ่มไหน ปิดแล้วจะได้โฟกัสกลับที่เดิม
 
   return (
@@ -37,22 +39,25 @@ function LoginDialog({ open, onOpenChange }) {
           สร้างบัญชีก่อนนะ
         </AlertDialogTitle>
         <AlertDialogDescription className="text-base">
-          ต้องเข้าสู่ระบบก่อนถึงจะกดหัวใจหรือแสดงความคิดเห็นได้ ตอนนี้ระบบสมาชิกยังไม่เปิดใช้
+          ต้องเข้าสู่ระบบก่อนถึงจะกดหัวใจหรือแสดงความคิดเห็นได้
         </AlertDialogDescription>
 
-        {/* ยังไม่มีหน้าสมัครและเข้าสู่ระบบ จึงกดไม่ได้ */}
-        <button
-          type="button"
-          disabled
-          className="flex min-h-12 items-center gap-2 rounded-full bg-sage/50 px-7 font-semibold"
+        <Link
+          to="/signup"
+          state={authState}
+          className="flex min-h-12 items-center rounded-full bg-sage px-7 font-semibold hover:bg-sage-dark"
         >
-          สร้างบัญชี <SoonBadge />
-        </button>
+          สร้างบัญชี
+        </Link>
         <p className="text-sm text-cocoa-soft">
           มีบัญชีอยู่แล้ว?{" "}
-          <button type="button" disabled className="font-semibold">
+          <Link
+            to="/login"
+            state={authState}
+            className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+          >
             เข้าสู่ระบบ
-          </button>
+          </Link>
         </p>
 
         <AlertDialogCancel
