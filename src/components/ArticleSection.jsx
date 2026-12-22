@@ -1,19 +1,70 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { LoaderCircle } from "lucide-react";
 import BlogCard from "./BlogCard";
 import CategoryFilter from "./CategoryFilter";
-import { blogPosts } from "../data/blogPosts";
+import { getPosts } from "@/api/posts";
+import { formatDate } from "@/lib/formatDate";
+
+// โจทย์กำหนด 6 แต่ตอนนี้มีบทความแค่ 6 เรื่อง จึงใช้ 4 ให้มีปุ่ม View more
+// มีบทความเกิน 6 เรื่องแล้วค่อยเปลี่ยนเป็น 6
+const POSTS_PER_PAGE = 4;
+
+// "ทั้งหมด" = Highlight ในโจทย์ (ดูทุกหมวด) ส่วนชื่ออื่นต้องสะกดตรงกับ category ใน posts.json
+const ALL_CATEGORIES = "ทั้งหมด";
+const categories = [ALL_CATEGORIES, "กำลังใจ", "รักตัวเอง", "ใจสงบ", "เรื่องเล่า"];
 
 // สีปกวนไปเรื่อย ๆ: เหลือง ชมพู เขียว ครีม
 const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-[#F3E6D6]"];
 
 function ArticleSection() {
-  const [selected, setSelected] = useState("ทั้งหมด");
+  const [posts, setPosts] = useState([]);
+  const [selected, setSelected] = useState(ALL_CATEGORIES);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [hasError, setHasError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0); // เพิ่มเลขนี้ = สั่งให้โหลดใหม่
 
-  // ดึงชื่อหมวดจากข้อมูล ไม่ให้ซ้ำ แล้วใส่ "ทั้งหมด" ไว้หน้าสุด
-  const categories = ["ทั้งหมด", ...new Set(blogPosts.map((post) => post.category))];
+  // ดึงบทความจาก Server ตอนเปิดเว็บ และดึงใหม่ทุกครั้งที่เปลี่ยนหมวด เปลี่ยนหน้า หรือกดลองใหม่
+  useEffect(() => {
+    const controller = new AbortController();
 
-  const shownPosts =
-    selected === "ทั้งหมด" ? blogPosts : blogPosts.filter((post) => post.category === selected);
+    async function fetchPosts() {
+      setIsLoading(true);
+      setHasError(false);
+      try {
+        const data = await getPosts({
+          page,
+          limit: POSTS_PER_PAGE,
+          // "ทั้งหมด" ไม่ใช่หมวดจริงในข้อมูล จึงไม่ส่ง category ไป (undefined = ไม่กรอง)
+          category: selected === ALL_CATEGORIES ? undefined : selected,
+          signal: controller.signal,
+        });
+        // หน้าแรก: เริ่มรายการใหม่ / หน้าถัดไป: ต่อท้ายของเดิม
+        setPosts((oldPosts) => (page === 1 ? data.posts : [...oldPosts, ...data.posts]));
+        setHasMore(data.currentPage < data.totalPages);
+        setIsLoading(false);
+      } catch {
+        // ถ้าเรายกเลิก Request เอง ไม่นับว่าเป็น error
+        if (controller.signal.aborted) return;
+        setHasError(true);
+        setIsLoading(false);
+      }
+    }
+
+    fetchPosts();
+
+    // เปลี่ยนหมวดก่อนโหลดเสร็จ: ยกเลิก Request เก่า ข้อมูลหมวดเก่าจะได้ไม่มาทับ
+    return () => controller.abort();
+  }, [selected, page, retryCount]);
+
+  // เปลี่ยนหมวด: ล้างของเก่าแล้วเริ่มที่หน้า 1 ใหม่
+  function handleSelectCategory(category) {
+    setSelected(category);
+    setPage(1);
+    setPosts([]);
+    setHasMore(false);
+  }
 
   return (
     <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
@@ -26,14 +77,14 @@ function ArticleSection() {
         <CategoryFilter
           categories={categories}
           selected={selected}
-          onSelect={setSelected}
+          onSelect={handleSelectCategory}
           label="กรองตามหมวดหมู่"
         />
       </div>
 
       {/* การ์ด: มือถือ 1 คอลัมน์ (อยู่กึ่งกลาง) / ตั้งแต่ md ขึ้นไป 2 คอลัมน์ */}
       <div className="mt-6 grid grid-cols-1 justify-items-center gap-6 md:grid-cols-2 md:justify-items-stretch">
-        {shownPosts.map((post, index) => (
+        {posts.map((post, index) => (
           <BlogCard
             key={post.id}
             image={post.image}
@@ -41,11 +92,50 @@ function ArticleSection() {
             title={post.title}
             description={post.description}
             author={post.author}
-            date={post.date}
+            date={formatDate(post.date)}
             coverColor={coverColors[index % coverColors.length]}
           />
         ))}
       </div>
+
+      {/* ระหว่างรอ Server (ยังไม่มีการ์ดเลย: เผื่อที่ว่างไว้ หน้าเว็บจะได้ไม่กระโดด) */}
+      {isLoading && (
+        <div
+          role="status"
+          className={`flex flex-col items-center justify-center gap-3 text-cocoa-soft ${
+            posts.length === 0 ? "min-h-96" : "mt-10"
+          }`}
+        >
+          <LoaderCircle className="size-9 text-leaf motion-safe:animate-spin" aria-hidden="true" />
+          Loading...
+        </div>
+      )}
+
+      {hasError && (
+        <div role="alert" className="mt-10 text-center text-cocoa-soft">
+          <p>โหลดบทความไม่สำเร็จ ลองใหม่อีกครั้งนะ</p>
+          <button
+            type="button"
+            onClick={() => setRetryCount(retryCount + 1)}
+            className="mt-3 min-h-11 rounded-full bg-sage px-6 text-sm font-semibold text-cocoa hover:bg-sage-dark"
+          >
+            ลองใหม่
+          </button>
+        </div>
+      )}
+
+      {/* ซ่อนปุ่มเมื่อกำลังโหลด หรือไม่มีบทความเหลือให้โหลดแล้ว */}
+      {hasMore && !isLoading && !hasError && (
+        <div className="mt-10 text-center">
+          <button
+            type="button"
+            onClick={() => setPage(page + 1)}
+            className="min-h-11 px-4 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+          >
+            View more
+          </button>
+        </div>
+      )}
     </section>
   );
 }

@@ -44,7 +44,7 @@ Visitors come on phones and desktops, often in a short pause during the day. Mai
 
 ## Evidence on Hand
 
-- Article cards: `src/data/blogPosts.js` with images in `src/assets/` (sample content).
+- Article cards: `public/posts.json` with images in `public/images/posts/` (sample content), loaded over HTTP with axios in `src/api/posts.js`.
 - Moods and suggestions: `src/data/moods.js`. Quotes: `src/data/quotes.js`.
 - Garden stories, tags and reactions: `src/data/stories.js` (sample stories, not real user posts).
 - No real users, testimonials, statistics or partnerships yet. Do not invent them.
