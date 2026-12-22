@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Check, Copy, Heart } from "lucide-react";
+import { Copy, Heart } from "lucide-react";
+import { toast } from "sonner";
 
 // lucide ไม่มีโลโก้แบรนด์แล้ว จึงเก็บเส้น SVG ไว้เอง
 const FacebookIcon = <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />;
@@ -15,30 +15,26 @@ const TwitterIcon = (
 );
 
 // แถบใต้บทความ: กดหัวใจ (ต้องเข้าสู่ระบบ) / คัดลอกลิงก์ / แชร์
-function PostActions({ title, likes, onRequireLogin }) {
-  const [copyStatus, setCopyStatus] = useState("idle"); // idle | copied | failed
-
+function PostActions({ likes, onRequireLogin }) {
   // ลิงก์ของหน้านี้ ไม่เอาส่วน # ต่อท้าย
   const pageUrl = window.location.origin + window.location.pathname;
   const url = encodeURIComponent(pageUrl); // แปลงตัวอักษรพิเศษให้ใส่ใน URL ได้
 
   const shareLinks = [
-    { name: "Facebook", icon: FacebookIcon, href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
+    { name: "Facebook", icon: FacebookIcon, href: `https://www.facebook.com/share.php?u=${url}` },
     { name: "LinkedIn", icon: LinkedInIcon, href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
-    { name: "Twitter", icon: TwitterIcon, href: `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(title)}` },
+    { name: "Twitter", icon: TwitterIcon, href: `https://www.twitter.com/share?url=${url}` },
   ];
 
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(pageUrl);
-      setCopyStatus("copied");
+      toast.success("คัดลอกแล้ว!", { description: "เก็บลิงก์บทความนี้ไว้ในคลิปบอร์ดแล้ว" });
     } catch {
-      setCopyStatus("failed"); // เช่น เบราว์เซอร์ไม่อนุญาต
+      // เช่น เบราว์เซอร์ไม่อนุญาต
+      toast.error("คัดลอกไม่ได้", { description: "ลองคัดลอกจากแถบที่อยู่ด้านบนแทนนะ" });
     }
-    setTimeout(() => setCopyStatus("idle"), 2500);
   }
-
-  const copyLabel = { idle: "คัดลอกลิงก์", copied: "คัดลอกแล้ว", failed: "คัดลอกไม่ได้" }[copyStatus];
 
   return (
     <div className="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-cocoa/5 p-3">
@@ -57,12 +53,7 @@ function PostActions({ title, likes, onRequireLogin }) {
           onClick={handleCopy}
           className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-white px-4 text-sm font-semibold hover:bg-sage-light"
         >
-          {copyStatus === "copied" ? (
-            <Check className="size-4" aria-hidden="true" />
-          ) : (
-            <Copy className="size-4" aria-hidden="true" />
-          )}
-          <span aria-live="polite">{copyLabel}</span>
+          <Copy className="size-4" aria-hidden="true" /> คัดลอกลิงก์
         </button>
         {shareLinks.map((link) => (
           <a

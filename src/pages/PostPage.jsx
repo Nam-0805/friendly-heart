@@ -122,7 +122,7 @@ function PostPage() {
               </div>
             </article>
 
-            <PostActions title={post.title} likes={post.likes} onRequireLogin={requireLogin} />
+            <PostActions likes={post.likes} onRequireLogin={requireLogin} />
             <CommentForm onRequireLogin={requireLogin} />
           </div>
 
