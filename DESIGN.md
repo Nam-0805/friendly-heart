@@ -238,11 +238,12 @@ Soft, round and inviting; never sharp or loud.
 - **Checkbox:** native, 16px, sage-dark accent color.
 
 ### Navigation
-- **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; text links in soft cocoa in the middle (lg+), with the active link in bold cocoa and a 2px grown-sage underline. The search icon links to the article search box. Features that do not work yet (login, sign up) are disabled quiet text with a butter "เร็ว ๆ นี้" badge, never a sage pill. Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the "coming soon" account item and a "สายด่วนสุขภาพจิต 1323" call link.
+- **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; text links in soft cocoa in the middle (lg+), with the active link in bold cocoa and a 2px grown-sage underline. The search icon links to the article search box. Logged out: a quiet เข้าสู่ระบบ link and a sage สมัครสมาชิก pill. Logged in: the user's name and a quiet ออกจากระบบ button. Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the account items and a "สายด่วนสุขภาพจิต 1323" call link.
 - **Footer:** peach background, full logo, two-column link list, the disclaimer with a shield icon, and the white 1323 hotline card (large bold number).
 
 - **Article page (`PostPage.jsx`):** cover on top, a reading column with the Markdown body (`.markdown` in `index.css`: Mali headings, leaf bullets and links, blush quote box), and a white author card beside it (below the comments on phones). Under the text, a tray holds the like, copy-link and share pills.
-- **Login dialog (`LoginDialog.jsx`):** white shadcn `AlertDialog` shown when a visitor tries to like or comment. Its account buttons are disabled with the "เร็ว ๆ นี้" badge; closing returns focus to the control that opened it.
+- **Login dialog (`LoginDialog.jsx`):** white shadcn `AlertDialog` shown when a visitor tries to like or comment. A sage pill leads to sign up and a text link to log in; closing returns focus to the control that opened it.
+- **Sign up and log in pages (`AuthCard.jsx`, `FormField.jsx`):** one white card centered on the section gradient, 48px fields with 18px radius, errors in rose text under the field with a rose border, and a butter note saying accounts are a trial. Sign up ends on a success state with a leaf check icon.
 - **Not Found page:** rose alert icon, short Mali heading and one sage pill back to the home page.
 
 ### Signature Components

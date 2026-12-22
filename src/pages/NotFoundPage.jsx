@@ -1,15 +1,10 @@
-import { useEffect } from "react";
 import { CircleAlert } from "lucide-react";
 import { Link } from "react-router";
+import { usePageTitle } from "@/lib/usePageTitle";
 
 // ใช้ทั้งตอนเข้า URL ที่ไม่มีในเว็บ และตอนเปิดบทความที่ไม่มีอยู่จริง
 function NotFoundPage({ message = "ลิงก์นี้อาจพิมพ์ผิด หรือหน้านี้ถูกย้ายไปแล้ว" }) {
-  useEffect(() => {
-    document.title = "ไม่พบหน้านี้ · Friendly Heart";
-    return () => {
-      document.title = "Friendly Heart";
-    };
-  }, []);
+  usePageTitle("ไม่พบหน้านี้");
 
   return (
     <main className="grid min-h-[70vh] place-items-center bg-stories px-6 py-20 text-center">

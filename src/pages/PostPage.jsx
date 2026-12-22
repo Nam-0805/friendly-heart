@@ -7,6 +7,7 @@ import CommentForm from "@/components/post/CommentForm";
 import LoginDialog from "@/components/post/LoginDialog";
 import PostActions from "@/components/post/PostActions";
 import { formatDate } from "@/lib/formatDate";
+import { usePageTitle } from "@/lib/usePageTitle";
 import NotFoundPage from "./NotFoundPage";
 
 // ปกติ ReactMarkdown ตัดลิงก์แปลก ๆ ทิ้งเพื่อความปลอดภัย เราเปิดเพิ่มแค่ลิงก์โทรออก (tel:) สำหรับสายด่วน
@@ -44,14 +45,7 @@ function PostPage() {
     return () => controller.abort();
   }, [postId, retryCount]);
 
-  // ชื่อบนแท็บเบราว์เซอร์ตามชื่อบทความ
-  useEffect(() => {
-    if (!post) return;
-    document.title = `${post.title} · Friendly Heart`;
-    return () => {
-      document.title = "Friendly Heart";
-    };
-  }, [post]);
+  usePageTitle(post?.title);
 
   if (status === "notFound") return <NotFoundPage message="ไม่มีบทความนี้ในสวนของเรา" />;
 
