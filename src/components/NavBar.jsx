@@ -54,11 +54,15 @@ function NavBar() {
           ))}
         </nav>
 
-        {/* ขวา (จอใหญ่): ค้นหา + บัญชี ยังไม่เปิดใช้ จึงกดไม่ได้และแสดงแบบเบา ๆ */}
+        {/* ขวา (จอใหญ่): ค้นหา (พาไปช่องค้นหาบทความ) + บัญชี ยังไม่เปิดใช้ จึงกดไม่ได้และแสดงแบบเบา ๆ */}
         <div className="hidden shrink-0 items-center gap-1 text-sm text-cocoa-soft lg:flex">
-          <button type="button" disabled aria-label="ค้นหา (เร็ว ๆ นี้)" className="p-2">
-            <Search className="size-5 opacity-60" />
-          </button>
+          <Link
+            to="/#search"
+            aria-label="ค้นหาบทความ"
+            className="grid size-11 place-items-center rounded-full hover:bg-cocoa/5 hover:text-cocoa"
+          >
+            <Search className="size-5" aria-hidden="true" />
+          </Link>
           <button type="button" disabled className="px-2 py-2">
             เข้าสู่ระบบ
           </button>

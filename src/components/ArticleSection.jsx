@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { LoaderCircle } from "lucide-react";
 import BlogCard from "./BlogCard";
 import CategoryFilter from "./CategoryFilter";
+import SearchBox from "./SearchBox";
 import { getPosts } from "@/api/posts";
 import { formatDate } from "@/lib/formatDate";
 
@@ -72,8 +73,9 @@ function ArticleSection() {
       <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
       <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
 
-      {/* ตัวกรองหมวด (มือถือเป็น Dropdown / จอใหญ่เป็นปุ่ม) */}
-      <div className="mt-8">
+      {/* ช่องค้นหา (ค้นทุกหมวด) + ตัวกรองหมวด: มือถือเรียงบน-ล่าง / จอใหญ่อยู่แถวเดียวกัน */}
+      <div className="mt-8 flex flex-col gap-3 md:flex-row-reverse md:items-center md:justify-between">
+        <SearchBox />
         <CategoryFilter
           categories={categories}
           selected={selected}
