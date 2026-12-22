@@ -1,0 +1,92 @@
+import { useState } from "react";
+import { Check, Copy, Heart } from "lucide-react";
+
+// lucide ไม่มีโลโก้แบรนด์แล้ว จึงเก็บเส้น SVG ไว้เอง
+const FacebookIcon = <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />;
+const LinkedInIcon = (
+  <>
+    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+    <path d="M2 9h4v12H2z" />
+    <circle cx="4" cy="4" r="2" />
+  </>
+);
+const TwitterIcon = (
+  <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+);
+
+// แถบใต้บทความ: กดหัวใจ (ต้องเข้าสู่ระบบ) / คัดลอกลิงก์ / แชร์
+function PostActions({ title, likes, onRequireLogin }) {
+  const [copyStatus, setCopyStatus] = useState("idle"); // idle | copied | failed
+
+  // ลิงก์ของหน้านี้ ไม่เอาส่วน # ต่อท้าย
+  const pageUrl = window.location.origin + window.location.pathname;
+  const url = encodeURIComponent(pageUrl); // แปลงตัวอักษรพิเศษให้ใส่ใน URL ได้
+
+  const shareLinks = [
+    { name: "Facebook", icon: FacebookIcon, href: `https://www.facebook.com/sharer/sharer.php?u=${url}` },
+    { name: "LinkedIn", icon: LinkedInIcon, href: `https://www.linkedin.com/sharing/share-offsite/?url=${url}` },
+    { name: "Twitter", icon: TwitterIcon, href: `https://twitter.com/intent/tweet?url=${url}&text=${encodeURIComponent(title)}` },
+  ];
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(pageUrl);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("failed"); // เช่น เบราว์เซอร์ไม่อนุญาต
+    }
+    setTimeout(() => setCopyStatus("idle"), 2500);
+  }
+
+  const copyLabel = { idle: "คัดลอกลิงก์", copied: "คัดลอกแล้ว", failed: "คัดลอกไม่ได้" }[copyStatus];
+
+  return (
+    <div className="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-cocoa/5 p-3">
+      <button
+        type="button"
+        onClick={onRequireLogin}
+        aria-label={`กดหัวใจให้บทความนี้ ตอนนี้มี ${likes} ดวง`}
+        className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-white px-6 font-semibold hover:bg-blush"
+      >
+        <Heart className="size-5 text-rose" aria-hidden="true" /> {likes}
+      </button>
+
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-white px-4 text-sm font-semibold hover:bg-sage-light"
+        >
+          {copyStatus === "copied" ? (
+            <Check className="size-4" aria-hidden="true" />
+          ) : (
+            <Copy className="size-4" aria-hidden="true" />
+          )}
+          <span aria-live="polite">{copyLabel}</span>
+        </button>
+        {shareLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`แชร์ไปที่ ${link.name} (เปิดแท็บใหม่)`}
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-cocoa/15 bg-white hover:bg-sage-light"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              className="size-5 fill-none stroke-current stroke-2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              {link.icon}
+            </svg>
+          </a>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default PostActions;
