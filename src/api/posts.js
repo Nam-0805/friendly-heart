@@ -26,3 +26,10 @@ export async function getPosts({ page = 1, limit = 6, category, signal }) {
     posts: matched.slice(start, start + limit),
   };
 }
+
+// ใช้งานเหมือน GET /posts/:postId: ขอบทความเดียวด้วย id
+// ไม่มีบทความนั้นจะได้ undefined (postId จาก URL เป็นตัวหนังสือ จึงแปลง id เป็นตัวหนังสือก่อนเทียบ)
+export async function getPostById(postId, { signal } = {}) {
+  const response = await axios.get(POSTS_URL, { signal });
+  return response.data.find((post) => String(post.id) === postId);
+}
