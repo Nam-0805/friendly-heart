@@ -10,7 +10,7 @@ function FormField({ label, name, error, ...inputProps }) {
         name={name}
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${name}-error` : undefined}
-        className={`mt-1.5 block h-12 w-full rounded-2xl border bg-white px-4 text-base placeholder:text-cocoa-soft ${
+        className={`mt-1.5 block h-12 w-full rounded-2xl border bg-white px-4 text-base placeholder:text-cocoa-soft disabled:bg-cocoa/5 disabled:text-cocoa-soft ${
           error ? "border-rose" : "border-cocoa/15"
         }`}
         {...inputProps}
