@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useLocation } from "react-router";
 import { toast } from "sonner";
 import { useAuth } from "@/auth/AuthContext";
-import { demoAccount } from "@/auth/demoAccount";
+import { demoAdmin, demoMember } from "@/auth/demoAccounts";
 import { validateLogin } from "@/auth/validate";
 import AuthCard from "@/components/auth/AuthCard";
 import FormField from "@/components/auth/FormField";
@@ -45,9 +45,15 @@ function LoginPage({ isAdmin = false }) {
       <p className="mt-6 rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
         ตอนนี้เป็นระบบทดลอง ลองใช้บัญชีตัวอย่างได้เลย
         <br />
-        อีเมล <strong>{demoAccount.email}</strong>
+        {!isAdmin && (
+          <>
+            สมาชิก <strong>{demoMember.email}</strong>
+            <br />
+          </>
+        )}
+        แอดมิน <strong>{demoAdmin.email}</strong>
         <br />
-        รหัสผ่าน <strong>{demoAccount.password}</strong>
+        รหัสผ่าน <strong>{demoAdmin.password}</strong>
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { LoaderCircle } from "lucide-react";
+import { LoaderCircle, PenLine } from "lucide-react";
+import { Link } from "react-router";
 import BlogCard from "./BlogCard";
 import CategoryFilter from "./CategoryFilter";
 import SearchBox from "./SearchBox";
@@ -75,8 +76,18 @@ function ArticleSection() {
   return (
     <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
       {/* หัวข้อ */}
-      <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
-      <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div>
+          <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
+          <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
+        </div>
+        <Link
+          to="/my-articles/new"
+          className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+        >
+          <PenLine className="size-4" aria-hidden="true" /> เขียนบทความของคุณ
+        </Link>
+      </div>
 
       {/* ช่องค้นหา (ค้นทุกหมวด) + ตัวกรองหมวด: มือถือเรียงบน-ล่าง / จอใหญ่อยู่แถวเดียวกัน */}
       <div className="mt-8 flex flex-col gap-3 md:flex-row-reverse md:items-center md:justify-between">

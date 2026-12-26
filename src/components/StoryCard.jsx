@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 import { reactionNames, storyTags } from "../data/stories";
 
-function StoryCard({ tag, author, text, reactions }) {
+// avatar = รูปผู้เขียน (ถ้ามี) / onDelete มีเฉพาะเรื่องที่เราเขียนเอง
+function StoryCard({ tag, author, avatar, text, reactions, onDelete }) {
   // จำว่าเรากดปุ่มไหนไปแล้วบ้าง เช่น { กอด: true }
   const [pressed, setPressed] = useState({});
 
@@ -21,11 +23,25 @@ function StoryCard({ tag, author, text, reactions }) {
         </span>
         <div className="leading-tight">
           <p className="text-sm font-semibold">{tag}</p>
-          <p className="text-xs text-cocoa-soft">{author}</p>
+          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-cocoa-soft">
+            {avatar && <img src={avatar} alt="" className="size-5 rounded-full object-cover" />}
+            {author}
+          </p>
         </div>
+        {onDelete && (
+          <button
+            type="button"
+            onClick={onDelete}
+            aria-label="ลบเรื่องของฉัน"
+            title="ลบ"
+            className="ml-auto grid size-11 shrink-0 place-items-center rounded-full text-cocoa-soft hover:bg-blush hover:text-rose"
+          >
+            <Trash2 className="size-4" aria-hidden="true" />
+          </button>
+        )}
       </div>
 
-      <p className="mt-3 leading-relaxed">{text}</p>
+      <p className="mt-3 leading-relaxed break-words">{text}</p>
 
       {/* ปุ่มส่งความรู้สึก */}
       <div className="mt-4 flex flex-wrap gap-2">
