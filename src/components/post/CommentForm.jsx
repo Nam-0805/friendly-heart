@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { UserRound } from "lucide-react";
 import { useAuth } from "@/auth/AuthContext";
+import Avatar from "@/components/member/Avatar";
 
 // ช่องแสดงความคิดเห็น
 // ยังไม่เข้าสู่ระบบ: พิมพ์ไม่ได้ (readOnly) และแจ้งตั้งแต่แตะช่อง ไม่ใช่ปล่อยให้พิมพ์จนเสร็จก่อน
@@ -14,7 +14,7 @@ function CommentForm({ onRequireLogin }) {
     event.preventDefault(); // ไม่ให้หน้าเว็บรีโหลด
     if (!user) return onRequireLogin();
     if (!text.trim()) return;
-    setComments([{ id: Date.now(), name: user.name, text: text.trim() }, ...comments]);
+    setComments([{ id: Date.now(), name: user.name, avatar: user.avatar, text: text.trim() }, ...comments]);
     setText("");
   }
 
@@ -63,7 +63,7 @@ function CommentForm({ onRequireLogin }) {
           {comments.map((comment) => (
             <li key={comment.id} className="rounded-3xl bg-white p-5">
               <p className="flex items-center gap-2 font-semibold">
-                <UserRound className="size-4" aria-hidden="true" /> {comment.name}
+                <Avatar src={comment.avatar} className="size-8" /> {comment.name}
               </p>
               <p className="mt-2 leading-relaxed break-words whitespace-pre-line">{comment.text}</p>
             </li>
