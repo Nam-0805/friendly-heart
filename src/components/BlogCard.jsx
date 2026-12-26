@@ -25,10 +25,12 @@ function BlogCard({ id, image, category, title, description, author, date, cover
 
       {/* เนื้อหา */}
       <div className="flex flex-1 flex-col p-6">
-        <span className="self-start rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
-          {category}
-        </span>
-        <h3 className="mt-4 line-clamp-2 font-hand text-xl font-semibold leading-snug">
+        {category && (
+          <span className="mb-4 self-start rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
+            {category}
+          </span>
+        )}
+        <h3 className="line-clamp-2 font-hand text-xl font-semibold leading-snug">
           <Link to={postUrl} className="underline-offset-4 hover:underline">
             {title}
           </Link>

@@ -7,7 +7,29 @@ import { demoAccount } from "./demoAccount";
 // วันหลังมี Backend: เปลี่ยน signUp กับ logIn ให้ส่ง Request ไปหา Server แทน
 function AuthProvider({ children }) {
   const [accounts, setAccounts] = useState([demoAccount]);
-  const [user, setUser] = useState(null); // null = ยังไม่ได้เข้าสู่ระบบ
+  const [userEmail, setUserEmail] = useState(null); // อีเมลของคนที่เข้าสู่ระบบอยู่ null = ยังไม่ได้เข้าสู่ระบบ
+
+  // หาข้อมูลผู้ใช้จากรายการบัญชี แก้โปรไฟล์แล้วทุกหน้าจึงเห็นข้อมูลใหม่ทันที
+  const account = accounts.find((a) => a.email === userEmail);
+  // ส่งให้หน้าอื่นเฉพาะข้อมูลที่ต้องแสดง ไม่เอารหัสผ่านไปด้วย
+  const user = account
+    ? {
+        name: account.name,
+        username: account.username,
+        email: account.email,
+        avatar: account.avatar,
+        bio: account.bio,
+      }
+    : null;
+
+  // แก้ข้อมูลบัญชีของคนที่เข้าสู่ระบบอยู่ บัญชีอื่นคงเดิม
+  function updateAccount(changes) {
+    setAccounts(accounts.map((a) => (a.email === userEmail ? { ...a, ...changes } : a)));
+  }
+
+  function isUsernameTaken(username, otherAccounts) {
+    return otherAccounts.some((a) => a.username.toLowerCase() === username.toLowerCase());
+  }
 
   // คืนค่าเป็น errors: { ชื่อช่อง: ข้อความ } ถ้าว่างเปล่า {} แปลว่าสำเร็จ
   function signUp({ name, username, email, password }) {
@@ -16,10 +38,12 @@ function AuthProvider({ children }) {
       username: username.trim(),
       email: email.trim().toLowerCase(),
       password,
+      avatar: null,
+      bio: "",
     };
 
     const errors = {};
-    if (accounts.some((a) => a.username.toLowerCase() === newAccount.username.toLowerCase())) {
+    if (isUsernameTaken(newAccount.username, accounts)) {
       errors.username = "ชื่อผู้ใช้นี้มีคนใช้แล้ว";
     }
     if (accounts.some((a) => a.email === newAccount.email)) {
@@ -30,21 +54,40 @@ function AuthProvider({ children }) {
   }
 
   function logIn({ email, password }) {
-    const account = accounts.find((a) => a.email === email.trim().toLowerCase());
-    if (!account) return { email: "ไม่พบบัญชีที่ใช้อีเมลนี้" };
-    if (account.password !== password) return { password: "รหัสผ่านไม่ถูกต้อง" };
+    const found = accounts.find((a) => a.email === email.trim().toLowerCase());
+    if (!found) return { email: "ไม่พบบัญชีที่ใช้อีเมลนี้" };
+    if (found.password !== password) return { password: "รหัสผ่านไม่ถูกต้อง" };
 
-    // เก็บเฉพาะข้อมูลที่ต้องแสดง ไม่เอารหัสผ่านไปด้วย
-    setUser({ name: account.name, username: account.username, email: account.email });
+    setUserEmail(found.email);
     return {};
   }
 
   function logOut() {
-    setUser(null);
+    setUserEmail(null);
+  }
+
+  // คืนค่าเป็น errors เหมือน signUp
+  function updateProfile({ name, username, avatar, bio }) {
+    const otherAccounts = accounts.filter((a) => a.email !== userEmail); // ชื่อผู้ใช้เดิมของตัวเองใช้ต่อได้
+    if (isUsernameTaken(username.trim(), otherAccounts)) return { username: "ชื่อผู้ใช้นี้มีคนใช้แล้ว" };
+    updateAccount({ name: name.trim(), username: username.trim(), avatar, bio: bio.trim() });
+    return {};
+  }
+
+  function isCurrentPassword(password) {
+    return account.password === password;
+  }
+
+  function changePassword(newPassword) {
+    updateAccount({ password: newPassword });
   }
 
   return (
-    <AuthContext.Provider value={{ user, signUp, logIn, logOut }}>{children}</AuthContext.Provider>
+    <AuthContext.Provider
+      value={{ user, signUp, logIn, logOut, updateProfile, isCurrentPassword, changePassword }}
+    >
+      {children}
+    </AuthContext.Provider>
   );
 }
 

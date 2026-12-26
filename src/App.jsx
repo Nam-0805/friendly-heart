@@ -1,24 +1,79 @@
-import { createBrowserRouter } from "react-router";
+import { createBrowserRouter, Navigate } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import AuthProvider from "./auth/AuthProvider";
+import RequireLogin from "./auth/RequireLogin";
+import AdminLayout from "./components/admin/AdminLayout";
 import Layout from "./components/Layout";
+import MemberLayout from "./components/member/MemberLayout";
+import RootLayout from "./components/RootLayout";
 import HomePage from "./pages/HomePage";
 import PostPage from "./pages/PostPage";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
+import ProfilePage from "./pages/ProfilePage";
+import ResetPasswordPage from "./pages/ResetPasswordPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import AdminProfilePage from "./pages/admin/AdminProfilePage";
+import AdminResetPasswordPage from "./pages/admin/AdminResetPasswordPage";
+import ArticleFormPage from "./pages/admin/ArticleFormPage";
+import ArticlesPage from "./pages/admin/ArticlesPage";
+import CategoriesPage from "./pages/admin/CategoriesPage";
+import CategoryFormPage from "./pages/admin/CategoryFormPage";
+import NotificationsPage from "./pages/admin/NotificationsPage";
 
-// จับคู่ URL กับหน้า: ทุกหน้าอยู่ใน Layout จึงมี NavBar และ Footer เหมือนกัน
+// หน้าเว็บปกติ: อยู่ใน Layout จึงมี NavBar และ Footer เหมือนกัน
+const siteRoutes = {
+  element: <Layout />,
+  children: [
+    { path: "/", element: <HomePage /> },
+    { path: "/post/:postId", element: <PostPage /> },
+    { path: "/signup", element: <SignUpPage /> },
+    { path: "/login", element: <LoginPage /> },
+    {
+      element: <RequireLogin />,
+      children: [
+        {
+          // หน้าสมาชิก: ซ้อน MemberLayout อีกชั้น จึงมี Sidebar เหมือนกันทั้งสองหน้า
+          element: <MemberLayout />,
+          children: [
+            { path: "/profile", element: <ProfilePage /> },
+            { path: "/reset-password", element: <ResetPasswordPage /> },
+          ],
+        },
+      ],
+    },
+    { path: "*", element: <NotFoundPage /> }, // * = URL อื่น ๆ ที่ไม่ตรงกับข้างบน
+  ],
+};
+
+// แผงแอดมิน: มี Sidebar ของตัวเอง ไม่มี NavBar กับ Footer (path ข้างในต่อท้าย /admin)
+// ตอนนี้ทุกคนที่เข้าสู่ระบบเปิดได้ วันหลังมี Backend ค่อยเช็กว่าเป็นแอดมินจริงไหม
+const adminRoutes = {
+  path: "/admin",
+  element: <RequireLogin loginPath="/admin/login" />,
+  children: [
+    {
+      element: <AdminLayout />,
+      children: [
+        { index: true, element: <Navigate to="/admin/articles" replace /> },
+        { path: "articles", element: <ArticlesPage /> },
+        { path: "articles/new", element: <ArticleFormPage key="new" /> },
+        { path: "articles/:postId/edit", element: <ArticleFormPage key="edit" /> },
+        { path: "categories", element: <CategoriesPage /> },
+        { path: "categories/new", element: <CategoryFormPage key="new" /> },
+        { path: "categories/:categoryId/edit", element: <CategoryFormPage key="edit" /> },
+        { path: "notifications", element: <NotificationsPage /> },
+        { path: "profile", element: <AdminProfilePage /> },
+        { path: "reset-password", element: <AdminResetPasswordPage /> },
+      ],
+    },
+  ],
+};
+
 const router = createBrowserRouter([
   {
-    element: <Layout />,
-    children: [
-      { path: "/", element: <HomePage /> },
-      { path: "/post/:postId", element: <PostPage /> },
-      { path: "/signup", element: <SignUpPage /> },
-      { path: "/login", element: <LoginPage /> },
-      { path: "*", element: <NotFoundPage /> }, // * = URL อื่น ๆ ที่ไม่ตรงกับข้างบน
-    ],
+    element: <RootLayout />,
+    children: [siteRoutes, { path: "/admin/login", element: <LoginPage isAdmin /> }, adminRoutes],
   },
 ]);
 

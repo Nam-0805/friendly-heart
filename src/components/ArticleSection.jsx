@@ -3,6 +3,7 @@ import { LoaderCircle } from "lucide-react";
 import BlogCard from "./BlogCard";
 import CategoryFilter from "./CategoryFilter";
 import SearchBox from "./SearchBox";
+import { getCategories } from "@/api/categories";
 import { getPosts } from "@/api/posts";
 import { formatDate } from "@/lib/formatDate";
 
@@ -10,21 +11,25 @@ import { formatDate } from "@/lib/formatDate";
 // มีบทความเกิน 6 เรื่องแล้วค่อยเปลี่ยนเป็น 6
 const POSTS_PER_PAGE = 4;
 
-// "ทั้งหมด" = Highlight ในโจทย์ (ดูทุกหมวด) ส่วนชื่ออื่นต้องสะกดตรงกับ category ใน posts.json
+// "ทั้งหมด" = Highlight ในโจทย์ (ดูทุกหมวด) ส่วนหมวดอื่นมาจากหน้าจัดการหมวดหมู่ของแอดมิน
 const ALL_CATEGORIES = "ทั้งหมด";
-const categories = [ALL_CATEGORIES, "กำลังใจ", "รักตัวเอง", "ใจสงบ", "เรื่องเล่า"];
 
 // สีปกวนไปเรื่อย ๆ: เหลือง ชมพู เขียว ครีม
 const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-[#F3E6D6]"];
 
 function ArticleSection() {
   const [posts, setPosts] = useState([]);
+  const [categories, setCategories] = useState([ALL_CATEGORIES]);
   const [selected, setSelected] = useState(ALL_CATEGORIES);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [isLoading, setIsLoading] = useState(true); // เปิดหน้ามาก็กำลังโหลดเลย
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0); // เพิ่มเลขนี้ = สั่งให้โหลดใหม่
+
+  useEffect(() => {
+    getCategories().then((list) => setCategories([ALL_CATEGORIES, ...list.map(({ name }) => name)]));
+  }, []);
 
   // ดึงบทความจาก Server ตอนเปิดเว็บ และดึงใหม่ทุกครั้งที่เปลี่ยนหมวด เปลี่ยนหน้า หรือกดลองใหม่
   useEffect(() => {
