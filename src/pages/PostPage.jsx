@@ -85,20 +85,25 @@ function PostPage() {
           <ArrowLeft className="size-4" aria-hidden="true" /> บทความทั้งหมด
         </Link>
 
-        <img
-          src={post.image}
-          alt=""
-          className="mt-3 h-56 w-full rounded-3xl object-cover sm:h-80 lg:h-[26rem]"
-        />
+        {/* แอดมินไม่ใส่รูปปกก็ได้ ถ้าไม่มีก็ข้ามไป */}
+        {post.image && (
+          <img
+            src={post.image}
+            alt=""
+            className="mt-3 h-56 w-full rounded-3xl object-cover sm:h-80 lg:h-[26rem]"
+          />
+        )}
 
         {/* ซ้าย: บทความ / ขวา: ผู้เขียน (มือถือ ผู้เขียนอยู่ท้ายสุด) */}
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <div className="min-w-0">
             <article>
               <div className="flex flex-wrap items-center gap-3 text-sm">
-                <span className="rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
-                  {post.category}
-                </span>
+                {post.category && (
+                  <span className="rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
+                    {post.category}
+                  </span>
+                )}
                 <time dateTime={post.date} className="text-cocoa-soft">
                   {formatDate(post.date)}
                 </time>
@@ -130,9 +135,11 @@ function PostPage() {
                 <p className="font-hand text-lg font-semibold">{post.author}</p>
               </div>
             </div>
-            <p className="mt-4 text-sm leading-relaxed text-cocoa-soft">
-              คนทำ Friendly Heart พื้นที่เล็ก ๆ ที่ชวนทุกคนมาค่อย ๆ พักใจ
-            </p>
+            {post.author === "Nami" && (
+              <p className="mt-4 text-sm leading-relaxed text-cocoa-soft">
+                คนทำ Friendly Heart พื้นที่เล็ก ๆ ที่ชวนทุกคนมาค่อย ๆ พักใจ
+              </p>
+            )}
             <p className="mt-3 text-sm leading-relaxed text-cocoa-soft">
               บทความเป็นกำลังใจจากเพื่อนคนหนึ่ง ไม่ได้แทนคำแนะนำจากผู้เชี่ยวชาญนะ
             </p>

@@ -5,4 +5,5 @@ export const demoAccount = {
   email: "friend@example.com",
   password: "heart1234",
   avatar: null, // null = ยังไม่มีรูป ให้แสดงรูป default
+  bio: "",
 };

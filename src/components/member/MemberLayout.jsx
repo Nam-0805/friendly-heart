@@ -1,15 +1,11 @@
-import { Navigate, NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet } from "react-router";
 import { useAuth } from "@/auth/AuthContext";
 import { memberMenus } from "@/data/memberMenus";
 import Avatar from "./Avatar";
 
-// โครงของหน้าสมาชิก: Sidebar อยู่ซ้าย ส่วน <Outlet /> คือหน้าที่เลือก (โปรไฟล์ / เปลี่ยนรหัสผ่าน)
+// โครงของหน้าสมาชิก (อยู่ใน RequireLogin จึงมี user แน่นอน): Sidebar อยู่ซ้าย ส่วน <Outlet /> คือหน้าที่เลือก (โปรไฟล์ / เปลี่ยนรหัสผ่าน)
 function MemberLayout() {
   const { user } = useAuth();
-  const { pathname } = useLocation();
-
-  // ยังไม่เข้าสู่ระบบ: ไปหน้าเข้าสู่ระบบก่อน เสร็จแล้วจะพากลับมาหน้านี้
-  if (!user) return <Navigate to="/login" state={{ from: pathname }} replace />;
 
   return (
     <main className="min-h-[70vh] bg-stories px-6 py-10 md:py-16">

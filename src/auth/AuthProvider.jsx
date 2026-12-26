@@ -13,7 +13,13 @@ function AuthProvider({ children }) {
   const account = accounts.find((a) => a.email === userEmail);
   // ส่งให้หน้าอื่นเฉพาะข้อมูลที่ต้องแสดง ไม่เอารหัสผ่านไปด้วย
   const user = account
-    ? { name: account.name, username: account.username, email: account.email, avatar: account.avatar }
+    ? {
+        name: account.name,
+        username: account.username,
+        email: account.email,
+        avatar: account.avatar,
+        bio: account.bio,
+      }
     : null;
 
   // แก้ข้อมูลบัญชีของคนที่เข้าสู่ระบบอยู่ บัญชีอื่นคงเดิม
@@ -33,6 +39,7 @@ function AuthProvider({ children }) {
       email: email.trim().toLowerCase(),
       password,
       avatar: null,
+      bio: "",
     };
 
     const errors = {};
@@ -60,10 +67,10 @@ function AuthProvider({ children }) {
   }
 
   // คืนค่าเป็น errors เหมือน signUp
-  function updateProfile({ name, username, avatar }) {
+  function updateProfile({ name, username, avatar, bio }) {
     const otherAccounts = accounts.filter((a) => a.email !== userEmail); // ชื่อผู้ใช้เดิมของตัวเองใช้ต่อได้
     if (isUsernameTaken(username.trim(), otherAccounts)) return { username: "ชื่อผู้ใช้นี้มีคนใช้แล้ว" };
-    updateAccount({ name: name.trim(), username: username.trim(), avatar });
+    updateAccount({ name: name.trim(), username: username.trim(), avatar, bio: bio.trim() });
     return {};
   }
 

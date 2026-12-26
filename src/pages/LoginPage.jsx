@@ -8,13 +8,14 @@ import AuthCard from "@/components/auth/AuthCard";
 import FormField from "@/components/auth/FormField";
 import { usePageTitle } from "@/lib/usePageTitle";
 
-// หน้าเข้าสู่ระบบ: /login
-function LoginPage() {
+// หน้าเข้าสู่ระบบ: /login และของแผงแอดมิน: /admin/login (isAdmin)
+function LoginPage({ isAdmin = false }) {
   const { user, logIn } = useAuth();
   const { state } = useLocation(); // from = หน้าที่กดมา, email = อีเมลที่เพิ่งสมัครเสร็จ
   const [form, setForm] = useState({ email: state?.email ?? "", password: "" });
   const [errors, setErrors] = useState({});
-  usePageTitle("เข้าสู่ระบบ");
+  const title = isAdmin ? "เข้าสู่ระบบแผงแอดมิน" : "เข้าสู่ระบบ";
+  usePageTitle(title);
 
   function handleChange(event) {
     const { name, value } = event.target;
@@ -34,12 +35,13 @@ function LoginPage() {
     else toast.success("เข้าสู่ระบบแล้ว", { description: "ดีใจที่ได้เจอกันนะ" });
   }
 
-  // เข้าสู่ระบบสำเร็จ user จะมีค่า: พากลับไปหน้าที่กดมา (เช่น บทความที่อ่านค้างอยู่) ถ้าไม่มีก็ไปหน้าแรก
-  if (user) return <Navigate to={state?.from ?? "/"} replace />;
+  const homePath = isAdmin ? "/admin/articles" : "/";
+  // เข้าสู่ระบบสำเร็จ user จะมีค่า: พากลับไปหน้าที่กดมา (เช่น บทความที่อ่านค้างอยู่) ถ้าไม่มีก็ไปหน้าหลัก
+  if (user) return <Navigate to={state?.from ?? homePath} replace />;
 
   return (
-    <AuthCard>
-      <h1 className="text-center font-hand text-3xl font-bold">เข้าสู่ระบบ</h1>
+    <AuthCard isFullHeight={isAdmin}>
+      <h1 className="text-center font-hand text-3xl font-bold">{title}</h1>
       <p className="mt-6 rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
         ตอนนี้เป็นระบบทดลอง ลองใช้บัญชีตัวอย่างได้เลย
         <br />
@@ -77,16 +79,27 @@ function LoginPage() {
         </button>
       </form>
 
-      <p className="mt-6 text-center text-cocoa-soft">
-        ยังไม่มีบัญชี?{" "}
-        <Link
-          to="/signup"
-          state={state}
-          className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
-        >
-          สมัครสมาชิก
-        </Link>
-      </p>
+      {isAdmin ? (
+        <p className="mt-6 text-center">
+          <Link
+            to="/"
+            className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+          >
+            กลับไปหน้าเว็บ
+          </Link>
+        </p>
+      ) : (
+        <p className="mt-6 text-center text-cocoa-soft">
+          ยังไม่มีบัญชี?{" "}
+          <Link
+            to="/signup"
+            state={state}
+            className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+          >
+            สมัครสมาชิก
+          </Link>
+        </p>
+      )}
     </AuthCard>
   );
 }
