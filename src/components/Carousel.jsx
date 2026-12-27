@@ -1,9 +1,11 @@
 import { Children } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useCarousel } from "@/lib/useCarousel";
+import { useLanguage } from "@/language/LanguageContext";
 
 // แถวการ์ดแนวนอน: ปัดด้วยนิ้ว เลื่อนด้วยทัชแพด หรือกดลูกศรก็ได้
 function Carousel({ label, children }) {
+  const { t } = useLanguage();
   const { trackRef, scroll, checkScroll, scrollByStep } = useCarousel();
 
   // ขอบจางเฉพาะฝั่งที่ยังมีการ์ดซ่อนอยู่
@@ -12,8 +14,8 @@ function Carousel({ label, children }) {
   })`;
 
   const arrows = [
-    { side: "left", direction: -1, name: "เลื่อนไปการ์ดก่อนหน้า", Icon: ChevronLeft, place: "md:left-0 md:-translate-x-1/2" },
-    { side: "right", direction: 1, name: "เลื่อนไปการ์ดถัดไป", Icon: ChevronRight, place: "md:right-0 md:translate-x-1/2" },
+    { side: "left", direction: -1, name: t("เลื่อนไปการ์ดก่อนหน้า"), Icon: ChevronLeft, place: "md:left-0 md:-translate-x-1/2" },
+    { side: "right", direction: 1, name: t("เลื่อนไปการ์ดถัดไป"), Icon: ChevronRight, place: "md:right-0 md:translate-x-1/2" },
   ];
 
   return (

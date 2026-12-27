@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { flowers } from "@/data/flowers";
 import { useCarousel } from "@/lib/useCarousel";
+import { useLanguage } from "@/language/LanguageContext";
 
 const PER_PAGE = 8;
 // แบ่งดอกไม้เป็นหน้า หน้าละ 8 ดอก
@@ -13,6 +14,7 @@ const arrowClass =
 
 // ดอกไม้ให้เลือกแบบเลื่อนทีละหน้า: ปัดด้วยนิ้ว หรือกดลูกศร
 function FlowerPages({ flowerId, onSelect }) {
+  const { t } = useLanguage();
   const { trackRef, scroll, checkScroll, scrollByStep } = useCarousel();
 
   // กด "เปลี่ยนดอก" แล้วเปิดมาที่หน้าของดอกเดิมเลย ไม่ต้องเลื่อนหา
@@ -50,7 +52,7 @@ function FlowerPages({ flowerId, onSelect }) {
                   }`}
                 >
                   <img src={flower.image} alt="" className="size-14 object-contain sm:size-19" />
-                  {flower.name}
+                  {t(flower.name)}
                 </button>
               );
             })}
@@ -61,7 +63,7 @@ function FlowerPages({ flowerId, onSelect }) {
       <div className="mt-2 flex items-center justify-center gap-4">
         <button
           type="button"
-          aria-label="ดอกไม้หน้าก่อน"
+          aria-label={t("ดอกไม้หน้าก่อน")}
           aria-disabled={!scroll.left}
           onClick={() => scroll.left && scrollByStep(-1)}
           className={arrowClass}
@@ -79,11 +81,11 @@ function FlowerPages({ flowerId, onSelect }) {
           ))}
         </div>
         <p role="status" className="sr-only">
-          หน้า {scroll.page + 1} จาก {pages.length}
+          {t("หน้า {page} จาก {total}", { page: scroll.page + 1, total: pages.length })}
         </p>
         <button
           type="button"
-          aria-label="ดอกไม้หน้าถัดไป"
+          aria-label={t("ดอกไม้หน้าถัดไป")}
           aria-disabled={!scroll.right}
           onClick={() => scroll.right && scrollByStep(1)}
           className={arrowClass}

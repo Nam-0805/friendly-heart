@@ -12,12 +12,14 @@ import StoryCard from "@/components/garden/StoryCard";
 import StoryForm from "@/components/garden/StoryForm";
 import { storyTags } from "@/data/stories";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { useLanguage } from "@/language/LanguageContext";
 
 const ALL = "ทั้งสวน";
 const SAVED = "ที่เก็บไว้";
 const filterOptions = [ALL, ...storyTags.map((tag) => tag.name), SAVED];
 
 function Garden({ owner, email }) {
+  const { t } = useLanguage();
   const [stories, setStories] = useState(getStories);
   const [flowerId, setFlowerId] = useState(() => getMyFlower(owner));
   const [savedIds, setSavedIds] = useState(() => getSavedIds(owner));
@@ -64,7 +66,7 @@ function Garden({ owner, email }) {
   function handleDelete() {
     setStories(deleteStory(storyToDelete.id));
     setOpenId(null);
-    toast.success("ลบเรื่องแล้ว");
+    toast.success(t("ลบเรื่องแล้ว"));
   }
 
   // เปิดดอกล่าสุดของเราในทุ่ง (เรื่องใหม่อยู่ต้นรายการ จึงเจอเรื่องล่าสุดก่อน)
@@ -115,12 +117,12 @@ function Garden({ owner, email }) {
               <PillFilter {...filterProps} />
             </div>
 
-            <h2 className="sr-only">เรื่องในสวน</h2>
+            <h2 className="sr-only">{t("เรื่องในสวน")}</h2>
             {shown.length === 0 && (
               <p className="rounded-3xl bg-white p-7 text-center text-cocoa-soft shadow-sm">
                 {selected === SAVED
-                  ? "ยังไม่ได้เก็บเรื่องไหนไว้ เจอเรื่องที่ชอบ กด “เก็บไว้” ได้เลย"
-                  : "แปลงนี้ยังว่างอยู่ มาปลูกเรื่องแรกกันไหม"}
+                  ? t("ยังไม่ได้เก็บเรื่องไหนไว้ เจอเรื่องที่ชอบ กด “เก็บไว้” ได้เลย")
+                  : t("แปลงนี้ยังว่างอยู่ มาปลูกเรื่องแรกกันไหม")}
               </p>
             )}
             {shown.map((story) => (
@@ -148,7 +150,7 @@ function Garden({ owner, email }) {
           </div>
 
           <aside
-            aria-label="การดูแลสวน"
+            aria-label={t("การดูแลสวน")}
             className="flex flex-col gap-4 lg:col-start-2 xl:col-start-3 xl:row-start-1"
           >
             <GardenCare />
@@ -159,9 +161,9 @@ function Garden({ owner, email }) {
       <ConfirmDialog
         open={isConfirming}
         onOpenChange={setIsConfirming}
-        title="ลบเรื่องนี้ไหม?"
-        description="ดอกของเรื่องนี้จะหายไปจากทุ่งด้วย"
-        confirmLabel="ลบ"
+        title={t("ลบเรื่องนี้ไหม?")}
+        description={t("ดอกของเรื่องนี้จะหายไปจากทุ่งด้วย")}
+        confirmLabel={t("ลบ")}
         onConfirm={handleDelete}
         isDanger
       />
@@ -172,7 +174,8 @@ function Garden({ owner, email }) {
 // หน้าสวนเรื่องดี ๆ
 // key ทำให้เริ่มหน้าใหม่เมื่อเปลี่ยนคน (เข้า/ออกจากระบบ) ดอกและเรื่องที่เก็บไว้จึงไม่ปนกัน
 function GardenPage() {
-  usePageTitle("สวนเรื่องดี ๆ");
+  const { t } = useLanguage();
+  usePageTitle(t("สวนเรื่องดี ๆ"));
   const { user } = useAuth();
   const owner = user?.email ?? "guest";
   return <Garden key={owner} owner={owner} email={user?.email ?? null} />;

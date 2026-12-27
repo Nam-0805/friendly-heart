@@ -7,6 +7,7 @@ import CompanionCard from "./CompanionCard";
 import FlowerScatter from "./garden/FlowerScatter";
 import GroundingCard from "./GroundingCard";
 import QuoteCard from "./QuoteCard";
+import { useLanguage } from "@/language/LanguageContext";
 
 // สีพื้นหลังของแต่ละจังหวะหายใจ
 const phaseColors = {
@@ -17,6 +18,7 @@ const phaseColors = {
 };
 
 function BreakSection() {
+  const { t } = useLanguage();
   const breathing = useBreathing(); // อยู่ตรงนี้เพราะทั้งพื้นหลังและวงกลมต้องรู้จังหวะเดียวกัน
 
   return (
@@ -46,9 +48,9 @@ function BreakSection() {
       <section id="breathe" className="relative mx-auto max-w-6xl scroll-mt-16 px-6 pt-16 pb-28 sm:pb-24">
         <div className="text-center">
           <h2 className="font-hand text-4xl leading-tight font-bold text-leaf md:text-[56px]">
-            มุมพักใจ 1 นาที
+            {t("มุมพักใจ 1 นาที")}
           </h2>
-          <p className="mt-3 text-cocoa-soft">ทำได้ทุกที่ ไม่ต้องสมัครสมาชิก</p>
+          <p className="mt-3 text-cocoa-soft">{t("ทำได้ทุกที่ ไม่ต้องสมัครสมาชิก")}</p>
         </div>
 
         {/* บน: วงกลมหายใจ / ล่าง: การ์ดแนวนอน เลื่อนดูได้ */}
@@ -56,18 +58,18 @@ function BreakSection() {
           <BreathingCard breathing={breathing} />
         </div>
         <div className="mt-6">
-          <Carousel label="การ์ดพักใจ">
+          <Carousel label={t("การ์ดพักใจ")}>
             <GroundingCard />
             <QuoteCard />
             <CompanionCard
-              title="เพื่อนสัตว์ของวันนี้"
-              question="วันนี้ใครจะมา เป็นเพื่อนคุณนะ"
+              title={t("เพื่อนสัตว์ของวันนี้")}
+              question={t("วันนี้ใครจะมา เป็นเพื่อนคุณนะ")}
               friends={animals}
               theme="green"
             />
             <CompanionCard
-              title="ดอกไม้ของวันนี้"
-              question="วันนี้ดอกไหน บานเพื่อคุณนะ"
+              title={t("ดอกไม้ของวันนี้")}
+              question={t("วันนี้ดอกไหน บานเพื่อคุณนะ")}
               friends={flowers}
               theme="purple"
             />

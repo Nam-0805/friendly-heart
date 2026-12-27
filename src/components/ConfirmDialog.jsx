@@ -8,10 +8,12 @@ import {
   AlertDialogDescription,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { useLanguage } from "@/language/LanguageContext";
 
 // กล่องถามยืนยัน ใช้ร่วมกันทั้งเปลี่ยนรหัสผ่าน ลบบทความ และลบหมวดหมู่
 // ตัวแม่สั่งเปิด-ปิดผ่าน open และ onOpenChange / isDanger = ปุ่มสีแดงสำหรับการลบ
 function ConfirmDialog({ open, onOpenChange, title, description, confirmLabel, onConfirm, isDanger }) {
+  const { t } = useLanguage();
   const openerRef = useRef(null); // จำจุดที่กดไว้ ปิดแล้วโฟกัสกลับที่เดิม
 
   return (
@@ -30,7 +32,7 @@ function ConfirmDialog({ open, onOpenChange, title, description, confirmLabel, o
       >
         <AlertDialogCancel
           variant="ghost"
-          aria-label="ปิด"
+          aria-label={t("ปิด")}
           className="absolute top-3 right-3 size-11 rounded-full! p-0 hover:bg-cocoa/5"
         >
           <X className="size-5" />
@@ -40,7 +42,7 @@ function ConfirmDialog({ open, onOpenChange, title, description, confirmLabel, o
         {/* ! ต่อท้าย class = ให้ชนะ class เดิมของปุ่ม shadcn */}
         <div className="mt-2 flex flex-wrap justify-center gap-3">
           <AlertDialogCancel className="h-12! rounded-full! border-sage-dark! bg-white px-7! text-base! font-semibold! hover:bg-sage-light">
-            ยกเลิก
+            {t("ยกเลิก")}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Check } from "lucide-react";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ขั้นตอนของเทคนิค 5-4-3-2-1
 const steps = [
@@ -11,6 +12,7 @@ const steps = [
 ];
 
 function GroundingCard() {
+  const { t } = useLanguage();
   const [checked, setChecked] = useState([]); // เลข count ของข้อที่ติ๊กแล้ว เช่น [5, 4]
 
   // ติ๊กแล้วกดซ้ำ = เอาติ๊กออก
@@ -23,9 +25,9 @@ function GroundingCard() {
   return (
     <div className="h-full rounded-[2rem] bg-[#FBF0C4] p-5 shadow-sm sm:p-7">
       <h3 className="font-hand text-xl font-bold text-[#7A5A12]">
-        กลับมาอยู่กับตอนนี้ <span className="whitespace-nowrap">5-4-3-2-1</span>
+        {t("กลับมาอยู่กับตอนนี้")} <span className="whitespace-nowrap">5-4-3-2-1</span>
       </h3>
-      <p className="mt-1 text-sm text-cocoa-soft">ทำทีละข้อช้า ๆ เจอแล้วกดติ๊กได้เลย ไม่ต้องรีบ</p>
+      <p className="mt-1 text-sm text-cocoa-soft">{t("ทำทีละข้อช้า ๆ เจอแล้วกดติ๊กได้เลย ไม่ต้องรีบ")}</p>
 
       <div className="mt-4 flex flex-col gap-2.5">
         {steps.map(({ count, title, text }) => {
@@ -49,8 +51,8 @@ function GroundingCard() {
                 {isChecked ? <Check className="size-5" /> : count}
               </span>
               <span className={isChecked ? "text-cocoa-soft line-through" : ""}>
-                <span className="block text-[15px] font-semibold">{title}</span>
-                <span className="block text-[13px] leading-relaxed text-cocoa-soft">{text}</span>
+                <span className="block text-[15px] font-semibold">{t(title)}</span>
+                <span className="block text-[13px] leading-relaxed text-cocoa-soft">{t(text)}</span>
               </span>
             </button>
           );
@@ -59,8 +61,8 @@ function GroundingCard() {
 
       <p role="status" className="mt-4 text-center text-sm font-semibold text-[#7A5A12]">
         {checked.length === steps.length
-          ? "ครบทั้ง 5 ข้อแล้ว กลับมาอยู่ตรงนี้ด้วยกันนะ"
-          : `ติ๊กแล้ว ${checked.length} จาก ${steps.length} ข้อ`}
+          ? t("ครบทั้ง 5 ข้อแล้ว กลับมาอยู่ตรงนี้ด้วยกันนะ")
+          : t("ติ๊กแล้ว {checked} จาก {total} ข้อ", { checked: checked.length, total: steps.length })}
       </p>
     </div>
   );

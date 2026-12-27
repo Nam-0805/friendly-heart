@@ -2,6 +2,7 @@ import { CalendarDays, Flower2, Heart, UserRound } from "lucide-react";
 import { Link } from "react-router";
 import { useAuth } from "@/auth/AuthContext";
 import { usePostLike } from "@/lib/usePostLike";
+import { useLanguage } from "@/language/LanguageContext";
 
 function BlogCard({
   id,
@@ -15,6 +16,7 @@ function BlogCard({
   onRequireLogin,
   coverColor = "bg-butter/60",
 }) {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const { isLiked, totalLikes, toggle } = usePostLike(id, likes);
   const postUrl = `/post/${id}`; // หน้าอ่านบทความเต็ม
@@ -41,7 +43,7 @@ function BlogCard({
       <div className="flex flex-1 flex-col p-6">
         {category && (
           <span className="mb-4 self-start rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
-            {category}
+            {t(category)}
           </span>
         )}
         <h3 className="line-clamp-2 font-hand text-xl font-semibold leading-snug">
@@ -62,7 +64,7 @@ function BlogCard({
             type="button"
             onClick={user ? toggle : onRequireLogin}
             aria-pressed={isLiked}
-            aria-label={`กดหัวใจให้ ${title} ตอนนี้มี ${totalLikes} ดวง`}
+            aria-label={t("กดหัวใจให้ {title} ตอนนี้มี {totalLikes} ดวง", { title, totalLikes })}
             className={`ml-auto flex min-h-11 items-center gap-1.5 rounded-full px-4 font-semibold text-cocoa transition motion-safe:active:scale-95 ${
               isLiked ? "bg-blush" : "bg-peach hover:bg-blush"
             }`}

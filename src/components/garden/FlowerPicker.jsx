@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { flowers, getFlowerImage, getFlowerName } from "@/data/flowers";
 import FlowerPages from "./FlowerPages";
+import { useLanguage } from "@/language/LanguageContext";
 
 // เลือกดอกไม้ประจำตัว: ยังไม่เลือก = แสดงดอกให้เลือก / เลือกแล้ว = ย่อเหลือดอกเดียว กดเปลี่ยนได้
 function FlowerPicker({ flowerId, onSelect }) {
+  const { t } = useLanguage();
   const [isChoosing, setIsChoosing] = useState(!flowerId);
   const [justPicked, setJustPicked] = useState(false);
 
@@ -17,7 +19,7 @@ function FlowerPicker({ flowerId, onSelect }) {
     return (
       <section
         id="my-flower"
-        aria-label="ดอกไม้ประจำตัวคุณ"
+        aria-label={t("ดอกไม้ประจำตัวคุณ")}
         className="flex scroll-mt-20 items-center gap-4 rounded-3xl bg-white p-5 shadow-sm"
       >
         <img
@@ -26,8 +28,8 @@ function FlowerPicker({ flowerId, onSelect }) {
           className="size-15 shrink-0 rounded-full bg-sage-light object-contain p-1"
         />
         <div className="min-w-0 flex-1">
-          <p className="font-hand text-lg font-bold">{getFlowerName(flowerId)}</p>
-          <p className="text-sm text-cocoa-soft">ทุกเรื่องที่คุณปลูกจะเป็นดอกนี้</p>
+          <p className="font-hand text-lg font-bold">{t(getFlowerName(flowerId))}</p>
+          <p className="text-sm text-cocoa-soft">{t("ทุกเรื่องที่คุณปลูกจะเป็นดอกนี้")}</p>
         </div>
         <button
           type="button"
@@ -35,7 +37,7 @@ function FlowerPicker({ flowerId, onSelect }) {
           onClick={() => setIsChoosing(true)}
           className="min-h-11 shrink-0 rounded-full border border-sage-dark bg-white px-4 text-sm font-semibold hover:bg-sage-light"
         >
-          เปลี่ยนดอก
+          {t("เปลี่ยนดอก")}
         </button>
       </section>
     );
@@ -48,11 +50,11 @@ function FlowerPicker({ flowerId, onSelect }) {
       className="scroll-mt-20 rounded-3xl bg-white p-5 shadow-sm md:p-6"
     >
       <h2 id="my-flower-title" className="font-hand text-xl font-bold">
-        เลือกดอกไม้ประจำตัวคุณ
+        {t("เลือกดอกไม้ประจำตัวคุณ")}
       </h2>
       <p className="mt-0.5 text-[15px] leading-relaxed text-cocoa-soft">
-        ทุกเรื่องที่คุณปลูกจะบานเป็นดอกนี้ในทุ่ง เปลี่ยนทีหลังได้{" "}
-        <span className="whitespace-nowrap">มี {flowers.length} ดอก เลื่อนดูได้</span>
+        {t("ทุกเรื่องที่คุณปลูกจะบานเป็นดอกนี้ในทุ่ง เปลี่ยนทีหลังได้")}{" "}
+        <span className="whitespace-nowrap">{t("มี {count} ดอก เลื่อนดูได้", { count: flowers.length })}</span>
       </p>
       <FlowerPages flowerId={flowerId} onSelect={handleSelect} />
     </section>

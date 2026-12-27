@@ -5,10 +5,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useLanguage } from "@/language/LanguageContext";
 
 // Dropdown เลือก 1 อย่าง options = [{ value, label }]
 // className ใช้ปรับรูปทรง เช่น ตัวกรองเป็นทรงแคปซูล ช่องในฟอร์มเป็นมุมมน
 function OptionSelect({ value, onChange, options, placeholder, className, ...triggerProps }) {
+  const { t } = useLanguage();
+
   return (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger
@@ -24,7 +27,7 @@ function OptionSelect({ value, onChange, options, placeholder, className, ...tri
             value={option.value}
             className="min-h-11 rounded-xl pl-3 text-base focus:bg-sage-light"
           >
-            {option.label}
+            {t(option.label)}
           </SelectItem>
         ))}
       </SelectContent>

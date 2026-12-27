@@ -3,11 +3,13 @@ import { useAuth } from "@/auth/AuthContext";
 import CareNotice from "@/components/CareNotice";
 import Avatar from "@/components/member/Avatar";
 import { checkText } from "@/lib/checkText";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ช่องแสดงความคิดเห็น
 // ยังไม่เข้าสู่ระบบ: พิมพ์ไม่ได้ (readOnly) และแจ้งตั้งแต่แตะช่อง ไม่ใช่ปล่อยให้พิมพ์จนเสร็จก่อน
 // เข้าสู่ระบบแล้ว: พิมพ์และส่งได้ แต่ยังเก็บไว้แค่ในหน้านี้ เพราะยังไม่มี Backend
 function CommentForm({ onRequireLogin }) {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const [text, setText] = useState("");
   const [comments, setComments] = useState([]);
@@ -44,7 +46,7 @@ function CommentForm({ onRequireLogin }) {
     <section className="mt-10">
       <form onSubmit={handleSubmit}>
         <label htmlFor="comment" className="font-hand text-xl font-semibold">
-          ความคิดเห็น
+          {t("ความคิดเห็น")}
         </label>
         <textarea
           id="comment"
@@ -57,23 +59,23 @@ function CommentForm({ onRequireLogin }) {
           readOnly={!user}
           onClick={user ? undefined : onRequireLogin}
           onKeyDown={handleKeyDown}
-          placeholder="อ่านแล้วรู้สึกยังไงบ้าง"
+          placeholder={t("อ่านแล้วรู้สึกยังไงบ้าง")}
           className="mt-3 block w-full resize-none rounded-2xl border border-cocoa/15 bg-white p-4 placeholder:text-cocoa-soft"
         />
         {notice && (
           <div className="mt-3">
-            <CareNotice type={notice} onContinue={sendComment} continueLabel="ส่งความคิดเห็นนี้ต่อ" />
+            <CareNotice type={notice} onContinue={sendComment} continueLabel={t("ส่งความคิดเห็นนี้ต่อ")} />
           </div>
         )}
         <div className="mt-3 flex items-center justify-end gap-4">
           {user && (
-            <p className="text-sm text-cocoa-soft">ตอนนี้ความคิดเห็นจะอยู่แค่ในหน้านี้ ออกจากหน้าแล้วหายไป</p>
+            <p className="text-sm text-cocoa-soft">{t("ตอนนี้ความคิดเห็นจะอยู่แค่ในหน้านี้ ออกจากหน้าแล้วหายไป")}</p>
           )}
           <button
             type="submit"
             className="min-h-11 shrink-0 rounded-full bg-sage px-8 font-semibold hover:bg-sage-dark"
           >
-            ส่ง
+            {t("ส่ง")}
           </button>
         </div>
       </form>

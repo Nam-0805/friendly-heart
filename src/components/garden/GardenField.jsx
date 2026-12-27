@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from "react";
 import FieldBreeze from "./FieldBreeze";
 import FlowerInField from "./FlowerInField";
 import FlowerSimulation from "./FlowerSimulation";
+import { useLanguage } from "@/language/LanguageContext";
 
 const simOptions = [0, 10, 100, 500, 1000]; // 0 = ทุ่งตอนนี้ ไม่มีดอกจำลอง
 
 // ภาพทุ่งด้านบนของหน้าสวน: เรื่อง 1 เรื่อง = ดอกไม้ 1 ดอก
 function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasNoFlower, plantHref }) {
+  const { t } = useLanguage();
   const fieldRef = useRef(null);
   const [field, setField] = useState({ width: 0, height: 0 });
   const [simTotal, setSimTotal] = useState(0); // ลองดูว่าทุ่งจะเป็นยังไงถ้ามีเรื่องเท่านี้
@@ -56,31 +58,31 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
         <FieldBreeze />
 
         <div className="absolute inset-x-4 top-10 z-10 flex flex-col items-center text-center md:top-14">
-          <h1 className="font-hand text-[42px] leading-tight font-bold md:text-[64px]">สวนเรื่องดี ๆ</h1>
+          <h1 className="font-hand text-[42px] leading-tight font-bold md:text-[64px]">{t("สวนเรื่องดี ๆ")}</h1>
           <p className="mt-2 leading-relaxed font-medium md:text-lg">
-            หนึ่งเรื่องดี ๆ คือดอกไม้หนึ่งดอก
+            {t("หนึ่งเรื่องดี ๆ คือดอกไม้หนึ่งดอก")}
             <br />
-            ทุ่งนี้โตขึ้นเพราะพวกเราทุกคน
+            {t("ทุ่งนี้โตขึ้นเพราะพวกเราทุกคน")}
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-2.5">
             <a
               href={plantHref}
               className="flex min-h-12 items-center rounded-full bg-sage px-7 font-hand text-[17px] font-semibold hover:bg-sage-dark"
             >
-              ปลูกเรื่องดี ๆ
+              {t("ปลูกเรื่องดี ๆ")}
             </a>
             <button
               type="button"
               onClick={onFindMine}
               className="min-h-12 rounded-full bg-white/90 px-6 font-hand text-[17px] font-semibold hover:bg-white"
             >
-              หาดอกของฉัน
+              {t("หาดอกของฉัน")}
             </button>
           </div>
           <div role="status">
             {hasNoFlower && (
               <p className="mt-3 rounded-2xl bg-white px-4 py-2.5 text-[15px]">
-                ยังไม่มีดอกของคุณเลย มาปลูกดอกแรกกันนะ
+                {t("ยังไม่มีดอกของคุณเลย มาปลูกดอกแรกกันนะ")}
               </p>
             )}
           </div>
@@ -103,7 +105,7 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
       <div className="bg-paper px-4 pt-1 text-center">
         <div role="group" aria-labelledby="sim-title" className="flex flex-wrap items-center justify-center gap-2">
           <p id="sim-title" className="w-full text-[15px] font-medium md:mr-2 md:w-auto">
-            ลองดูทุ่งตอนมีเรื่องดี ๆ มากขึ้น
+            {t("ลองดูทุ่งตอนมีเรื่องดี ๆ มากขึ้น")}
           </p>
           {simOptions.map((option) => (
             <button
@@ -115,12 +117,12 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
                 simTotal === option ? "bg-sage-dark" : "bg-sage-light hover:bg-sage"
               }`}
             >
-              {option === 0 ? "ตอนนี้" : option.toLocaleString("th-TH")}
+              {option === 0 ? t("ตอนนี้") : option.toLocaleString("th-TH")}
             </button>
           ))}
         </div>
         <p role="status" className="mt-2 min-h-5 text-[13px] text-cocoa-soft">
-          {simTotal > 0 && "ดอกเล็ก ๆ ที่ไม่มีชื่อเป็นดอกจำลอง ดอกที่มีชื่อเท่านั้นที่กดอ่านเรื่องได้"}
+          {simTotal > 0 && t("ดอกเล็ก ๆ ที่ไม่มีชื่อเป็นดอกจำลอง ดอกที่มีชื่อเท่านั้นที่กดอ่านเรื่องได้")}
         </p>
       </div>
     </>

@@ -1,13 +1,15 @@
 import { Bookmark, Check, Leaf } from "lucide-react";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ตัวเลือกแปลงดอกไม้: จอใหญ่เป็นเสาป้ายไม้ (Signpost) / มือถือเป็นแถวปุ่มเลื่อนซ้ายขวา (Pills)
 // สองแบบรับ props เหมือนกัน และ GardenPage เลือกแสดงตามขนาดจอ
 
 export function SignpostFilter({ options, selected, onSelect }) {
+  const { t } = useLanguage();
   return (
     <div role="group" aria-labelledby="signpost-title">
       <p id="signpost-title" className="mb-2 flex items-center justify-center gap-1.5 font-hand font-bold">
-        <Leaf className="size-4.5 text-leaf" aria-hidden="true" /> เดินชมสวนทางนี้
+        <Leaf className="size-4.5 text-leaf" aria-hidden="true" /> {t("เดินชมสวนทางนี้")}
       </p>
       <div className="relative flex flex-col items-center gap-3 pt-3.5 pb-12">
         <span
@@ -36,7 +38,7 @@ export function SignpostFilter({ options, selected, onSelect }) {
                 } ${isActive ? "bg-sage-dark" : "bg-plank"}`}
               >
                 {option === "ที่เก็บไว้" && <Bookmark className="size-4" aria-hidden="true" />}
-                {option}
+                {t(option)}
                 {isActive && <Check className="size-4" aria-hidden="true" />}
               </span>
             </button>
@@ -48,10 +50,11 @@ export function SignpostFilter({ options, selected, onSelect }) {
 }
 
 export function PillFilter({ options, selected, onSelect }) {
+  const { t } = useLanguage();
   return (
     <div
       role="group"
-      aria-label="เลือกแปลงดอกไม้"
+      aria-label={t("เลือกแปลงดอกไม้")}
       className="-mx-4 flex gap-2 overflow-x-auto px-4 py-1 [scrollbar-width:none]"
     >
       {options.map((option) => {
@@ -66,7 +69,7 @@ export function PillFilter({ options, selected, onSelect }) {
               isActive ? "border-leaf bg-sage" : "border-sage bg-white"
             }`}
           >
-            {option}
+            {t(option)}
           </button>
         );
       })}

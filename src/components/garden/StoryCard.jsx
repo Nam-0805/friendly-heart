@@ -1,6 +1,7 @@
 import { getFlowerImage } from "@/data/flowers";
 import { reactionNames } from "@/data/stories";
 import StoryTalk from "./StoryTalk";
+import { useLanguage } from "@/language/LanguageContext";
 
 const quietButton = "min-h-11 rounded-full px-3 text-sm hover:bg-sage-light";
 
@@ -18,6 +19,7 @@ function StoryCard({
   onDelete,
   onAddComment,
 }) {
+  const { t } = useLanguage();
   // id กับ tabIndex มีไว้ให้กดจากดอกในทุ่งแล้วเลื่อนมาที่การ์ดนี้
   const cardProps = { id: `story-${story.id}`, tabIndex: -1 };
 
@@ -25,12 +27,12 @@ function StoryCard({
     return (
       <article {...cardProps} className="rounded-3xl bg-white p-5 shadow-sm outline-none">
         <p role="status" className="text-[15px] leading-relaxed">
-          ขอบคุณที่ช่วยดูแลสวน เราซ่อนเรื่องนี้จากหน้าของคุณให้แล้ว
+          {t("ขอบคุณที่ช่วยดูแลสวน เราซ่อนเรื่องนี้จากหน้าของคุณให้แล้ว")}
           <br />
-          <span className="text-sm text-cocoa-soft">ตอนนี้สวนยังไม่มีคนคอยรับรายงาน จึงยังไม่ได้ส่งต่อให้ใคร</span>
+          <span className="text-sm text-cocoa-soft">{t("ตอนนี้สวนยังไม่มีคนคอยรับรายงาน จึงยังไม่ได้ส่งต่อให้ใคร")}</span>
         </p>
         <button type="button" onClick={onReport} className={`${quietButton} -ml-3 font-semibold text-leaf`}>
-          แสดงเรื่องนี้อีกครั้ง
+          {t("แสดงเรื่องนี้อีกครั้ง")}
         </button>
       </article>
     );
@@ -64,25 +66,25 @@ function StoryCard({
       <div className="flex items-start gap-2">
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold break-words">
-            {story.author}
-            <span className="ml-2 text-[13px] font-normal text-cocoa-soft">{story.when}</span>
+            {t(story.author)}
+            <span className="ml-2 text-[13px] font-normal text-cocoa-soft">{t(story.when)}</span>
           </h3>
-          <p className="text-sm font-semibold text-leaf">{story.tag}</p>
+          <p className="text-sm font-semibold text-leaf">{t(story.tag)}</p>
         </div>
         {story.isSample && (
           <span className="shrink-0 rounded-full bg-butter/60 px-2.5 py-1 text-xs font-semibold">
-            ตัวอย่าง
+            {t("ตัวอย่าง")}
           </span>
         )}
       </div>
 
       {story.text && (
-        <p className="text-[17px] leading-relaxed break-words whitespace-pre-line">{story.text}</p>
+        <p className="text-[17px] leading-relaxed break-words whitespace-pre-line">{t(story.text)}</p>
       )}
       {story.image && (
         <img
           src={story.image}
-          alt={story.imageAlt}
+          alt={t(story.imageAlt)}
           className="max-h-105 w-full rounded-2xl object-cover"
         />
       )}
@@ -103,7 +105,7 @@ function StoryCard({
                   : "border-cocoa/15 bg-white hover:bg-cocoa/5"
               }`}
             >
-              {name}
+              {t(name)}
             </button>
           );
         })}
@@ -114,14 +116,14 @@ function StoryCard({
             aria-pressed={isSaved}
             className={`${quietButton} font-semibold text-leaf`}
           >
-            {isSaved ? "เก็บแล้ว" : "เก็บไว้"}
+            {isSaved ? t("เก็บแล้ว") : t("เก็บไว้")}
           </button>
           <button
             type="button"
             onClick={onDelete ?? onReport}
             className={`${quietButton} text-cocoa-soft`}
           >
-            {onDelete ? "ลบ" : "รายงาน"}
+            {onDelete ? t("ลบ") : t("รายงาน")}
           </button>
         </div>
       </div>

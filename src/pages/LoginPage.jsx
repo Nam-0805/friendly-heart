@@ -7,14 +7,16 @@ import { validateLogin } from "@/auth/validate";
 import AuthCard from "@/components/auth/AuthCard";
 import FormField from "@/components/auth/FormField";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { useLanguage } from "@/language/LanguageContext";
 
 // หน้าเข้าสู่ระบบ: /login และของแผงแอดมิน: /admin/login (isAdmin)
 function LoginPage({ isAdmin = false }) {
+  const { t } = useLanguage();
   const { user, logIn } = useAuth();
   const { state } = useLocation(); // from = หน้าที่กดมา, email = อีเมลที่เพิ่งสมัครเสร็จ
   const [form, setForm] = useState({ email: state?.email ?? "", password: "" });
   const [errors, setErrors] = useState({});
-  const title = isAdmin ? "เข้าสู่ระบบแผงแอดมิน" : "เข้าสู่ระบบ";
+  const title = isAdmin ? t("เข้าสู่ระบบแผงแอดมิน") : t("เข้าสู่ระบบ");
   usePageTitle(title);
 
   function handleChange(event) {
@@ -32,7 +34,7 @@ function LoginPage({ isAdmin = false }) {
 
     const firstError = Object.keys(newErrors)[0];
     if (firstError) document.getElementById(firstError).focus();
-    else toast.success("เข้าสู่ระบบแล้ว", { description: "ดีใจที่ได้เจอกันนะ" });
+    else toast.success(t("เข้าสู่ระบบแล้ว"), { description: t("ดีใจที่ได้เจอกันนะ") });
   }
 
   const homePath = isAdmin ? "/admin/articles" : "/";
@@ -43,22 +45,22 @@ function LoginPage({ isAdmin = false }) {
     <AuthCard isFullHeight={isAdmin}>
       <h1 className="text-center font-hand text-3xl font-bold">{title}</h1>
       <p className="mt-6 rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
-        ตอนนี้เป็นระบบทดลอง ลองใช้บัญชีตัวอย่างได้เลย
+        {t("ตอนนี้เป็นระบบทดลอง ลองใช้บัญชีตัวอย่างได้เลย")}
         <br />
         {!isAdmin && (
           <>
-            สมาชิก <strong>{demoMember.email}</strong>
+            {t("สมาชิก")} <strong>{demoMember.email}</strong>
             <br />
           </>
         )}
-        แอดมิน <strong>{demoAdmin.email}</strong>
+        {t("แอดมิน")} <strong>{demoAdmin.email}</strong>
         <br />
-        รหัสผ่าน <strong>{demoAdmin.password}</strong>
+        {t("รหัสผ่าน")} <strong>{demoAdmin.password}</strong>
       </p>
 
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         <FormField
-          label="อีเมล"
+          label={t("อีเมล")}
           name="email"
           type="email"
           placeholder="name@example.com"
@@ -68,10 +70,10 @@ function LoginPage({ isAdmin = false }) {
           error={errors.email}
         />
         <FormField
-          label="รหัสผ่าน"
+          label={t("รหัสผ่าน")}
           name="password"
           type="password"
-          placeholder="รหัสผ่านของคุณ"
+          placeholder={t("รหัสผ่านของคุณ")}
           autoComplete="current-password"
           value={form.password}
           onChange={handleChange}
@@ -81,7 +83,7 @@ function LoginPage({ isAdmin = false }) {
           type="submit"
           className="mt-2 min-h-12 w-full rounded-full bg-sage px-8 font-semibold hover:bg-sage-dark"
         >
-          เข้าสู่ระบบ
+          {t("เข้าสู่ระบบ")}
         </button>
       </form>
 
@@ -91,18 +93,18 @@ function LoginPage({ isAdmin = false }) {
             to="/"
             className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
           >
-            กลับไปหน้าเว็บ
+            {t("กลับไปหน้าเว็บ")}
           </Link>
         </p>
       ) : (
         <p className="mt-6 text-center text-cocoa-soft">
-          ยังไม่มีบัญชี?{" "}
+          {t("ยังไม่มีบัญชี?")}{" "}
           <Link
             to="/signup"
             state={state}
             className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
           >
-            สมัครสมาชิก
+            {t("สมัครสมาชิก")}
           </Link>
         </p>
       )}

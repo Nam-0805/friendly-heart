@@ -10,14 +10,16 @@ import RowActions from "@/components/admin/RowActions";
 import StatusBadge from "@/components/admin/StatusBadge";
 import { useLoad } from "@/lib/useLoad";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { useLanguage } from "@/language/LanguageContext";
 
 // หน้าบทความของฉัน: /my-articles (เห็นเฉพาะบทความที่ตัวเองเขียน)
 function MyArticlesPage() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const { data: posts, hasError, reload } = useLoad(getMyPosts, user.email);
   const [postToDelete, setPostToDelete] = useState(null);
   const [isConfirming, setIsConfirming] = useState(false);
-  usePageTitle("บทความของฉัน");
+  usePageTitle(t("บทความของฉัน"));
 
   if (!posts) return <LoadMessage hasError={hasError} onRetry={reload} />;
 
@@ -25,15 +27,14 @@ function MyArticlesPage() {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 tabIndex={-1} className="font-hand text-3xl font-bold">
-          บทความของฉัน
+          {t("บทความของฉัน")}
         </h1>
         <Link to="/my-articles/new" className={primaryButton}>
-          <Plus className="size-4" aria-hidden="true" /> เขียนบทความ
+          <Plus className="size-4" aria-hidden="true" /> {t("เขียนบทความ")}
         </Link>
       </div>
       <p className="mt-4 rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
-        เขียนเสร็จแล้วส่งให้แอดมินตรวจ ผ่านแล้วจะขึ้นหน้าแรก
-        ตอนนี้เป็นระบบทดลอง บทความจะหายเมื่อรีเฟรชหน้าเว็บ
+        {t("เขียนเสร็จแล้วส่งให้แอดมินตรวจ ผ่านแล้วจะขึ้นหน้าแรก ตอนนี้เป็นระบบทดลอง บทความจะหายเมื่อรีเฟรชหน้าเว็บ")}
       </p>
 
       {posts.length > 0 ? (
@@ -52,10 +53,10 @@ function MyArticlesPage() {
                 </h2>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-cocoa-soft">
                   <StatusBadge status={post.status} />
-                  {post.category ?? "ยังไม่ได้เลือกหมวด"}
+                  {t(post.category ?? "ยังไม่ได้เลือกหมวด")}
                 </div>
                 {post.status === "returned" && (
-                  <p className="mt-2 text-sm leading-relaxed break-words">แอดมินบอกว่า: {post.reviewNote}</p>
+                  <p className="mt-2 text-sm leading-relaxed break-words">{t("แอดมินบอกว่า:")} {post.reviewNote}</p>
                 )}
               </div>
               <RowActions
@@ -71,7 +72,7 @@ function MyArticlesPage() {
         </ul>
       ) : (
         <p className="py-14 text-center text-cocoa-soft">
-          ยังไม่มีบทความ มีเรื่องไหนอยากเล่าให้คนอื่นฟังไหม
+          {t("ยังไม่มีบทความ มีเรื่องไหนอยากเล่าให้คนอื่นฟังไหม")}
         </p>
       )}
 

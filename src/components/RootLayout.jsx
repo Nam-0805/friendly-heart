@@ -1,8 +1,10 @@
 import { Outlet, ScrollRestoration } from "react-router";
 import { Toaster } from "sonner";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ชั้นนอกสุดของทุกหน้า ทั้งหน้าเว็บปกติและแผงแอดมิน
 function RootLayout() {
+  const { t } = useLanguage();
   return (
     <>
       <Outlet />
@@ -12,10 +14,10 @@ function RootLayout() {
       <Toaster
         position="bottom-right"
         closeButton
-        containerAriaLabel="การแจ้งเตือน"
+        containerAriaLabel={t("การแจ้งเตือน")}
         toastOptions={{
           unstyled: true, // ใช้หน้าตาของเว็บเราแทนแบบสำเร็จรูป
-          closeButtonAriaLabel: "ปิดการแจ้งเตือน",
+          closeButtonAriaLabel: t("ปิดการแจ้งเตือน"),
           classNames: {
             toast: "relative flex w-full items-start gap-3 rounded-2xl p-4 pr-14 font-body text-cocoa shadow-lg",
             success: "bg-sage",

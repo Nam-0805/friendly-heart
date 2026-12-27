@@ -6,11 +6,13 @@ import { ANONYMOUS_FLOWER, getFlowerImage, getFlowerName } from "@/data/flowers"
 import { storyTags } from "@/data/stories";
 import { checkText } from "@/lib/checkText";
 import { IMAGE_ACCEPT, openImageFile } from "@/lib/imageFile";
+import { useLanguage } from "@/language/LanguageContext";
 
 const MAX_LENGTH = 500;
 
 // ฟอร์มปลูกเรื่องดี ๆ: ส่งเรื่องใหม่กลับไปให้ Component แม่ผ่าน onAddStory
 function StoryForm({ flowerId, onAddStory, onFindMine }) {
+  const { t } = useLanguage();
   const { user } = useAuth(); // เข้าสู่ระบบอยู่จะใช้ชื่อของสมาชิก ไม่ได้เข้าก็เขียนได้
   const [text, setText] = useState("");
   const [tag, setTag] = useState(storyTags[0].name);
@@ -93,10 +95,11 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
         </span>
         <div className="min-w-0">
           <label htmlFor="story-text" className="font-hand text-xl leading-snug font-bold">
-            วันนี้มีอะไรทำให้ยิ้มได้บ้าง?
+            {t("วันนี้มีอะไรทำให้ยิ้มได้บ้าง?")}
           </label>
           <p className="text-sm text-cocoa-soft">
-            {myFlower && `ปลูกเป็นดอก${getFlowerName(myFlower)}ของคุณ `}เรื่องเล็กแค่ไหนก็มีค่า
+            {myFlower && t("ปลูกเป็นดอก{flower}ของคุณ", { flower: getFlowerName(myFlower) })}{" "}
+            {t("เรื่องเล็กแค่ไหนก็มีค่า")}
           </p>
         </div>
       </div>
@@ -111,7 +114,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
           }}
           maxLength={MAX_LENGTH}
           rows={4}
-          placeholder="เล่าให้สวนฟังหน่อย… เช่น เช้านี้เห็นเมฆรูปกระต่ายน้อย"
+          placeholder={t("เล่าให้สวนฟังหน่อย… เช่น เช้านี้เห็นเมฆรูปกระต่ายน้อย")}
           className="block w-full resize-none rounded-3xl border-2 border-cocoa/10 bg-peach/60 px-4 pt-3.5 pb-9 leading-relaxed transition placeholder:text-cocoa-soft focus:border-apricot focus:bg-white"
         />
         <span className="absolute right-4 bottom-3 text-xs font-semibold text-cocoa-soft">
@@ -122,21 +125,21 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
       {image && (
         <div className="flex flex-col gap-3">
           <div className="relative">
-            <img src={image} alt="รูปที่เลือก" className="max-h-75 w-full rounded-2xl object-cover" />
+            <img src={image} alt={t("รูปที่เลือก")} className="max-h-75 w-full rounded-2xl object-cover" />
             <button
               type="button"
               onClick={removeImage}
               className="absolute top-2.5 right-2.5 min-h-11 rounded-full border border-sage-dark bg-white px-4 text-sm font-semibold hover:bg-sage-light"
             >
-              เอารูปออก
+              {t("เอารูปออก")}
             </button>
           </div>
           <div className="text-sm">
             <label htmlFor="story-image-alt" className="font-semibold">
-              ในรูปมีอะไร (ไม่ใส่ก็ได้)
+              {t("ในรูปมีอะไร (ไม่ใส่ก็ได้)")}
             </label>
             <p id="story-image-alt-hint" className="mt-0.5 text-cocoa-soft">
-              ช่วยให้คนตาบอดที่ใช้โปรแกรมอ่านหน้าจอรู้ว่าในรูปมีอะไร
+              {t("ช่วยให้คนตาบอดที่ใช้โปรแกรมอ่านหน้าจอรู้ว่าในรูปมีอะไร")}
             </p>
           </div>
           <input
@@ -149,19 +152,19 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
               clearMessages();
             }}
             maxLength={120}
-            placeholder="เช่น เมฆสีขาวรูปกระต่าย"
+            placeholder={t("เช่น เมฆสีขาวรูปกระต่าย")}
             className="-mt-1 min-h-12 w-full rounded-2xl border border-cocoa/15 bg-white px-4 placeholder:text-cocoa-soft focus:border-sage-dark"
           />
         </div>
       )}
       {imageError && (
         <p role="alert" className="text-sm text-rose">
-          {imageError}
+          {t(imageError)}
         </p>
       )}
 
       {/* เลือกหมวด */}
-      <div role="group" aria-label="เรื่องนี้เป็นเรื่องแบบไหน" className="flex flex-wrap gap-2">
+      <div role="group" aria-label={t("เรื่องนี้เป็นเรื่องแบบไหน")} className="flex flex-wrap gap-2">
         {storyTags.map((item) => {
           const isActive = item.name === tag;
           return (
@@ -174,7 +177,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
                 isActive ? "bg-apricot shadow-sm" : "bg-peach hover:bg-apricot/40"
               }`}
             >
-              {item.name}
+              {t(item.name)}
             </button>
           );
         })}
@@ -184,7 +187,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
         {!user && (
           <input
             type="text"
-            aria-label="ชื่อของคุณ (ไม่ใส่ก็ได้)"
+            aria-label={t("ชื่อของคุณ (ไม่ใส่ก็ได้)")}
             value={guestName}
             onChange={(event) => {
               setGuestName(event.target.value);
@@ -192,7 +195,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             }}
             disabled={anonymous}
             maxLength={30}
-            placeholder="ชื่อของคุณ (ไม่ใส่ก็ได้)"
+            placeholder={t("ชื่อของคุณ (ไม่ใส่ก็ได้)")}
             className="min-h-11 w-full rounded-full border-2 border-cocoa/10 bg-white px-4 transition placeholder:text-cocoa-soft focus:border-apricot disabled:opacity-50 sm:w-auto sm:min-w-85 sm:flex-1"
           />
         )}
@@ -210,7 +213,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-sage-light px-4 font-semibold transition peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-leaf hover:bg-sage"
           >
             <ImagePlus className="size-4.5" aria-hidden="true" />
-            {image ? "เปลี่ยนรูป" : "ใส่รูป"}
+            {image ? t("เปลี่ยนรูป") : t("ใส่รูป")}
           </label>
         </span>
         <label className="flex min-h-11 cursor-pointer items-center gap-2">
@@ -220,7 +223,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             onChange={(event) => setAnonymous(event.target.checked)}
             className="size-5 accent-leaf"
           />
-          ไม่ระบุชื่อ
+          {t("ไม่ระบุชื่อ")}
         </label>
         <label className="flex min-h-11 cursor-pointer items-center gap-2">
           <input
@@ -229,27 +232,29 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             onChange={(event) => setAllowTalk(event.target.checked)}
             className="size-5 accent-leaf"
           />
-          ให้เพื่อนมาคุยได้
+          {t("ให้เพื่อนมาคุยได้")}
         </label>
       </div>
       {anonymous && (
         <p className="-mt-2 text-sm text-cocoa-soft">
-          เรื่องนี้จะเป็นดอก{ANONYMOUS_FLOWER.name}เหมือนกันทุกคน จะได้ไม่มีใครเดาออก
+          {t("เรื่องนี้จะเป็นดอก{flower}เหมือนกันทุกคน จะได้ไม่มีใครเดาออก", {
+            flower: ANONYMOUS_FLOWER.name,
+          })}
         </p>
       )}
 
-      <CareNotice type={notice} onContinue={plant} continueLabel="ยังอยากปลูกเรื่องนี้" />
+      <CareNotice type={notice} onContinue={plant} continueLabel={t("ยังอยากปลูกเรื่องนี้")} />
       {/* empty:-mt-4 = ตอนไม่มีข้อความ ไม่ให้เหลือช่องว่างเกิน */}
       <div role="status" className="empty:-mt-4">
         {isPlanted && (
           <div className="rounded-2xl bg-sage-light/60 px-4 py-3 text-[15px] text-leaf">
-            <p>ปลูกแล้ว มีดอกใหม่ขึ้นในทุ่งอีกหนึ่งดอก</p>
+            <p>{t("ปลูกแล้ว มีดอกใหม่ขึ้นในทุ่งอีกหนึ่งดอก")}</p>
             <button
               type="button"
               onClick={onFindMine}
               className="min-h-11 font-semibold underline underline-offset-4 hover:text-cocoa"
             >
-              ดูดอกของฉันในทุ่ง
+              {t("ดูดอกของฉันในทุ่ง")}
             </button>
           </div>
         )}
@@ -261,13 +266,13 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
         className="flex min-h-14 w-full items-center justify-center gap-2 rounded-full bg-sage font-hand text-lg font-semibold transition enabled:shadow-md enabled:shadow-leaf/15 enabled:hover:bg-sage-dark disabled:cursor-not-allowed disabled:bg-cocoa/10 disabled:text-cocoa-soft motion-safe:enabled:hover:-translate-y-0.5 motion-safe:enabled:active:scale-[0.98]"
       >
         <Sprout className="size-5.5" aria-hidden="true" />
-        ปลูกลงสวน
+        {t("ปลูกลงสวน")}
       </button>
       {needsFlower && (
-        <p className="text-center text-sm font-medium">เลือกดอกไม้ก่อน แล้วค่อยปลูกนะ</p>
+        <p className="text-center text-sm font-medium">{t("เลือกดอกไม้ก่อน แล้วค่อยปลูกนะ")}</p>
       )}
       <p className="text-center text-xs text-cocoa-soft">
-        ตอนนี้มีแค่คุณที่เห็นเรื่องที่ปลูก และจะหายไปเมื่อรีเฟรชหน้าเว็บ
+        {t("ตอนนี้มีแค่คุณที่เห็นเรื่องที่ปลูก และจะหายไปเมื่อรีเฟรชหน้าเว็บ")}
       </p>
     </form>
   );

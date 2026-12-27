@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Shuffle } from "lucide-react";
 import { pickOther } from "@/lib/pickOther";
 import Phrases from "./Phrases";
+import { useLanguage } from "@/language/LanguageContext";
 
 // สีของการ์ดแต่ละแบบ
 const themes = {
@@ -11,6 +12,7 @@ const themes = {
 
 // การ์ดสุ่มเพื่อนของวันนี้ ใช้ได้ทั้งสัตว์และดอกไม้ ต่างกันแค่ข้อมูลที่ส่งเข้ามา
 function CompanionCard({ title, question, friends, theme }) {
+  const { t } = useLanguage();
   const [friend, setFriend] = useState(null); // null = ยังไม่ได้สุ่ม
   const colors = themes[theme];
 
@@ -32,12 +34,12 @@ function CompanionCard({ title, question, friends, theme }) {
             <div className={`mx-auto grid size-44 place-items-center rounded-full ${colors.card}`}>
               <img src={friend.image} alt="" className="size-28 object-contain" />
             </div>
-            <p className={`mt-3 font-hand text-2xl font-bold ${colors.title}`}>{friend.name}</p>
+            <p className={`mt-3 font-hand text-2xl font-bold ${colors.title}`}>{t(friend.name)}</p>
             <p className="mt-1 text-sm font-semibold text-balance text-cocoa-soft">
-              <Phrases text={`ความหมาย: ${friend.meaning}`} />
+              <Phrases text={t("ความหมาย: {meaning}", { meaning: friend.meaning })} />
             </p>
             <p className="mt-3 leading-relaxed text-balance">
-              <Phrases text={friend.message} />
+              <Phrases text={t(friend.message)} />
             </p>
           </div>
         ) : (
@@ -60,7 +62,7 @@ function CompanionCard({ title, question, friends, theme }) {
         onClick={() => setFriend(pickOther(friends, friend))}
         className={`mx-auto mt-4 flex min-h-12 items-center gap-2 rounded-full px-6 font-hand text-[17px] font-bold text-white transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 ${colors.button}`}
       >
-        <Shuffle className="size-4.5" aria-hidden="true" /> {friend ? "สุ่มใหม่" : "สุ่มเพื่อนวันนี้"}
+        <Shuffle className="size-4.5" aria-hidden="true" /> {friend ? t("สุ่มใหม่") : t("สุ่มเพื่อนวันนี้")}
       </button>
     </div>
   );

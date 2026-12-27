@@ -1,6 +1,9 @@
+import { useLanguage } from "@/language/LanguageContext";
+
 // ช่องกรอก 1 ช่อง: ชื่อช่อง + input + ข้อความเตือนสีแดงข้างใต้
 // multiline = ใช้ช่องหลายบรรทัด (textarea) แทน input
 function FormField({ label, name, error, multiline, ...inputProps }) {
+  const { t } = useLanguage();
   const Input = multiline ? "textarea" : "input";
 
   return (
@@ -22,7 +25,7 @@ function FormField({ label, name, error, multiline, ...inputProps }) {
       />
       {error && (
         <p id={`${name}-error`} className="mt-1.5 text-sm text-rose">
-          {error}
+          {t(error)}
         </p>
       )}
     </div>

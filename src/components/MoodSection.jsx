@@ -3,8 +3,10 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import MoodFace from "./MoodFace";
 import { moods } from "../data/moods";
+import { useLanguage } from "@/language/LanguageContext";
 
 function MoodSection() {
+  const { t } = useLanguage();
   const [selectedId, setSelectedId] = useState(null);
   const selectedMood = moods.find((mood) => mood.id === selectedId);
   // ไปหน้าอื่นใช้ Link (ไม่โหลดเว็บใหม่ ข้อมูลที่เข้าสู่ระบบไว้จึงไม่หาย) นอกนั้นใช้ <a> ธรรมดา
@@ -12,9 +14,9 @@ function MoodSection() {
 
   return (
     <section id="mood" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20 text-center">
-      <h2 className="font-hand text-3xl font-bold md:text-4xl">วันนี้ใจเป็นยังไงบ้าง?</h2>
+      <h2 className="font-hand text-3xl font-bold md:text-4xl">{t("วันนี้ใจเป็นยังไงบ้าง?")}</h2>
       <p className="mt-3 text-sm text-cocoa-soft md:text-base">
-        เลือกได้เลยไม่ต้องคิดนาน แล้วเราจะชวนทำสิ่งที่ช่วยได้ · ไม่มีการบันทึกคำตอบของคุณ
+        {t("เลือกได้เลยไม่ต้องคิดนาน แล้วเราจะชวนทำสิ่งที่ช่วยได้ · ไม่มีการบันทึกคำตอบของคุณ")}
       </p>
 
       {/* การ์ดอารมณ์ */}
@@ -32,7 +34,7 @@ function MoodSection() {
               }`}
             >
               <MoodFace face={mood.id} colorClass={mood.faceColor} />
-              <span className="font-semibold">{mood.label}</span>
+              <span className="font-semibold">{t(mood.label)}</span>
             </button>
           );
         })}
@@ -42,13 +44,13 @@ function MoodSection() {
       <div aria-live="polite" className="mx-auto mt-6 max-w-2xl">
         {selectedMood && (
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-white/80 p-6 shadow-sm sm:flex-row sm:text-left">
-            <p className="flex-1 leading-relaxed">{selectedMood.message}</p>
+            <p className="flex-1 leading-relaxed">{t(selectedMood.message)}</p>
             <MoodLink
               to={selectedMood.link.to}
               href={selectedMood.link.href}
               className="flex shrink-0 items-center gap-2 rounded-full bg-sage px-5 py-2.5 text-sm font-semibold hover:bg-sage-dark"
             >
-              {selectedMood.link.label} <ArrowRight className="size-4" />
+              {t(selectedMood.link.label)} <ArrowRight className="size-4" />
             </MoodLink>
           </div>
         )}

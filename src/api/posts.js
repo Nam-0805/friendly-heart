@@ -18,9 +18,10 @@ async function loadPosts(config) {
 // มีคำค้นอยู่ในชื่อเรื่อง คำโปรย หรือเนื้อหาไหม (ตัวเล็ก-ตัวใหญ่ถือว่าเหมือนกัน)
 function hasKeyword(post, keyword) {
   const text = keyword.toLowerCase();
-  return [post.title, post.description, post.content].some((part) =>
-    part.toLowerCase().includes(text)
-  );
+  // ค้นในฉบับแปลภาษาอังกฤษด้วย (ถ้ามี)
+  return [post, post.en ?? {}]
+    .flatMap(({ title, description, content }) => [title, description, content])
+    .some((part) => part?.toLowerCase().includes(text));
 }
 
 // ---------- สำหรับคนอ่าน: เห็นเฉพาะบทความที่เผยแพร่แล้ว ----------
@@ -102,7 +103,11 @@ export async function updatePost(id, changes) {
     // เพิ่งได้เผยแพร่: นับวันที่ของบทความจากวันนี้
     const isNewlyPublished = changes.status === "published" && post.status !== "published";
     const date = isNewlyPublished ? new Date().toISOString() : post.date;
-    return { ...post, ...changes, date };
+    // แก้ข้อความแล้ว คำแปลเดิมไม่ตรงกับต้นฉบับ จึงเอาออก
+    const isTextChanged = ["title", "description", "content"].some(
+      (key) => key in changes && changes[key] !== post[key]
+    );
+    return { ...post, ...changes, date, en: isTextChanged ? undefined : post.en };
   });
 }
 

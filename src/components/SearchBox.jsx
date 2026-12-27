@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { Link, useLocation } from "react-router";
 import { getPosts } from "@/api/posts";
+import { localPost } from "@/lib/localPost";
+import { useLanguage } from "@/language/LanguageContext";
 
 const MAX_RESULTS = 20;
 const TYPING_DELAY = 300; // รอให้หยุดพิมพ์ 0.3 วินาทีก่อนค่อยค้นหา จะได้ไม่ส่ง Request ทุกตัวอักษร
 
 // ช่องค้นหาบทความ: พิมพ์แล้วมีรายชื่อบทความขึ้นมาข้างล่าง กดชื่อเพื่อไปหน้าอ่าน
 function SearchBox() {
+  const { lang, t } = useLanguage();
   const [keyword, setKeyword] = useState("");
   const [results, setResults] = useState([]);
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
@@ -67,9 +70,9 @@ function SearchBox() {
   }
 
   const message = {
-    loading: "กำลังค้นหา...",
-    success: results.length === 0 ? "ไม่พบบทความ ลองคำอื่นดูนะ" : "",
-    error: "ค้นหาไม่สำเร็จ ลองพิมพ์ใหม่อีกครั้งนะ",
+    loading: t("กำลังค้นหา..."),
+    success: results.length === 0 ? t("ไม่พบบทความ ลองคำอื่นดูนะ") : "",
+    error: t("ค้นหาไม่สำเร็จ ลองพิมพ์ใหม่อีกครั้งนะ"),
   }[status];
 
   return (
@@ -87,8 +90,8 @@ function SearchBox() {
         onChange={handleChange}
         onFocus={() => setIsOpen(true)}
         onClick={() => setIsOpen(true)}
-        aria-label="ค้นหาบทความ"
-        placeholder="ค้นหาบทความ"
+        aria-label={t("ค้นหาบทความ")}
+        placeholder={t("ค้นหาบทความ")}
         autoComplete="off"
         className="h-12 w-full rounded-full border border-cocoa/15 bg-white pr-12 pl-5 text-base placeholder:text-cocoa-soft"
       />
@@ -108,14 +111,14 @@ function SearchBox() {
               {message}
             </p>
           ) : (
-            <ul aria-label="ผลการค้นหา">
+            <ul aria-label={t("ผลการค้นหา")}>
               {results.map((post) => (
                 <li key={post.id}>
                   <Link
                     to={`/post/${post.id}`}
                     className="flex min-h-11 items-center rounded-xl px-3 py-2 text-sm leading-relaxed hover:bg-sage-light focus-visible:bg-sage-light focus-visible:-outline-offset-2"
                   >
-                    {post.title}
+                    {localPost(post, lang).title}
                   </Link>
                 </li>
               ))}

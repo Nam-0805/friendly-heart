@@ -5,11 +5,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ตัวกรองหมวด ใช้ซ้ำได้ทั้งส่วนบทความและสวนเรื่องดี ๆ
 // - มือถือ: Dropdown (Select ของ shadcn) เปลี่ยนหมวดผ่าน onValueChange
 // - จอ md ขึ้นไป: ปุ่มเรียงกันในถาด ปุ่มที่เลือกอยู่สีเข้มกว่าถาดและกดซ้ำไม่ได้ (disabled)
 function CategoryFilter({ categories, selected, onSelect, label }) {
+  const { t } = useLanguage();
   return (
     <>
       {/* มือถือ: Dropdown */}
@@ -28,7 +30,7 @@ function CategoryFilter({ categories, selected, onSelect, label }) {
                 value={category}
                 className="min-h-11 rounded-xl pl-3 text-base focus:bg-sage-light"
               >
-                {category}
+                {t(category)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -56,7 +58,7 @@ function CategoryFilter({ categories, selected, onSelect, label }) {
                   : "hover:bg-white/80"
               }`}
             >
-              {category}
+              {t(category)}
             </button>
           );
         })}

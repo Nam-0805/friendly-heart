@@ -1,6 +1,7 @@
 import { BookOpen, Play, RotateCcw, Sprout, Square } from "lucide-react";
 import { Link } from "react-router";
 import { ROUNDS } from "@/lib/useBreathing";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ข้อความและหน้าตาวงกลมของแต่ละจังหวะ
 const phases = {
@@ -18,17 +19,18 @@ const whitePill = `${pill} bg-white`;
 const peachPill = `${pill} bg-[#FBE5DA] text-[#8A4B2F] hover:bg-[#F7D6C6]`;
 
 function BreathingCard({ breathing }) {
+  const { t } = useLanguage();
   const { isActive, isDone, isPreparing, phase, countdown, round, start, restart, stop } = breathing;
   const circle = phases[phase] ?? stillCircle;
 
-  let hint = `หายใจแบบกล่อง 4-4-4-4 · ${ROUNDS} รอบ`;
-  if (isActive) hint = `รอบที่ ${round} จาก ${ROUNDS}`;
-  if (isDone) hint = `ครบ ${ROUNDS} รอบแล้ว`;
+  let hint = t("หายใจแบบกล่อง 4-4-4-4 · {ROUNDS} รอบ", { ROUNDS });
+  if (isActive) hint = t("รอบที่ {round} จาก {ROUNDS}", { round, ROUNDS });
+  if (isDone) hint = t("ครบ {ROUNDS} รอบแล้ว", { ROUNDS });
 
   // ข้อความในวงกลมตอนที่ไม่ได้นับ
-  let message = ["พร้อมเมื่อไหร่", "กดเริ่มได้เลย"];
-  if (isPreparing) message = ["เริ่มใหม่", "อีกครั้งนะ"];
-  if (isDone) message = ["เก่งมากเลย", "หายใจครบแล้ว"];
+  let message = [t("พร้อมเมื่อไหร่"), t("กดเริ่มได้เลย")];
+  if (isPreparing) message = [t("เริ่มใหม่"), t("อีกครั้งนะ")];
+  if (isDone) message = [t("เก่งมากเลย"), t("หายใจครบแล้ว")];
 
   function getDotColor(dot) {
     if (isDone || (isActive && dot < round)) return "bg-fern"; // รอบที่ผ่านแล้ว
@@ -37,11 +39,11 @@ function BreathingCard({ breathing }) {
   }
 
   // ปุ่มแรกเป็นปุ่มเดิมที่เปลี่ยนหน้าที่ คนใช้คีย์บอร์ดกดแล้วจึงไม่หลุดตำแหน่ง
-  let mainButton = { label: "เริ่มหายใจ", icon: Play, onClick: start, className: `${greenPill} min-h-14 px-9 text-lg` };
+  let mainButton = { label: t("เริ่มหายใจ"), icon: Play, onClick: start, className: `${greenPill} min-h-14 px-9 text-lg` };
   if (isActive) {
-    mainButton = { label: "หยุด", icon: Square, onClick: stop, className: `${whitePill} text-[#A3295E] hover:bg-blush` };
+    mainButton = { label: t("หยุด"), icon: Square, onClick: stop, className: `${whitePill} text-[#A3295E] hover:bg-blush` };
   } else if (isDone) {
-    mainButton = { label: "หายใจอีกรอบ", icon: RotateCcw, onClick: start, className: peachPill };
+    mainButton = { label: t("หายใจอีกรอบ"), icon: RotateCcw, onClick: start, className: peachPill };
   }
   const MainIcon = mainButton.icon;
 
@@ -62,13 +64,13 @@ function BreathingCard({ breathing }) {
         >
           {/* sr-only: อ่านออกเสียงอย่างเดียว เปลี่ยนทุก 4 วินาที / aria-hidden: เห็นอย่างเดียว ไม่ให้ถูกอ่านทุกวินาที */}
           <p aria-live="polite" className="sr-only">
-            {phase ? `${phases[phase].label} รอบที่ ${round}` : message.join(" ")}
+            {phase ? t("{label} รอบที่ {round}", { label: phases[phase].label, round }) : message.join(" ")}
           </p>
           <div aria-hidden="true" className="px-1 text-leaf">
             {phase ? (
               <>
                 <p className="font-hand text-5xl leading-none font-bold">{countdown}</p>
-                <p className="mt-2 text-sm font-semibold text-cocoa sm:text-[15px]">{phases[phase].label}</p>
+                <p className="mt-2 text-sm font-semibold text-cocoa sm:text-[15px]">{t(phases[phase].label)}</p>
               </>
             ) : (
               <p className="font-hand text-lg leading-snug font-bold sm:text-xl">
@@ -96,9 +98,9 @@ function BreathingCard({ breathing }) {
 
       {isDone && (
         <p className="mt-4 leading-relaxed text-cocoa-soft">
-          ใจเต้นช้าลงบ้างไหม ขอบคุณที่ให้เวลาตัวเองนะ
+          {t("ใจเต้นช้าลงบ้างไหม ขอบคุณที่ให้เวลาตัวเองนะ")}
           <br />
-          จะไปเดินเล่นในสวนต่อ หรืออ่านบทความเบา ๆ ก็ได้
+          {t("จะไปเดินเล่นในสวนต่อ หรืออ่านบทความเบา ๆ ก็ได้")}
         </p>
       )}
 
@@ -106,10 +108,10 @@ function BreathingCard({ breathing }) {
         {isDone && (
           <>
             <Link to="/garden" className={greenPill}>
-              <Sprout className="size-4.5" aria-hidden="true" /> ไปสวนเรื่องดี ๆ
+              <Sprout className="size-4.5" aria-hidden="true" /> {t("ไปสวนเรื่องดี ๆ")}
             </Link>
             <Link to="/#articles" className={`${whitePill} text-leaf hover:bg-sage-light`}>
-              <BookOpen className="size-4.5" aria-hidden="true" /> อ่านบทความ
+              <BookOpen className="size-4.5" aria-hidden="true" /> {t("อ่านบทความ")}
             </Link>
           </>
         )}
@@ -118,7 +120,7 @@ function BreathingCard({ breathing }) {
         </button>
         {isActive && (
           <button type="button" onClick={restart} className={peachPill}>
-            <RotateCcw className="size-4.5" aria-hidden="true" /> เริ่มใหม่
+            <RotateCcw className="size-4.5" aria-hidden="true" /> {t("เริ่มใหม่")}
           </button>
         )}
       </div>

@@ -10,6 +10,7 @@ import { primaryButton, secondaryButton } from "./buttonStyles";
 import DeleteArticleDialog from "./DeleteArticleDialog";
 import OptionSelect from "./OptionSelect";
 import ThumbnailPicker from "./ThumbnailPicker";
+import { useLanguage } from "@/language/LanguageContext";
 
 const MAX_DESCRIPTION = 120;
 
@@ -40,6 +41,7 @@ function validateArticle(form, status) {
 // ฟอร์มบทความ ใช้ทั้งตอนสร้าง (ไม่มี post) และตอนแก้ไข (มี post)
 // แอดมิน (isAdmin) เผยแพร่ได้เลย / สมาชิกส่งให้แอดมินตรวจก่อน
 function ArticleForm({ post, categories, isAdmin }) {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState({
@@ -53,7 +55,7 @@ function ArticleForm({ post, categories, isAdmin }) {
   const [errors, setErrors] = useState({});
   const [isDeleting, setIsDeleting] = useState(false);
   const author = post?.author ?? user.name;
-  const title = post ? "แก้ไขบทความ" : "เขียนบทความ";
+  const title = post ? t("แก้ไขบทความ") : t("เขียนบทความ");
   const listPath = isAdmin ? "/admin/articles" : "/my-articles";
   // แอดมินกำลังดูบทความที่สมาชิกคนอื่นเขียน
   const isReviewing = Boolean(isAdmin && post?.authorEmail && post.authorEmail !== user.email);
@@ -86,11 +88,11 @@ function ArticleForm({ post, categories, isAdmin }) {
       if (post) await updatePost(post.id, data);
       else await createPost({ ...data, authorEmail: user.email });
     } catch {
-      return toast.error("บันทึกไม่สำเร็จ", { description: "ลองกดบันทึกอีกครั้งนะ" });
+      return toast.error(t("บันทึกไม่สำเร็จ"), { description: t("ลองกดบันทึกอีกครั้งนะ") });
     }
 
     const [message, description] = savedMessages[status];
-    toast.success(message, { description });
+    toast.success(t(message), { description: t(description) });
     navigate(listPath);
   }
 
@@ -101,14 +103,14 @@ function ArticleForm({ post, categories, isAdmin }) {
         onClick={() => handleSave(isReviewing ? "returned" : "draft")}
         className={secondaryButton}
       >
-        {isReviewing ? "ส่งกลับให้ปรับ" : "บันทึกเป็นฉบับร่าง"}
+        {isReviewing ? t("ส่งกลับให้ปรับ") : t("บันทึกเป็นฉบับร่าง")}
       </button>
       <button
         type="button"
         onClick={() => handleSave(isAdmin ? "published" : "pending")}
         className={primaryButton}
       >
-        {isAdmin ? "บันทึกและเผยแพร่" : "ส่งให้แอดมินตรวจ"}
+        {isAdmin ? t("บันทึกและเผยแพร่") : t("ส่งให้แอดมินตรวจ")}
       </button>
     </>
   );
@@ -125,22 +127,22 @@ function ArticleForm({ post, categories, isAdmin }) {
       <div className={`space-y-6 ${isAdmin ? "max-w-4xl px-6 py-8 lg:px-12" : "mt-6"}`}>
         {!isAdmin && post?.status === "returned" && (
           <p className="rounded-2xl bg-blush px-4 py-3 text-sm leading-relaxed break-words">
-            <strong>แอดมินขอให้ปรับ:</strong> {post.reviewNote}
+            <strong>{t("แอดมินขอให้ปรับ:")}</strong> {post.reviewNote}
           </p>
         )}
         {!isAdmin && post?.status === "published" && (
           <p className="rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
-            บทความนี้เผยแพร่แล้ว ถ้าบันทึกการแก้ไข จะซ่อนจากหน้าเว็บจนกว่าแอดมินจะตรวจอีกครั้ง
+            {t("บทความนี้เผยแพร่แล้ว ถ้าบันทึกการแก้ไข จะซ่อนจากหน้าเว็บจนกว่าแอดมินจะตรวจอีกครั้ง")}
           </p>
         )}
         {isReviewing && (
           <FormField
-            label="ข้อความถึงผู้เขียน (ใช้ตอนส่งกลับให้ปรับ)"
+            label={t("ข้อความถึงผู้เขียน (ใช้ตอนส่งกลับให้ปรับ)")}
             name="reviewNote"
             multiline
             rows={3}
             maxLength={300}
-            placeholder="เช่น ชอบเรื่องนี้มาก อยากให้เล่าตอนจบเพิ่มอีกนิด"
+            placeholder={t("เช่น ชอบเรื่องนี้มาก อยากให้เล่าตอนจบเพิ่มอีกนิด")}
             value={form.reviewNote}
             onChange={handleChange}
             error={errors.reviewNote}
@@ -151,53 +153,53 @@ function ArticleForm({ post, categories, isAdmin }) {
         <div className="grid gap-6 sm:grid-cols-2">
           <div>
             <label htmlFor="category" className="font-semibold">
-              หมวดหมู่
+              {t("หมวดหมู่")}
             </label>
             <OptionSelect
               id="category"
               value={form.category}
               onChange={(value) => setField("category", value)}
               options={categories.map(({ name }) => ({ value: name, label: name }))}
-              placeholder="เลือกหมวดหมู่"
+              placeholder={t("เลือกหมวดหมู่")}
               aria-invalid={Boolean(errors.category)}
               aria-describedby={errors.category ? "category-error" : undefined}
               className={`mt-1.5 rounded-2xl px-4 ${errors.category ? "aria-invalid:border-rose aria-invalid:ring-0" : "border-cocoa/15"}`}
             />
             {errors.category && (
               <p id="category-error" className="mt-1.5 text-sm text-rose">
-                {errors.category}
+                {t(errors.category)}
               </p>
             )}
           </div>
-          <FormField label="ผู้เขียน (แก้ไขไม่ได้)" name="author" value={author} disabled />
+          <FormField label={t("ผู้เขียน (แก้ไขไม่ได้)")} name="author" value={author} disabled />
         </div>
 
         <FormField
-          label="ชื่อเรื่อง"
+          label={t("ชื่อเรื่อง")}
           name="title"
           maxLength={100}
-          placeholder="ชื่อบทความ"
+          placeholder={t("ชื่อบทความ")}
           value={form.title}
           onChange={handleChange}
           error={errors.title}
         />
         <FormField
-          label={`คำโปรย (ไม่เกิน ${MAX_DESCRIPTION} ตัวอักษร)`}
+          label={t("คำโปรย (ไม่เกิน {MAX_DESCRIPTION} ตัวอักษร)", { MAX_DESCRIPTION })}
           name="description"
           multiline
           rows={3}
           maxLength={MAX_DESCRIPTION}
-          placeholder="เล่าสั้น ๆ ว่าบทความนี้เกี่ยวกับอะไร"
+          placeholder={t("เล่าสั้น ๆ ว่าบทความนี้เกี่ยวกับอะไร")}
           value={form.description}
           onChange={handleChange}
           error={errors.description}
         />
         <FormField
-          label="เนื้อหา (ใช้ Markdown ได้ เช่น ## หัวข้อ)"
+          label={t("เนื้อหา (ใช้ Markdown ได้ เช่น ## หัวข้อ)")}
           name="content"
           multiline
           rows={14}
-          placeholder="ค่อย ๆ เล่าได้เลย"
+          placeholder={t("ค่อย ๆ เล่าได้เลย")}
           value={form.content}
           onChange={handleChange}
           error={errors.content}
@@ -211,7 +213,7 @@ function ArticleForm({ post, categories, isAdmin }) {
             onClick={() => setIsDeleting(true)}
             className="flex min-h-11 items-center gap-2 font-semibold text-rose underline underline-offset-4 hover:text-cocoa"
           >
-            <Trash2 className="size-4" aria-hidden="true" /> ลบบทความ
+            <Trash2 className="size-4" aria-hidden="true" /> {t("ลบบทความ")}
           </button>
         )}
       </div>

@@ -1,4 +1,5 @@
 import { Phone } from "lucide-react";
+import { useLanguage } from "@/language/LanguageContext";
 
 // เขียนเฉพาะสิ่งที่เว็บทำได้จริงตอนนี้ ข้อที่ยังไม่มีใส่ isComing ไว้ มี Backend แล้วค่อยเอาออก
 const careSteps = [
@@ -10,11 +11,12 @@ const careSteps = [
 const rules = ["ใจดีต่อกัน ไม่ตัดสิน", "ไม่ลงรูปคนอื่นโดยเขาไม่รู้", "ไม่ขายของ ไม่ชวนลงทุน"];
 
 function GardenCare() {
+  const { t } = useLanguage();
   return (
     <>
       <section aria-labelledby="care-title" className="rounded-3xl bg-white p-5 shadow-sm">
         <h2 id="care-title" className="font-hand text-lg font-bold">
-          เราดูแลสวนกันยังไง
+          {t("เราดูแลสวนกันยังไง")}
         </h2>
         <ol className="mt-3 flex flex-col gap-3">
           {careSteps.map((step, index) => (
@@ -27,14 +29,14 @@ function GardenCare() {
               </span>
               <div>
                 <p className="font-semibold">
-                  {step.title}
+                  {t(step.title)}
                   {step.isComing && (
                     <span className="ml-1.5 rounded-full bg-cocoa/10 px-2 py-0.5 text-xs whitespace-nowrap">
-                      เร็ว ๆ นี้
+                      {t("เร็ว ๆ นี้")}
                     </span>
                   )}
                 </p>
-                <p className="text-cocoa-soft">{step.text}</p>
+                <p className="text-cocoa-soft">{t(step.text)}</p>
               </div>
             </li>
           ))}
@@ -43,11 +45,11 @@ function GardenCare() {
 
       <section aria-labelledby="rules-title" className="rounded-3xl bg-cream p-5 shadow-sm">
         <h2 id="rules-title" className="font-hand text-lg font-bold">
-          กติกาของสวน
+          {t("กติกาของสวน")}
         </h2>
         <ul className="mt-2 text-[15px] leading-loose">
           {rules.map((rule) => (
-            <li key={rule}>{rule}</li>
+            <li key={rule}>{t(rule)}</li>
           ))}
         </ul>
       </section>
@@ -58,7 +60,7 @@ function GardenCare() {
       >
         <Phone className="size-6 shrink-0" aria-hidden="true" />
         <span>
-          <span className="block text-[13px] text-cocoa-soft">วันไหนไม่ไหว มีคนรอฟัง 24 ชม.</span>
+          <span className="block text-[13px] text-cocoa-soft">{t("วันไหนไม่ไหว มีคนรอฟัง 24 ชม.")}</span>
           <span className="text-2xl font-bold">1323</span>
         </span>
       </a>

@@ -1,9 +1,11 @@
 import { useRef, useState } from "react";
 import { IMAGE_ACCEPT, IMAGE_HINT, openImageFile } from "@/lib/imageFile";
 import Avatar from "./Avatar";
+import { useLanguage } from "@/language/LanguageContext";
 
 // เลือกรูปโปรไฟล์: แสดงตัวอย่างทันที แต่ยังไม่เปลี่ยนจริงจนกว่าจะกดบันทึก
 function AvatarPicker({ value, onChange }) {
+  const { t } = useLanguage();
   const inputRef = useRef(null);
   const [error, setError] = useState("");
 
@@ -32,7 +34,7 @@ function AvatarPicker({ value, onChange }) {
           type="file"
           accept={IMAGE_ACCEPT}
           onChange={handleFile}
-          aria-label="ไฟล์รูปโปรไฟล์"
+          aria-label={t("ไฟล์รูปโปรไฟล์")}
           className="hidden"
         />
         <div className="flex flex-wrap justify-center gap-2 sm:justify-start">
@@ -41,7 +43,7 @@ function AvatarPicker({ value, onChange }) {
             onClick={() => inputRef.current.click()}
             className="min-h-11 rounded-full border border-sage-dark bg-white px-5 text-sm font-semibold hover:bg-sage-light"
           >
-            {value ? "เปลี่ยนรูป" : "อัปโหลดรูป"}
+            {value ? t("เปลี่ยนรูป") : t("อัปโหลดรูป")}
           </button>
           {value && (
             <button
@@ -49,12 +51,12 @@ function AvatarPicker({ value, onChange }) {
               onClick={handleRemove}
               className="min-h-11 rounded-full px-4 text-sm text-cocoa-soft hover:bg-cocoa/5 hover:text-cocoa"
             >
-              เอารูปออก
+              {t("เอารูปออก")}
             </button>
           )}
         </div>
-        <p className="mt-2 text-sm text-cocoa-soft">{IMAGE_HINT}</p>
-        <p role="alert" className="text-sm text-rose">{error}</p>
+        <p className="mt-2 text-sm text-cocoa-soft">{t(IMAGE_HINT)}</p>
+        <p role="alert" className="text-sm text-rose">{t(error)}</p>
       </div>
     </div>
   );

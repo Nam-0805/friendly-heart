@@ -9,6 +9,8 @@ import { getCategories } from "@/api/categories";
 import { getPosts } from "@/api/posts";
 import { getFlowerImage } from "@/data/flowers";
 import { formatDate } from "@/lib/formatDate";
+import { localPost } from "@/lib/localPost";
+import { useLanguage } from "@/language/LanguageContext";
 
 // โจทย์กำหนด 6 แต่ตอนนี้มีบทความแค่ 6 เรื่อง จึงใช้ 4 ให้มีปุ่ม View more
 // มีบทความเกิน 6 เรื่องแล้วค่อยเปลี่ยนเป็น 6
@@ -21,6 +23,7 @@ const ALL_CATEGORIES = "ทั้งหมด";
 const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-[#F3E6D6]"];
 
 function ArticleSection() {
+  const { lang, t } = useLanguage();
   const [posts, setPosts] = useState([]);
   const [categories, setCategories] = useState([ALL_CATEGORIES]);
   const [selected, setSelected] = useState(ALL_CATEGORIES);
@@ -82,14 +85,14 @@ function ArticleSection() {
       {/* หัวข้อ */}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h2 className="font-hand text-3xl font-bold md:text-4xl">บทความ</h2>
-          <p className="mt-2 text-sm text-cocoa-soft md:text-base">มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน</p>
+          <h2 className="font-hand text-3xl font-bold md:text-4xl">{t("บทความ")}</h2>
+          <p className="mt-2 text-sm text-cocoa-soft md:text-base">{t("มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน")}</p>
         </div>
         <Link
           to="/my-articles/new"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
         >
-          <PenLine className="size-4" aria-hidden="true" /> เขียนบทความของคุณ
+          <PenLine className="size-4" aria-hidden="true" /> {t("เขียนบทความของคุณ")}
         </Link>
       </div>
 
@@ -100,13 +103,13 @@ function ArticleSection() {
           categories={categories}
           selected={selected}
           onSelect={handleSelectCategory}
-          label="กรองตามหมวดหมู่"
+          label={t("กรองตามหมวดหมู่")}
         />
       </div>
 
       {/* การ์ด: มือถือ 1 คอลัมน์ (อยู่กึ่งกลาง) / ตั้งแต่ md ขึ้นไป 2 คอลัมน์ */}
       <div className="mt-6 grid grid-cols-1 justify-items-center gap-6 md:grid-cols-2 md:justify-items-stretch">
-        {posts.map((post, index) => (
+        {posts.map((post) => localPost(post, lang)).map((post, index) => (
           <BlogCard
             key={post.id}
             id={post.id}
@@ -115,7 +118,7 @@ function ArticleSection() {
             title={post.title}
             description={post.description}
             author={post.author}
-            date={formatDate(post.date)}
+            date={formatDate(post.date, lang)}
             likes={post.likes}
             onRequireLogin={() => setIsLoginOpen(true)}
             coverColor={coverColors[index % coverColors.length]}
@@ -139,13 +142,13 @@ function ArticleSection() {
 
       {hasError && (
         <div role="alert" className="mt-10 text-center text-cocoa-soft">
-          <p>โหลดบทความไม่สำเร็จ ลองใหม่อีกครั้งนะ</p>
+          <p>{t("โหลดบทความไม่สำเร็จ ลองใหม่อีกครั้งนะ")}</p>
           <button
             type="button"
             onClick={() => setRetryCount(retryCount + 1)}
             className="mt-3 min-h-11 rounded-full bg-sage px-6 text-sm font-semibold text-cocoa hover:bg-sage-dark"
           >
-            ลองใหม่
+            {t("ลองใหม่")}
           </button>
         </div>
       )}
@@ -167,12 +170,12 @@ function ArticleSection() {
       {/* ชวนไปสวนต่อ */}
       {posts.length > 0 && !isLoading && (
         <p className="mt-8 text-center text-[15px] text-cocoa-soft">
-          อ่านจบแล้วอยากแบ่งเรื่องดี ๆ บ้างไหม{" "}
+          {t("อ่านจบแล้วอยากแบ่งเรื่องดี ๆ บ้างไหม")}{" "}
           <Link
             to="/garden"
             className="inline-flex min-h-11 items-center font-semibold text-leaf underline decoration-apricot decoration-2 underline-offset-6 hover:text-cocoa"
           >
-            ไปปลูกในสวนกัน
+            {t("ไปปลูกในสวนกัน")}
           </Link>
         </p>
       )}

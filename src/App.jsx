@@ -6,6 +6,7 @@ import AdminLayout from "./components/admin/AdminLayout";
 import Layout from "./components/Layout";
 import MemberLayout from "./components/member/MemberLayout";
 import RootLayout from "./components/RootLayout";
+import LanguageProvider from "./language/LanguageProvider";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import GardenPage from "./pages/GardenPage";
@@ -86,11 +87,13 @@ const router = createBrowserRouter([
 ]);
 
 function App() {
-  // AuthProvider อยู่นอกสุด ทุกหน้าจึงรู้ว่าใครเข้าสู่ระบบอยู่
+  // Provider อยู่นอกสุด ทุกหน้าจึงรู้ว่าใช้ภาษาอะไร และใครเข้าสู่ระบบอยู่
   return (
-    <AuthProvider>
-      <RouterProvider router={router} />
-    </AuthProvider>
+    <LanguageProvider>
+      <AuthProvider>
+        <RouterProvider router={router} />
+      </AuthProvider>
+    </LanguageProvider>
   );
 }
 
