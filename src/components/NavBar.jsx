@@ -12,16 +12,19 @@ import { useAuth } from "@/auth/AuthContext";
 import AccountMenuItems from "./member/AccountMenuItems";
 import Avatar from "./member/Avatar";
 import NotificationMenu from "./member/NotificationMenu";
-import logo from "../assets/logo-icon.png";
+import { useActiveSection } from "@/lib/useActiveSection";
+import logo from "../assets/logo-icon.webp";
 
 // ข้อมูลเมนู: ใส่ / นำหน้า # เพื่อให้กดจากหน้าอ่านบทความแล้วกลับมาที่หน้าแรกได้ถูกจุด
+// section = id ของส่วนในหน้าแรก (เมนูที่ไม่มี section คือหน้าของตัวเอง)
 const menus = [
   { label: "หน้าแรก", to: "/" },
-  { label: "บทความ", to: "/#articles" },
-  { label: "สวนเรื่องดี ๆ", to: "/#stories" },
-  { label: "พักใจ", to: "/#breathe" },
-  { label: "เกี่ยวกับเรา", to: "/#about" },
+  { label: "บทความ", to: "/#articles", section: "articles" },
+  { label: "สวนเรื่องดี ๆ", to: "/garden" },
+  { label: "พักใจ", to: "/#breathe", section: "breathe" },
+  { label: "เกี่ยวกับเรา", to: "/about" },
 ];
+const sectionIds = menus.filter((menu) => menu.section).map((menu) => menu.section);
 
 function NavBar() {
   const { pathname, state } = useLocation();
@@ -29,8 +32,10 @@ function NavBar() {
   // จำหน้าที่อยู่ตอนนี้ไว้ เข้าสู่ระบบเสร็จจะได้กลับมาที่เดิม (ถ้าอยู่หน้าสมัคร/เข้าสู่ระบบอยู่แล้ว ใช้ค่าเดิม)
   const authState = ["/signup", "/login"].includes(pathname) ? state : { from: pathname };
 
-  // ไฮไลต์ "หน้าแรก" เฉพาะตอนอยู่หน้าแรก
-  const isActive = (menu) => menu.to === pathname;
+  // อยู่หน้าแรก: ไฮไลต์ตามส่วนที่เลื่อนถึง ถ้าไม่ได้อยู่ส่วนไหนเลยค่อยไฮไลต์ "หน้าแรก"
+  const activeSection = useActiveSection(sectionIds, pathname === "/");
+  const isActive = (menu) =>
+    menu.section ? menu.section === activeSection : menu.to === pathname && !activeSection;
 
   return (
     <header className="sticky top-0 z-30 border-b border-cocoa/10 bg-paper/90 backdrop-blur">
@@ -45,16 +50,16 @@ function NavBar() {
         </Link>
 
         {/* กลาง: เมนู (ซ่อนบนจอเล็ก) */}
-        <nav className="hidden h-full items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 lg:flex">
           {menus.map((menu) => (
             <Link
               key={menu.label}
               to={menu.to}
-              aria-current={isActive(menu) ? "page" : undefined}
-              className={`flex h-full items-center border-b-2 px-3 text-sm transition ${
+              aria-current={isActive(menu) ? (menu.section ? "location" : "page") : undefined}
+              className={`flex min-h-11 items-center rounded-full px-4 text-[15px] font-bold transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 ${
                 isActive(menu)
-                  ? "border-sage-dark font-bold text-cocoa"
-                  : "border-transparent text-cocoa-soft hover:text-cocoa"
+                  ? "bg-fern text-white"
+                  : "text-cocoa-soft hover:bg-sage-light hover:text-leaf"
               }`}
             >
               {menu.label}
@@ -67,9 +72,9 @@ function NavBar() {
           <Link
             to="/#search"
             aria-label="ค้นหาบทความ"
-            className="hidden size-11 place-items-center rounded-full hover:bg-cocoa/5 hover:text-cocoa lg:grid"
+            className="hidden size-11 place-items-center rounded-full text-leaf transition hover:bg-sage-light motion-safe:hover:-translate-y-0.5 lg:grid"
           >
-            <Search className="size-5" aria-hidden="true" />
+            <Search className="size-5" strokeWidth={2.5} aria-hidden="true" />
           </Link>
           {user ? (
             <>
@@ -91,14 +96,14 @@ function NavBar() {
               <Link
                 to="/login"
                 state={authState}
-                className="flex min-h-11 items-center rounded-full px-3 hover:bg-cocoa/5 hover:text-cocoa"
+                className="flex min-h-11 items-center rounded-full px-4 text-[15px] font-bold text-leaf transition hover:bg-sage-light motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
               >
                 เข้าสู่ระบบ
               </Link>
               <Link
                 to="/signup"
                 state={authState}
-                className="flex min-h-11 items-center rounded-full bg-sage px-4 font-semibold text-cocoa hover:bg-sage-dark"
+                className="flex min-h-11 items-center rounded-full bg-fern px-4 text-[15px] font-bold text-white transition hover:bg-[#548048] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
               >
                 สมัครสมาชิก
               </Link>
@@ -118,8 +123,10 @@ function NavBar() {
                 <DropdownMenuItem
                   key={menu.label}
                   asChild
-                  className={`min-h-11 rounded-xl px-3 text-base focus:bg-sage-light ${
-                    isActive(menu) ? "font-bold" : ""
+                  className={`min-h-11 rounded-xl px-3 text-base font-semibold ${
+                    isActive(menu)
+                      ? "bg-fern text-white focus:bg-[#548048] focus:text-white"
+                      : "focus:bg-sage-light"
                   }`}
                 >
                   <Link to={menu.to}>{menu.label}</Link>

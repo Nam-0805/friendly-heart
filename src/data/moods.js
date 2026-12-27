@@ -1,4 +1,5 @@
 // อารมณ์ที่ให้เลือก + สิ่งที่ชวนทำเมื่อเลือก
+// link: ใช้ to เมื่อพาไปหน้าอื่นในเว็บ / ใช้ href เมื่อเลื่อนในหน้าเดิมหรือโทรออก
 export const moods = [
   {
     id: "tired",
@@ -19,7 +20,7 @@ export const moods = [
     label: "เหงา",
     faceColor: "fill-[#DCDDF5]",
     message: "ในสวนมีเพื่อน ๆ เล่าเรื่องเล็ก ๆ ไว้เยอะเลย ลองแวะไปอ่านดูนะ",
-    link: { href: "#stories", label: "ไปสวนเรื่องดี ๆ" },
+    link: { to: "/garden", label: "ไปสวนเรื่องดี ๆ" },
   },
   {
     id: "sad",
@@ -33,7 +34,7 @@ export const moods = [
     label: "โอเค",
     faceColor: "fill-[#FCD0D8]",
     message: "ดีใจด้วยนะ วันนี้มีเรื่องเล็ก ๆ ที่ทำให้ยิ้มได้ไหม อยากแบ่งให้คนอื่นด้วยหรือเปล่า",
-    link: { href: "#stories", label: "แบ่งปันเรื่องดี ๆ" },
+    link: { to: "/garden", label: "แบ่งปันเรื่องดี ๆ" },
   },
   {
     id: "not-ok",

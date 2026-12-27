@@ -9,7 +9,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { adminMenus } from "@/data/adminMenus";
-import logo from "@/assets/logo-icon.png";
+import logo from "@/assets/logo-icon.webp";
 
 const sideItem = "flex min-h-11 w-full items-center gap-3 rounded-full px-4 text-sm";
 const quietItem = "text-cocoa-soft hover:bg-cocoa/5 hover:text-cocoa";

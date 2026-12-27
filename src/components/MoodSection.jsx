@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
+import { Link } from "react-router";
 import MoodFace from "./MoodFace";
 import { moods } from "../data/moods";
 
 function MoodSection() {
   const [selectedId, setSelectedId] = useState(null);
   const selectedMood = moods.find((mood) => mood.id === selectedId);
+  // ไปหน้าอื่นใช้ Link (ไม่โหลดเว็บใหม่ ข้อมูลที่เข้าสู่ระบบไว้จึงไม่หาย) นอกนั้นใช้ <a> ธรรมดา
+  const MoodLink = selectedMood?.link.to ? Link : "a";
 
   return (
     <section id="mood" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20 text-center">
@@ -40,12 +43,13 @@ function MoodSection() {
         {selectedMood && (
           <div className="flex flex-col items-center gap-4 rounded-3xl bg-white/80 p-6 shadow-sm sm:flex-row sm:text-left">
             <p className="flex-1 leading-relaxed">{selectedMood.message}</p>
-            <a
+            <MoodLink
+              to={selectedMood.link.to}
               href={selectedMood.link.href}
               className="flex shrink-0 items-center gap-2 rounded-full bg-sage px-5 py-2.5 text-sm font-semibold hover:bg-sage-dark"
             >
               {selectedMood.link.label} <ArrowRight className="size-4" />
-            </a>
+            </MoodLink>
           </div>
         )}
       </div>

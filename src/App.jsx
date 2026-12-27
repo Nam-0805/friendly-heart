@@ -7,6 +7,8 @@ import Layout from "./components/Layout";
 import MemberLayout from "./components/member/MemberLayout";
 import RootLayout from "./components/RootLayout";
 import HomePage from "./pages/HomePage";
+import AboutPage from "./pages/AboutPage";
+import GardenPage from "./pages/GardenPage";
 import PostPage from "./pages/PostPage";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
@@ -28,6 +30,8 @@ const siteRoutes = {
   children: [
     { path: "/", element: <HomePage /> },
     { path: "/post/:postId", element: <PostPage /> },
+    { path: "/garden", element: <GardenPage /> },
+    { path: "/about", element: <AboutPage /> },
     { path: "/signup", element: <SignUpPage /> },
     { path: "/login", element: <LoginPage /> },
     {
