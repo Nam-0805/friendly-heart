@@ -13,20 +13,16 @@ import LanguageSwitch from "./LanguageSwitch";
 import AccountMenuItems from "./member/AccountMenuItems";
 import Avatar from "./member/Avatar";
 import NotificationMenu from "./member/NotificationMenu";
-import { useActiveSection } from "@/lib/useActiveSection";
 import logo from "../assets/logo-icon.webp";
 import { useLanguage } from "@/language/LanguageContext";
 
-// ข้อมูลเมนู: ใส่ / นำหน้า # เพื่อให้กดจากหน้าอ่านบทความแล้วกลับมาที่หน้าแรกได้ถูกจุด
-// section = id ของส่วนในหน้าแรก (เมนูที่ไม่มี section คือหน้าของตัวเอง)
+// ไม่มีเมนู "หน้าแรก" กดโลโก้ Friendly Heart แทน
 const menus = [
-  { label: "หน้าแรก", to: "/" },
-  { label: "บทความ", to: "/#articles", section: "articles" },
+  { label: "บทความ", to: "/articles" },
   { label: "สวนเรื่องดี ๆ", to: "/garden" },
-  { label: "พักใจ", to: "/#breathe", section: "breathe" },
+  { label: "พักใจ", to: "/break" },
   { label: "เกี่ยวกับเรา", to: "/about" },
 ];
-const sectionIds = menus.filter((menu) => menu.section).map((menu) => menu.section);
 
 function NavBar() {
   const { t } = useLanguage();
@@ -35,16 +31,13 @@ function NavBar() {
   // จำหน้าที่อยู่ตอนนี้ไว้ เข้าสู่ระบบเสร็จจะได้กลับมาที่เดิม (ถ้าอยู่หน้าสมัคร/เข้าสู่ระบบอยู่แล้ว ใช้ค่าเดิม)
   const authState = ["/signup", "/login"].includes(pathname) ? state : { from: pathname };
 
-  // อยู่หน้าแรก: ไฮไลต์ตามส่วนที่เลื่อนถึง ถ้าไม่ได้อยู่ส่วนไหนเลยค่อยไฮไลต์ "หน้าแรก"
-  const activeSection = useActiveSection(sectionIds, pathname === "/");
-  const isActive = (menu) =>
-    menu.section ? menu.section === activeSection : menu.to === pathname && !activeSection;
+  const isActive = (menu) => menu.to === pathname;
 
   return (
     <header className="sticky top-0 z-30 border-b border-cocoa/10 bg-paper/90 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         {/* ซ้าย: โลโก้ */}
-        <Link to="/" className="flex shrink-0 items-center gap-2">
+        <Link to="/" className="flex min-h-11 shrink-0 items-center gap-2 transition motion-safe:hover:-translate-y-0.5">
           <img src={logo} alt="" className="h-10 w-auto" />
           {/* จอเล็กซ่อนชื่อ (แต่โปรแกรมอ่านหน้าจอยังอ่านได้) ไม่ให้แถบเมนูล้นจอ */}
           <span className="sr-only font-hand text-2xl font-bold text-rose sm:not-sr-only">
@@ -58,7 +51,7 @@ function NavBar() {
             <Link
               key={menu.label}
               to={menu.to}
-              aria-current={isActive(menu) ? (menu.section ? "location" : "page") : undefined}
+              aria-current={isActive(menu) ? "page" : undefined}
               className={`flex min-h-11 items-center rounded-full px-3 text-[15px] font-bold whitespace-nowrap transition duration-200 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95 ${
                 isActive(menu)
                   ? "bg-fern text-white"
@@ -73,7 +66,7 @@ function NavBar() {
         {/* ขวา: ค้นหา (พาไปช่องค้นหาบทความ) + การแจ้งเตือน + บัญชี + ภาษา */}
         <div className="flex shrink-0 items-center gap-1 text-sm text-cocoa-soft">
           <Link
-            to="/#search"
+            to="/articles#search"
             aria-label={t("ค้นหาบทความ")}
             className="hidden size-11 place-items-center rounded-full text-leaf transition hover:bg-sage-light motion-safe:hover:-translate-y-0.5 xl:grid"
           >
@@ -106,7 +99,7 @@ function NavBar() {
               <Link
                 to="/signup"
                 state={authState}
-                className="flex min-h-11 items-center rounded-full bg-fern px-4 text-[15px] font-bold text-white transition hover:bg-[#548048] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
+                className="flex min-h-11 items-center rounded-full bg-fern px-4 text-[15px] font-bold text-white transition hover:bg-fern-dark motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
               >
                 {t("สมัครสมาชิก")}
               </Link>
@@ -132,7 +125,7 @@ function NavBar() {
                   asChild
                   className={`min-h-11 rounded-xl px-3 text-base font-semibold ${
                     isActive(menu)
-                      ? "bg-fern text-white focus:bg-[#548048] focus:text-white"
+                      ? "bg-fern text-white focus:bg-fern-dark focus:text-white"
                       : "focus:bg-sage-light"
                   }`}
                 >

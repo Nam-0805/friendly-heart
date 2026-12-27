@@ -81,11 +81,11 @@ function ArticleSection() {
   }
 
   return (
-    <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 pt-20 pb-32">
+    <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 pt-12 pb-24 md:pt-16">
       {/* หัวข้อ */}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
-          <h2 className="font-hand text-3xl font-bold md:text-4xl">{t("บทความ")}</h2>
+          <h1 className="font-hand text-3xl font-bold md:text-5xl">{t("บทความ")}</h1>
           <p className="mt-2 text-sm text-cocoa-soft md:text-base">{t("มาค่อย ๆ ลองอ่านอย่างช้า ๆ กัน")}</p>
         </div>
         <Link

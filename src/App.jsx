@@ -9,7 +9,10 @@ import RootLayout from "./components/RootLayout";
 import LanguageProvider from "./language/LanguageProvider";
 import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
+import ArticlesListPage from "./pages/ArticlesListPage";
+import BreakPage from "./pages/BreakPage";
 import GardenPage from "./pages/GardenPage";
+import ShoppingPage from "./pages/ShoppingPage";
 import PostPage from "./pages/PostPage";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
@@ -30,8 +33,11 @@ const siteRoutes = {
   element: <Layout />,
   children: [
     { path: "/", element: <HomePage /> },
+    { path: "/articles", element: <ArticlesListPage /> },
     { path: "/post/:postId", element: <PostPage /> },
     { path: "/garden", element: <GardenPage /> },
+    { path: "/break", element: <BreakPage /> },
+    { path: "/shopping", element: <ShoppingPage /> },
     { path: "/about", element: <AboutPage /> },
     { path: "/signup", element: <SignUpPage /> },
     { path: "/login", element: <LoginPage /> },

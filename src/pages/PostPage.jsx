@@ -83,7 +83,7 @@ function PostPage() {
     <main className="bg-stories">
       <div className="mx-auto max-w-6xl px-6 pt-6 pb-20">
         <Link
-          to="/#articles"
+          to="/articles"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-4" aria-hidden="true" /> {t("บทความทั้งหมด")}

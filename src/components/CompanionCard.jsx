@@ -6,7 +6,7 @@ import { useLanguage } from "@/language/LanguageContext";
 
 // สีของการ์ดแต่ละแบบ
 const themes = {
-  green: { card: "bg-[#DCEBD0]", title: "text-leaf", button: "bg-fern hover:bg-[#548048]" },
+  green: { card: "bg-[#DCEBD0]", title: "text-leaf", button: "bg-fern hover:bg-fern-dark" },
   purple: { card: "bg-[#E6DDF3]", title: "text-[#5B4387]", button: "bg-[#7A5FB0] hover:bg-[#694F9D]" },
 };
 

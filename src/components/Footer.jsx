@@ -5,10 +5,9 @@ import logo from "../assets/logo-full.webp";
 import { useLanguage } from "@/language/LanguageContext";
 
 const footerLinks = [
-  { label: "หน้าแรก", to: "/" },
-  { label: "บทความ", to: "/#articles" },
+  { label: "บทความ", to: "/articles" },
   { label: "สวนเรื่องดี ๆ", to: "/garden" },
-  { label: "พักใจ", to: "/#breathe" },
+  { label: "พักใจ", to: "/break" },
   { label: "เกี่ยวกับเรา", to: "/about" },
 ];
 

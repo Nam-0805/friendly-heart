@@ -5,8 +5,8 @@ import { usePageTitle } from "@/lib/usePageTitle";
 import { useLanguage } from "@/language/LanguageContext";
 
 const things = [
-  { icon: Wind, title: "พักใจ 1 นาที", text: "หายใจช้า ๆ หรือกลับมาอยู่กับตอนนี้", to: "/#breathe", label: "ไปมุมพักใจ" },
-  { icon: BookOpen, title: "อ่านบทความ", text: "เรื่องอ่านง่าย ๆ สำหรับวันที่ใจล้า", to: "/#articles", label: "ไปอ่านบทความ" },
+  { icon: Wind, title: "พักใจ 1 นาที", text: "หายใจช้า ๆ หรือกลับมาอยู่กับตอนนี้", to: "/break", label: "ไปมุมพักใจ" },
+  { icon: BookOpen, title: "อ่านบทความ", text: "เรื่องอ่านง่าย ๆ สำหรับวันที่ใจล้า", to: "/articles", label: "ไปอ่านบทความ" },
   { icon: Flower2, title: "ปลูกเรื่องดี ๆ", text: "เล่าเรื่องเล็ก ๆ ที่ทำให้ยิ้มได้ แล้วเป็นดอกไม้หนึ่งดอก", to: "/garden", label: "ไปที่สวน" },
 ];
 

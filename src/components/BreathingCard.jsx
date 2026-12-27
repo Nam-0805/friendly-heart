@@ -14,7 +14,7 @@ const stillCircle = { color: "bg-[#CFE8BC]", isBig: false }; // ตอนยั�
 
 const pill =
   "inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-hand text-[17px] font-bold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95";
-const greenPill = `${pill} bg-fern text-white hover:bg-[#548048]`;
+const greenPill = `${pill} bg-fern text-white hover:bg-fern-dark`;
 const whitePill = `${pill} bg-white`;
 const peachPill = `${pill} bg-[#FBE5DA] text-[#8A4B2F] hover:bg-[#F7D6C6]`;
 
@@ -110,7 +110,7 @@ function BreathingCard({ breathing }) {
             <Link to="/garden" className={greenPill}>
               <Sprout className="size-4.5" aria-hidden="true" /> {t("ไปสวนเรื่องดี ๆ")}
             </Link>
-            <Link to="/#articles" className={`${whitePill} text-leaf hover:bg-sage-light`}>
+            <Link to="/articles" className={`${whitePill} text-leaf hover:bg-sage-light`}>
               <BookOpen className="size-4.5" aria-hidden="true" /> {t("อ่านบทความ")}
             </Link>
           </>

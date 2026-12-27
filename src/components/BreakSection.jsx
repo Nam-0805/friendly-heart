@@ -47,9 +47,9 @@ function BreakSection() {
 
       <section id="breathe" className="relative mx-auto max-w-6xl scroll-mt-16 px-6 pt-16 pb-28 sm:pb-24">
         <div className="text-center">
-          <h2 className="font-hand text-4xl leading-tight font-bold text-leaf md:text-[56px]">
+          <h1 className="font-hand text-4xl leading-tight font-bold text-leaf md:text-[56px]">
             {t("มุมพักใจ 1 นาที")}
-          </h2>
+          </h1>
           <p className="mt-3 text-cocoa-soft">{t("ทำได้ทุกที่ ไม่ต้องสมัครสมาชิก")}</p>
         </div>
 

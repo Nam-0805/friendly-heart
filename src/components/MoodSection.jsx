@@ -14,7 +14,7 @@ function MoodSection() {
 
   return (
     <section id="mood" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20 text-center">
-      <h2 className="font-hand text-3xl font-bold md:text-4xl">{t("วันนี้ใจเป็นยังไงบ้าง?")}</h2>
+      <h2 className="font-hand text-3xl font-bold md:text-5xl">{t("วันนี้รู้สึกยังไงบ้าง")}</h2>
       <p className="mt-3 text-sm text-cocoa-soft md:text-base">
         {t("เลือกได้เลยไม่ต้องคิดนาน แล้วเราจะชวนทำสิ่งที่ช่วยได้ · ไม่มีการบันทึกคำตอบของคุณ")}
       </p>

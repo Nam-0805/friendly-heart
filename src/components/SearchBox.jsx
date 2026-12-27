@@ -45,7 +45,7 @@ function SearchBox() {
     };
   }, [keyword]);
 
-  // กดไอคอนแว่นขยายบน NavBar (ลิงก์ /#search) แล้วพร้อมพิมพ์ได้เลย
+  // กดไอคอนแว่นขยายบน NavBar (ลิงก์ /articles#search) แล้วพร้อมพิมพ์ได้เลย
   useEffect(() => {
     if (location.hash === "#search") inputRef.current.focus({ preventScroll: true });
   }, [location]);

@@ -30,7 +30,7 @@ export const en = {
   "สูดหายใจเข้าลึก ๆ นะ สิ่งดี ๆ กำลังค่อย ๆ เติบโต": "No rush. Stay as long as you like.",
   "พักใจ 1 นาที": "Take a 1-minute break",
   "เลือกตามความรู้สึก": "Choose by how you feel",
-  "วันนี้ใจเป็นยังไงบ้าง?": "How is your heart today?",
+  "วันนี้รู้สึกยังไงบ้าง": "How are you feeling today?",
   "เลือกได้เลยไม่ต้องคิดนาน แล้วเราจะชวนทำสิ่งที่ช่วยได้ · ไม่มีการบันทึกคำตอบของคุณ":
     "Just pick one, no need to overthink it, and we'll suggest something that may help · Your answer is not saved",
   "เหนื่อย": "Tired",
@@ -55,6 +55,11 @@ export const en = {
   "ไม่ไหวเลย": "Struggling",
   "ขอบคุณที่บอกกันนะ ถ้ารู้สึกหนักเกินไป คุยกับผู้เชี่ยวชาญได้ที่สายด่วนสุขภาพจิต 1323 ตลอด 24 ชั่วโมง":
     "Thank you for telling us. If it feels too heavy, you can talk to a professional on Thailand's mental health hotline, 1323, at any hour.",
+
+  // ---------- ช้อปปิ้งฮีลใจ ----------
+  "ช้อปปิ้งฮีลใจ": "Feel-good shopping",
+  "เรากำลังเลือกของเล็ก ๆ ที่ช่วยให้ใจอุ่นขึ้น เปิดเมื่อไหร่จะบอกตรงนี้นะ":
+    "We're choosing little things that warm the heart. We'll let you know right here when it opens.",
 
   // ---------- มุมพักใจ ----------
   "มุมพักใจ 1 นาที": "A 1-minute break",

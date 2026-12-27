@@ -24,6 +24,7 @@
   --color-sage-light: #DDEBCB;
   --color-leaf: #4C6A34;
   --color-fern: #5F8F52;
+  --color-fern-dark: #548048;
   --color-heart: #D98C9A;
   --color-heart-fill: #F4A9B5;
   --color-sky: #E7F1FB;
@@ -44,6 +45,7 @@
   --animate-grow: grow 1s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-floaty: floaty 5s ease-in-out infinite;
   --animate-drift: drift 16s linear infinite both;
+  --animate-petal: petal 1.9s ease-out both;
   --animate-flutter: flutter 11s ease-in-out infinite;
   --animate-flap: flap 0.6s ease-in-out infinite alternate;
   @keyframes sway {
@@ -60,6 +62,11 @@
     0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
     12%, 88% { opacity: 0.9; }
     100% { transform: translate(46vw, -9vh) rotate(300deg); opacity: 0; }
+  }
+  /* กลีบดอกไม้ที่ร่วงตามเมาส์ (--drift = ปลิวไปทางซ้ายหรือขวา) */
+  @keyframes petal {
+    from { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.95; }
+    to { transform: translate(calc(-50% + var(--drift)), 90px) rotate(220deg); opacity: 0; }
   }
   @keyframes flutter {
     0%, 100% { transform: translate(0, 0) rotate(-6deg); }
@@ -92,18 +99,12 @@ body {
 
 /* พื้นหลังแต่ละ section: สีล่างสุดของ section หนึ่ง = สีบนสุดของ section ถัดไป
    รอยต่อจึงไล่สีกันเนียน ไม่ว่า section จะสูงเท่าไหร่ */
-@utility bg-mood {
-  /* ครีม (ต่อจาก Hero) → ชมพูอ่อน */
-  background-image: linear-gradient(to bottom, var(--color-butter-light) 0%, var(--color-petal) 75%);
-}
 @utility bg-break {
-  /* ชมพูอ่อน → พีช → ครีม */
+  /* ชมพูอ่อน → พีช (ต่อกับ Footer) */
   background-image: linear-gradient(
     to bottom,
     var(--color-petal) 0%,
-    var(--color-peach) 30%,
-    var(--color-peach) 85%,
-    var(--color-butter-light) 100%
+    var(--color-peach) 30%
   );
 }
 @utility bg-articles {
