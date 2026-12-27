@@ -93,7 +93,7 @@ function SearchBox() {
         aria-label={t("ค้นหาบทความ")}
         placeholder={t("ค้นหาบทความ")}
         autoComplete="off"
-        className="h-12 w-full rounded-full border border-cocoa/15 bg-white pr-12 pl-5 text-base placeholder:text-cocoa-soft"
+        className="h-12 w-full rounded-full border border-cocoa/15 bg-surface pr-12 pl-5 text-base placeholder:text-cocoa-soft"
       />
       <Search
         className="pointer-events-none absolute top-3.5 right-4 size-5 text-cocoa-soft"
@@ -104,7 +104,7 @@ function SearchBox() {
         // preventDefault: กดเมาส์ในรายการแล้วช่องค้นหาไม่เสียโฟกัส รายการจึงไม่ปิดก่อนลิงก์ทำงาน
         <div
           onMouseDown={(event) => event.preventDefault()}
-          className="absolute inset-x-0 top-full z-20 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-cocoa/10 bg-white p-1.5 shadow-lg"
+          className="absolute inset-x-0 top-full z-20 mt-2 max-h-80 overflow-y-auto rounded-2xl border border-cocoa/10 bg-surface p-1.5 shadow-lg"
         >
           {message ? (
             <p role="status" className="px-3 py-2.5 text-sm text-cocoa-soft">

@@ -77,7 +77,7 @@ function StoryTalk({ story, onAddComment }) {
                   key={starter}
                   type="button"
                   onClick={() => handleChange(t(starter))}
-                  className="min-h-11 rounded-full border border-dashed border-sage-dark bg-white px-3.5 text-sm hover:bg-sage-light"
+                  className="min-h-11 rounded-full border border-dashed border-sage-dark bg-surface px-3.5 text-sm hover:bg-sage-light"
                 >
                   {t(starter)}
                 </button>
@@ -94,7 +94,7 @@ function StoryTalk({ story, onAddComment }) {
               onChange={(event) => handleChange(event.target.value)}
               maxLength={200}
               placeholder={t("คุยกับเพื่อนใจดี ๆ")}
-              className="min-h-11 min-w-0 flex-1 rounded-full border border-cocoa/15 bg-white px-4 placeholder:text-cocoa-soft focus:border-sage-dark"
+              className="min-h-11 min-w-0 flex-1 rounded-full border border-cocoa/15 bg-surface px-4 placeholder:text-cocoa-soft focus:border-sage-dark"
             />
             <button
               type="submit"

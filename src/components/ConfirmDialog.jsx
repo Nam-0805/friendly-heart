@@ -28,7 +28,7 @@ function ConfirmDialog({ open, onOpenChange, title, description, confirmLabel, o
           if (openerRef.current?.isConnected) openerRef.current.focus();
           else document.querySelector("h1")?.focus();
         }}
-        className="max-w-[calc(100%-3rem)] justify-items-center gap-4 rounded-3xl bg-white px-6 py-10 text-center"
+        className="max-w-[calc(100%-3rem)] justify-items-center gap-4 rounded-3xl bg-surface px-6 py-10 text-center"
       >
         <AlertDialogCancel
           variant="ghost"
@@ -41,14 +41,14 @@ function ConfirmDialog({ open, onOpenChange, title, description, confirmLabel, o
         <AlertDialogDescription className="text-base break-words">{description}</AlertDialogDescription>
         {/* ! ต่อท้าย class = ให้ชนะ class เดิมของปุ่ม shadcn */}
         <div className="mt-2 flex flex-wrap justify-center gap-3">
-          <AlertDialogCancel className="h-12! rounded-full! border-sage-dark! bg-white px-7! text-base! font-semibold! hover:bg-sage-light">
+          <AlertDialogCancel className="h-12! rounded-full! border-sage-dark! bg-surface px-7! text-base! font-semibold! hover:bg-sage-light">
             {t("ยกเลิก")}
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
             className={`h-12! rounded-full! px-7! text-base! font-semibold! ${
               isDanger
-                ? "bg-rose! text-white! hover:bg-rose/90!"
+                ? "bg-danger! text-white! hover:bg-danger/90!"
                 : "bg-sage! text-cocoa! hover:bg-sage-dark!"
             }`}
           >

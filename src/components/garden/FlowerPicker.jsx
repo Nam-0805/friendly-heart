@@ -20,7 +20,7 @@ function FlowerPicker({ flowerId, onSelect }) {
       <section
         id="my-flower"
         aria-label={t("ดอกไม้ประจำตัวคุณ")}
-        className="flex scroll-mt-20 items-center gap-4 rounded-3xl bg-white p-5 shadow-sm"
+        className="flex scroll-mt-20 items-center gap-4 rounded-3xl bg-surface p-5 shadow-sm"
       >
         <img
           src={getFlowerImage(flowerId)}
@@ -35,7 +35,7 @@ function FlowerPicker({ flowerId, onSelect }) {
           type="button"
           autoFocus={justPicked}
           onClick={() => setIsChoosing(true)}
-          className="min-h-11 shrink-0 rounded-full border border-sage-dark bg-white px-4 text-sm font-semibold hover:bg-sage-light"
+          className="min-h-11 shrink-0 rounded-full border border-sage-dark bg-surface px-4 text-sm font-semibold hover:bg-sage-light"
         >
           {t("เปลี่ยนดอก")}
         </button>
@@ -47,7 +47,7 @@ function FlowerPicker({ flowerId, onSelect }) {
     <section
       id="my-flower"
       aria-labelledby="my-flower-title"
-      className="scroll-mt-20 rounded-3xl bg-white p-5 shadow-sm md:p-6"
+      className="scroll-mt-20 rounded-3xl bg-surface p-5 shadow-sm md:p-6"
     >
       <h2 id="my-flower-title" className="font-hand text-xl font-bold">
         {t("เลือกดอกไม้ประจำตัวคุณ")}

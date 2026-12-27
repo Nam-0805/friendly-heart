@@ -25,7 +25,7 @@ function RootLayout() {
             title: "font-semibold",
             description: "mt-0.5 text-sm",
             icon: "mt-0.5",
-            closeButton: "absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full hover:bg-white/50",
+            closeButton: "absolute top-1.5 right-1.5 grid size-11 place-items-center rounded-full hover:bg-surface/50",
           },
         }}
       />

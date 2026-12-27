@@ -3,6 +3,7 @@ import PetalTrail from "@/components/PetalTrail";
 import FieldBreeze from "./FieldBreeze";
 import FlowerInField from "./FlowerInField";
 import FlowerSimulation from "./FlowerSimulation";
+import NightSky from "./NightSky";
 import { useLanguage } from "@/language/LanguageContext";
 
 const simOptions = [0, 10, 100, 500, 1000]; // 0 = ทุ่งตอนนี้ ไม่มีดอกจำลอง
@@ -42,6 +43,7 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
             className="absolute inset-0 size-full object-cover object-right-bottom md:object-bottom"
           />
         </picture>
+        <NightSky />
         {field.width > 0 && (
           // เรื่องจริงมีดอกของตัวเองอยู่แล้ว จึงเติมดอกจำลองเฉพาะส่วนที่ขาด
           <FlowerSimulation count={Math.max(0, simTotal - stories.length)} {...field} />
@@ -49,7 +51,7 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
         {/* ด้านบนขาวนวลให้ตัวหนังสืออ่านง่าย ด้านล่างจางเป็นสีเดียวกับพื้นหลังส่วนถัดไป */}
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-90 bg-linear-to-b from-white/60 to-white/0"
+          className="absolute inset-x-0 top-0 h-90 bg-linear-to-b from-surface/60 to-surface/0 dark:hidden"
         />
         <div
           aria-hidden="true"
@@ -76,14 +78,14 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
             <button
               type="button"
               onClick={onFindMine}
-              className="min-h-12 rounded-full bg-white/90 px-6 font-hand text-[17px] font-semibold hover:bg-white"
+              className="min-h-12 rounded-full bg-surface/90 px-6 font-hand text-[17px] font-semibold hover:bg-surface"
             >
               {t("หาดอกของฉัน")}
             </button>
           </div>
           <div role="status">
             {hasNoFlower && (
-              <p className="mt-3 rounded-2xl bg-white px-4 py-2.5 text-[15px]">
+              <p className="mt-3 rounded-2xl bg-surface px-4 py-2.5 text-[15px]">
                 {t("ยังไม่มีดอกของคุณเลย มาปลูกดอกแรกกันนะ")}
               </p>
             )}

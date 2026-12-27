@@ -51,7 +51,7 @@ function MoodFace({ face, colorClass }) {
     <svg
       viewBox="0 0 48 48"
       aria-hidden="true"
-      className="size-14 text-cocoa"
+      className="size-14 text-[#3B2E26]"
       fill="none"
       stroke="currentColor"
       strokeWidth="2"

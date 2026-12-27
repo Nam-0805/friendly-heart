@@ -3,11 +3,12 @@ import { Link } from "react-router";
 import { getFlowerImage } from "@/data/flowers";
 import { useLanguage } from "@/language/LanguageContext";
 import FieldBreeze from "./garden/FieldBreeze";
+import NightSky from "./garden/NightSky";
 
 // ดอกไม้ที่ลอยช้า ๆ ใน Hero: delay ไม่เท่ากัน จะได้ไม่ขยับพร้อมกัน
 const floatingFlowers = [
   { id: "daisy", place: "top-[12%] left-[3%] size-9", delay: "0s" },
-  { id: "buttercup", place: "top-[20%] right-[8%] size-8", delay: "-1.6s" },
+  { id: "buttercup", place: "top-[30%] right-[16%] size-8", delay: "-1.6s" },
   { id: "sunflower", place: "top-[42%] right-[27%] size-9 hidden sm:block", delay: "-3.1s" },
   { id: "cosmos", place: "bottom-[14%] left-[46%] size-10 hidden md:block", delay: "-2.2s" },
   { id: "rainlily", place: "right-[14%] bottom-[16%] size-11", delay: "-4s" },
@@ -33,6 +34,7 @@ function HeroSection() {
           className="absolute inset-0 -z-10 size-full -scale-x-100 object-cover object-bottom"
         />
       </picture>
+      <NightSky className="-z-10" />
       {/* สีครีมจาง ๆ หลังข้อความให้อ่านง่าย / ด้านล่างจางเป็นสีพื้นหน้า */}
       <div
         aria-hidden="true"
@@ -54,7 +56,7 @@ function HeroSection() {
       {/* ข้อความ */}
       <div className="relative mx-auto w-full max-w-6xl px-6 py-16">
         <div className="flex flex-wrap gap-2">
-          <p className="rounded-full bg-white/80 px-4 py-1.5 text-sm font-medium md:text-base">
+          <p className="rounded-full bg-surface/80 px-4 py-1.5 text-sm font-medium md:text-base">
             {t("พื้นที่พักใจ · a soft place for your feelings")}
           </p>
           {isLateNight() && (
@@ -88,7 +90,7 @@ function HeroSection() {
           </Link>
           <a
             href="#mood"
-            className="flex min-h-12 items-center justify-center rounded-full bg-white/90 px-7 font-bold transition hover:bg-white motion-safe:hover:-translate-y-0.5"
+            className="flex min-h-12 items-center justify-center rounded-full bg-surface/90 px-7 font-bold transition hover:bg-surface motion-safe:hover:-translate-y-0.5"
           >
             {t("เลือกตามความรู้สึก")}
           </a>

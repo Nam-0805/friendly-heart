@@ -43,7 +43,7 @@ function ThumbnailPicker({ value, onChange }) {
             <button
               type="button"
               onClick={() => inputRef.current.click()}
-              className="min-h-11 rounded-full border border-sage-dark bg-white px-5 text-sm font-semibold hover:bg-sage-light"
+              className="min-h-11 rounded-full border border-sage-dark bg-surface px-5 text-sm font-semibold hover:bg-sage-light"
             >
               {value ? t("เปลี่ยนรูปปก") : t("อัปโหลดรูปปก")}
             </button>

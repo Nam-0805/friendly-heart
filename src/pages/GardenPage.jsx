@@ -119,7 +119,7 @@ function Garden({ owner, email }) {
 
             <h2 className="sr-only">{t("เรื่องในสวน")}</h2>
             {shown.length === 0 && (
-              <p className="rounded-3xl bg-white p-7 text-center text-cocoa-soft shadow-sm">
+              <p className="rounded-3xl bg-surface p-7 text-center text-cocoa-soft shadow-sm">
                 {selected === SAVED
                   ? t("ยังไม่ได้เก็บเรื่องไหนไว้ เจอเรื่องที่ชอบ กด “เก็บไว้” ได้เลย")
                   : t("แปลงนี้ยังว่างอยู่ มาปลูกเรื่องแรกกันไหม")}

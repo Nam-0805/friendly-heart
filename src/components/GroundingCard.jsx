@@ -23,8 +23,8 @@ function GroundingCard() {
   }
 
   return (
-    <div className="h-full rounded-[2rem] bg-[#FBF0C4] p-5 shadow-sm sm:p-7">
-      <h3 className="font-hand text-xl font-bold text-[#7A5A12]">
+    <div className="h-full rounded-[2rem] bg-honey-light p-5 shadow-sm sm:p-7">
+      <h3 className="font-hand text-xl font-bold text-honey-dark">
         {t("กลับมาอยู่กับตอนนี้")} <span className="whitespace-nowrap">5-4-3-2-1</span>
       </h3>
       <p className="mt-1 text-sm text-cocoa-soft">{t("ทำทีละข้อช้า ๆ เจอแล้วกดติ๊กได้เลย ไม่ต้องรีบ")}</p>
@@ -39,13 +39,13 @@ function GroundingCard() {
               onClick={() => handleToggle(count)}
               aria-pressed={isChecked}
               className={`flex items-center gap-3 rounded-2xl px-4 py-3 text-left transition duration-300 motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-[0.98] ${
-                isChecked ? "bg-[#E3EFD8]" : "bg-white/85 hover:bg-white"
+                isChecked ? "bg-mint-light" : "bg-surface/85 hover:bg-surface"
               }`}
             >
               <span
                 aria-hidden="true"
                 className={`grid size-9 shrink-0 place-items-center rounded-full font-hand text-lg font-bold transition-colors duration-300 ${
-                  isChecked ? "bg-fern text-white" : "bg-[#F3DA7A] text-[#7A5A12]"
+                  isChecked ? "bg-fern text-white" : "bg-honey text-honey-dark"
                 }`}
               >
                 {isChecked ? <Check className="size-5" /> : count}
@@ -59,7 +59,7 @@ function GroundingCard() {
         })}
       </div>
 
-      <p role="status" className="mt-4 text-center text-sm font-semibold text-[#7A5A12]">
+      <p role="status" className="mt-4 text-center text-sm font-semibold text-honey-dark">
         {checked.length === steps.length
           ? t("ครบทั้ง 5 ข้อแล้ว กลับมาอยู่ตรงนี้ด้วยกันนะ")
           : t("ติ๊กแล้ว {checked} จาก {total} ข้อ", { checked: checked.length, total: steps.length })}

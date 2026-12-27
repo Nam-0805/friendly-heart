@@ -67,7 +67,7 @@ function CategoriesPage() {
         </p>
 
         {visibleCategories.length > 0 ? (
-          <ul className="mt-2 overflow-hidden rounded-3xl border border-cocoa/10 bg-white">
+          <ul className="mt-2 overflow-hidden rounded-3xl border border-cocoa/10 bg-surface">
             {visibleCategories.map((category) => (
               <li key={category.id} className="flex items-center gap-4 px-4 py-3 even:bg-paper md:px-6">
                 <div className="min-w-0 flex-1">
@@ -86,7 +86,7 @@ function CategoriesPage() {
             ))}
           </ul>
         ) : (
-          <p className="mt-2 rounded-3xl border border-cocoa/10 bg-white px-6 py-14 text-center text-cocoa-soft">
+          <p className="mt-2 rounded-3xl border border-cocoa/10 bg-surface px-6 py-14 text-center text-cocoa-soft">
             {categories.length === 0 ? t("ยังไม่มีหมวดหมู่ กดสร้างหมวดหมู่ได้เลย") : t("ไม่พบหมวดหมู่ ลองคำอื่นดูนะ")}
           </p>
         )}

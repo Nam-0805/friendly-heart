@@ -11,6 +11,7 @@ import {
 import { adminMenus } from "@/data/adminMenus";
 import logo from "@/assets/logo-icon.webp";
 import LanguageSwitch from "@/components/LanguageSwitch";
+import ThemeSwitch from "@/components/ThemeSwitch";
 import { useLanguage } from "@/language/LanguageContext";
 
 const sideItem = "flex min-h-11 w-full items-center gap-3 rounded-full px-4 text-sm";
@@ -38,9 +39,10 @@ function AdminLayout() {
   return (
     <div className="min-h-screen lg:grid lg:grid-cols-[17rem_minmax(0,1fr)]">
       {/* จอเล็ก */}
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-cocoa/10 bg-paper/90 px-6 backdrop-blur lg:hidden">
+      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-cocoa/10 bg-bar/90 px-6 backdrop-blur lg:hidden">
         <Brand />
         <div className="flex items-center gap-1">
+          <ThemeSwitch />
           <LanguageSwitch />
           <DropdownMenu>
             <DropdownMenuTrigger
@@ -49,7 +51,7 @@ function AdminLayout() {
             >
               <Menu className="size-6" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64 rounded-2xl bg-white p-1.5 text-cocoa">
+            <DropdownMenuContent align="end" className="w-64 rounded-2xl bg-surface p-1.5 text-cocoa">
               {adminMenus.map(({ label, to, icon: Icon }) => (
                 <DropdownMenuItem key={to} asChild className={dropdownItem}>
                   <NavLink to={to} className="aria-[current=page]:font-bold">
@@ -88,7 +90,8 @@ function AdminLayout() {
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-1 border-t border-cocoa/10 pt-4">
-          <div className="px-2">
+          <div className="flex items-center gap-2 px-2">
+            <ThemeSwitch />
             <LanguageSwitch />
           </div>
           <Link to="/" className={`${sideItem} ${quietItem}`}>

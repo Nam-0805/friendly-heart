@@ -41,7 +41,7 @@ function Carousel({ label, children }) {
             aria-label={name}
             aria-disabled={!scroll[side]}
             onClick={() => scroll[side] && scrollByStep(direction)}
-            className={`grid size-12 place-items-center rounded-full bg-white text-leaf shadow-md transition md:absolute md:top-1/2 md:-translate-y-1/2 ${place} ${
+            className={`grid size-12 place-items-center rounded-full bg-surface text-leaf shadow-md transition md:absolute md:top-1/2 md:-translate-y-1/2 ${place} ${
               scroll[side] ? "hover:bg-sage-light motion-safe:active:scale-95" : "cursor-default opacity-40"
             }`}
           >

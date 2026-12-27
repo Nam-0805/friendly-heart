@@ -60,7 +60,7 @@ function CommentForm({ onRequireLogin }) {
           onClick={user ? undefined : onRequireLogin}
           onKeyDown={handleKeyDown}
           placeholder={t("อ่านแล้วรู้สึกยังไงบ้าง")}
-          className="mt-3 block w-full resize-none rounded-2xl border border-cocoa/15 bg-white p-4 placeholder:text-cocoa-soft"
+          className="mt-3 block w-full resize-none rounded-2xl border border-cocoa/15 bg-surface p-4 placeholder:text-cocoa-soft"
         />
         {notice && (
           <div className="mt-3">
@@ -83,7 +83,7 @@ function CommentForm({ onRequireLogin }) {
       {comments.length > 0 && (
         <ul className="mt-6 space-y-3">
           {comments.map((comment) => (
-            <li key={comment.id} className="rounded-3xl bg-white p-5">
+            <li key={comment.id} className="rounded-3xl bg-surface p-5">
               <p className="flex items-center gap-2 font-semibold">
                 <Avatar src={comment.avatar} className="size-8" /> {comment.name}
               </p>

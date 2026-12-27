@@ -21,7 +21,7 @@ function Footer() {
         {/* โลโก้ + ข้อความแจ้ง */}
         <div className="sm:col-span-2 md:col-span-1">
           <Link to="/" className="inline-block">
-            <img src={logo} alt={t("Friendly Heart หน้าแรก")} className="h-20 w-auto" />
+            <img src={logo} alt={t("Friendly Heart หน้าแรก")} className="h-20 w-auto glow-at-night" />
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-cocoa-soft">
             {t("Friendly Heart เป็นพื้นที่ให้กำลังใจ ไม่ได้แทนการปรึกษาผู้เชี่ยวชาญ ถ้าวันไหนใจไม่ไหวจริง ๆ อย่าลังเลที่จะขอความช่วยเหลือจากผู้เชี่ยวชาญนะ")}
@@ -54,7 +54,7 @@ function Footer() {
         </nav>
 
         {/* สายด่วน */}
-        <div className="self-start rounded-3xl bg-white/80 p-5 shadow-sm">
+        <div className="self-start rounded-3xl bg-surface/80 p-5 shadow-sm">
           <p className="font-hand text-lg font-bold">{t("สายด่วนสุขภาพจิต")}</p>
           <a
             href="tel:1323"

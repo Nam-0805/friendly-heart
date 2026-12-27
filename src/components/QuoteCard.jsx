@@ -11,14 +11,14 @@ function QuoteCard() {
   const [quote, setQuote] = useState(quotes[0]);
 
   return (
-    <div className="flex h-full flex-col rounded-[2rem] bg-[#F8D9E7] p-5 shadow-sm sm:p-7">
-      <h3 className="flex items-center gap-2 font-hand text-xl font-bold text-[#A3295E]">
+    <div className="flex h-full flex-col rounded-[2rem] bg-berry-light p-5 shadow-sm sm:p-7">
+      <h3 className="flex items-center gap-2 font-hand text-xl font-bold text-berry">
         <Heart className="size-5 shrink-0 fill-current" aria-hidden="true" /> {t("การ์ดกำลังใจวันนี้")}
       </h3>
 
       <div
         aria-live="polite"
-        className="mt-4 grid min-h-60 flex-1 place-items-center rounded-3xl bg-white/90 p-6 text-center"
+        className="mt-4 grid min-h-60 flex-1 place-items-center rounded-3xl bg-surface/90 p-6 text-center"
       >
         {/* key เปลี่ยน = วาดใหม่ ข้อความใหม่จึงค่อย ๆ ปรากฏทุกครั้งที่สุ่ม */}
         <div key={quote} className="motion-safe:animate-in motion-safe:duration-500 motion-safe:fade-in motion-safe:zoom-in-95">
@@ -32,7 +32,7 @@ function QuoteCard() {
       <button
         type="button"
         onClick={() => setQuote(pickOther(quotes, quote))}
-        className="mx-auto mt-4 flex min-h-12 items-center gap-2 rounded-full bg-[#D4508F] px-6 font-hand text-[17px] font-bold text-white transition hover:bg-[#BF3F7C] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
+        className="mx-auto mt-4 flex min-h-12 items-center gap-2 rounded-full bg-[#C2417C] px-6 font-hand text-[17px] font-bold text-white transition hover:bg-[#AE346B] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
       >
         <Shuffle className="size-4.5" aria-hidden="true" /> {t("สุ่มการ์ดใหม่")}
       </button>

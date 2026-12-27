@@ -66,7 +66,7 @@ export function PillFilter({ options, selected, onSelect }) {
             onClick={() => onSelect(option)}
             aria-pressed={isActive}
             className={`min-h-11 shrink-0 rounded-full border px-4.5 text-sm font-semibold ${
-              isActive ? "border-leaf bg-sage" : "border-sage bg-white"
+              isActive ? "border-leaf bg-sage" : "border-sage bg-surface"
             }`}
           >
             {t(option)}

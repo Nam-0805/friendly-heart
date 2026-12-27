@@ -47,7 +47,7 @@ function FlowerInField({ story, isMine, isOpen, field, onToggle, onRead }) {
           {hasNameTag && (
             <span
               className={`mb-1 h-6.5 max-w-24 truncate rounded-full px-2.5 text-[13px] leading-6.5 font-semibold shadow-sm ${
-                isMine ? "bg-butter" : "bg-white/90 group-hover:bg-white"
+                isMine ? "bg-butter" : "bg-surface/90 group-hover:bg-surface"
               }`}
             >
               {name}
@@ -67,7 +67,7 @@ function FlowerInField({ story, isMine, isOpen, field, onToggle, onRead }) {
         <div
           role="group"
           aria-label={t("เรื่องของ {name}", { name })}
-          className="absolute z-[100] rounded-3xl bg-white p-4 shadow-md"
+          className="absolute z-[100] rounded-3xl bg-surface p-4 shadow-md"
           style={popupStyle}
         >
           <div className="flex items-center justify-between gap-2">

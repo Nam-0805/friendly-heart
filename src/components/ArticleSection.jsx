@@ -20,7 +20,7 @@ const POSTS_PER_PAGE = 4;
 const ALL_CATEGORIES = "ทั้งหมด";
 
 // สีปกวนไปเรื่อย ๆ: เหลือง ชมพู เขียว ครีม
-const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-[#F3E6D6]"];
+const coverColors = ["bg-butter/60", "bg-blush", "bg-sage/40", "bg-plank/40"];
 
 function ArticleSection() {
   const { lang, t } = useLanguage();
@@ -159,7 +159,7 @@ function ArticleSection() {
           <button
             type="button"
             onClick={() => setPage(page + 1)}
-            className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-white px-8 font-hand text-lg font-bold text-leaf shadow-sm transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
+            className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-surface px-8 font-hand text-lg font-bold text-leaf shadow-sm transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
           >
             View more
             <img src={getFlowerImage("daisy")} alt="" className="size-6 drop-shadow-[0_1px_1.5px_rgb(59_46_38/0.35)]" />

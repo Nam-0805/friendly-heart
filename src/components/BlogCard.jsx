@@ -25,7 +25,7 @@ function BlogCard({
   return (
     // ชี้เมาส์แล้วการ์ดลอยขึ้นเล็กน้อยพร้อมเงานุ่ม ๆ
     <article
-      className={`flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-cocoa/10 bg-white transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 md:max-w-none ${
+      className={`flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-cocoa/10 bg-surface transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 md:max-w-none ${
         isLarge ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : ""
       }`}
     >
@@ -40,7 +40,7 @@ function BlogCard({
         }`}
       >
         {image ? (
-          <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
+          <img src={image} alt="" className="absolute inset-0 size-full object-cover dim-at-night" />
         ) : (
           <Flower2 className="size-14 text-cocoa-soft" strokeWidth={1.2} aria-hidden="true" />
         )}

@@ -27,7 +27,7 @@ function LoginDialog({ open, onOpenChange }) {
           event.preventDefault();
           openerRef.current?.focus();
         }}
-        className="max-w-[calc(100%-3rem)] justify-items-center gap-4 rounded-3xl bg-white px-6 py-10 text-center"
+        className="max-w-[calc(100%-3rem)] justify-items-center gap-4 rounded-3xl bg-surface px-6 py-10 text-center"
       >
         <AlertDialogCancel
           variant="ghost"

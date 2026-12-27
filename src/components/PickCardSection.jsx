@@ -75,7 +75,7 @@ function PickCardSection() {
           <button
             type="button"
             onClick={handleShuffle}
-            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white px-6 font-hand text-[17px] font-bold text-leaf shadow-sm transition hover:bg-sage-light motion-safe:hover:-translate-y-0.5"
+            className="inline-flex min-h-12 items-center gap-2 rounded-full bg-surface px-6 font-hand text-[17px] font-bold text-leaf shadow-sm transition hover:bg-sage-light motion-safe:hover:-translate-y-0.5"
           >
             <Shuffle className="size-4.5" aria-hidden="true" /> {t("สุ่มการ์ดใหม่")}
           </button>

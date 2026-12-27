@@ -121,7 +121,7 @@ function ArticlesPage() {
         </p>
 
         {visiblePosts.length > 0 ? (
-          <div className="mt-2 overflow-hidden rounded-3xl border border-cocoa/10 bg-white">
+          <div className="mt-2 overflow-hidden rounded-3xl border border-cocoa/10 bg-surface">
             {/* หัวตาราง (มือถือซ่อน เพราะข้อมูลเรียงลงมาแทน) */}
             <div
               aria-hidden="true"
@@ -172,7 +172,7 @@ function ArticlesPage() {
             </ul>
           </div>
         ) : (
-          <div className="mt-2 rounded-3xl border border-cocoa/10 bg-white px-6 py-14 text-center text-cocoa-soft">
+          <div className="mt-2 rounded-3xl border border-cocoa/10 bg-surface px-6 py-14 text-center text-cocoa-soft">
             {data.posts.length === 0 ? (
               <p>{t("ยังไม่มีบทความ กดสร้างบทความเพื่อเริ่มเรื่องแรกได้เลย")}</p>
             ) : (

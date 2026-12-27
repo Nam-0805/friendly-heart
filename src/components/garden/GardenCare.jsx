@@ -14,7 +14,7 @@ function GardenCare() {
   const { t } = useLanguage();
   return (
     <>
-      <section aria-labelledby="care-title" className="rounded-3xl bg-white p-5 shadow-sm">
+      <section aria-labelledby="care-title" className="rounded-3xl bg-surface p-5 shadow-sm">
         <h2 id="care-title" className="font-hand text-lg font-bold">
           {t("เราดูแลสวนกันยังไง")}
         </h2>
@@ -56,7 +56,7 @@ function GardenCare() {
 
       <a
         href="tel:1323"
-        className="flex items-center gap-3 rounded-3xl border border-heart/50 bg-white px-5 py-4 shadow-sm transition hover:shadow-md"
+        className="flex items-center gap-3 rounded-3xl border border-heart/50 bg-surface px-5 py-4 shadow-sm transition hover:shadow-md"
       >
         <Phone className="size-6 shrink-0" aria-hidden="true" />
         <span>

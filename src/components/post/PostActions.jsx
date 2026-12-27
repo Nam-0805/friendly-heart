@@ -50,7 +50,7 @@ function PostActions({ postId, likes, onRequireLogin }) {
         onClick={user ? toggle : onRequireLogin}
         aria-pressed={isLiked}
         aria-label={t("กดหัวใจให้บทความนี้ ตอนนี้มี {totalLikes} ดวง", { totalLikes })}
-        className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-white px-6 font-semibold hover:bg-blush"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-surface px-6 font-semibold hover:bg-blush"
       >
         <Heart className={`size-5 text-rose ${isLiked ? "fill-heart-fill" : ""}`} aria-hidden="true" />{" "}
         {totalLikes}
@@ -60,7 +60,7 @@ function PostActions({ postId, likes, onRequireLogin }) {
         <button
           type="button"
           onClick={handleCopy}
-          className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-white px-4 text-sm font-semibold hover:bg-sage-light"
+          className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-surface px-4 text-sm font-semibold hover:bg-sage-light"
         >
           <Copy className="size-4" aria-hidden="true" /> {t("คัดลอกลิงก์")}
         </button>
@@ -71,7 +71,7 @@ function PostActions({ postId, likes, onRequireLogin }) {
             target="_blank"
             rel="noreferrer"
             aria-label={t("แชร์ไปที่ {name} (เปิดแท็บใหม่)", { name: link.name })}
-            className="grid size-11 shrink-0 place-items-center rounded-full border border-cocoa/15 bg-white hover:bg-sage-light"
+            className="grid size-11 shrink-0 place-items-center rounded-full border border-cocoa/15 bg-surface hover:bg-sage-light"
           >
             <svg
               viewBox="0 0 24 24"

@@ -18,7 +18,7 @@ function AboutPage() {
   return (
     <main className="bg-stories px-6 py-12 md:py-20">
       <div className="mx-auto max-w-3xl">
-        <img src={logo} alt="" className="h-28 w-auto" />
+        <img src={logo} alt="" className="h-28 w-auto glow-at-night" />
         <h1 className="mt-6 font-hand text-3xl leading-snug font-bold md:text-4xl">
           {t("ที่เล็ก ๆ ให้ใจได้นั่งพัก")}
         </h1>
@@ -27,7 +27,7 @@ function AboutPage() {
         </p>
 
         <h2 className="mt-12 font-hand text-2xl font-bold">{t("ทำอะไรในนี้ได้บ้าง")}</h2>
-        <ul className="mt-4 divide-y divide-cocoa/10 rounded-3xl bg-white px-5 shadow-sm md:px-6">
+        <ul className="mt-4 divide-y divide-cocoa/10 rounded-3xl bg-surface px-5 shadow-sm md:px-6">
           {things.map(({ icon: Icon, title, text, to, label }) => (
             <li key={title} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-4">
               <Icon className="size-6 shrink-0 text-leaf" strokeWidth={1.75} aria-hidden="true" />
@@ -47,7 +47,7 @@ function AboutPage() {
 
         <h2 className="mt-12 font-hand text-2xl font-bold">{t("เรื่องที่อยากบอกให้ชัด")}</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          <section className="rounded-3xl bg-white p-5 shadow-sm md:p-6">
+          <section className="rounded-3xl bg-surface p-5 shadow-sm md:p-6">
             <h3 className="flex items-center gap-2 font-semibold">
               <Lock className="size-5 text-leaf" aria-hidden="true" /> {t("ข้อมูลของคุณ")}
             </h3>
@@ -55,7 +55,7 @@ function AboutPage() {
               {t("ความรู้สึกที่เลือกไม่ถูกบันทึก ส่วนบัญชี เรื่องในสวน และความคิดเห็นยังเป็นระบบทดลอง อยู่แค่ในเบราว์เซอร์ของคุณ และหายไปเมื่อรีเฟรช")}
             </p>
           </section>
-          <section className="rounded-3xl bg-white p-5 shadow-sm md:p-6">
+          <section className="rounded-3xl bg-surface p-5 shadow-sm md:p-6">
             <h3 className="flex items-center gap-2 font-semibold">
               <Phone className="size-5 text-leaf" aria-hidden="true" /> {t("เราไม่ใช่ผู้เชี่ยวชาญ")}
             </h3>

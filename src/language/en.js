@@ -3,12 +3,13 @@
 // คำแปลของบทความไม่ได้อยู่ที่นี่ อยู่ใน public/posts.json (ช่อง en ของแต่ละบทความ)
 export const en = {
   // ---------- เมนู หัว-ท้ายเว็บ ----------
-  "หน้าแรก": "Home",
   "บทความ": "Articles",
   "สวนเรื่องดี ๆ": "Good Stories",
   "พักใจ": "Take a break",
   "เกี่ยวกับเรา": "About",
   "ค้นหาบทความ": "Search articles",
+  "กลางวัน": "Day",
+  "กลางคืน": "Night",
   "เข้าสู่ระบบ": "Log in",
   "สมัครสมาชิก": "Sign up",
   "เปิดเมนู": "Open menu",
@@ -583,11 +584,11 @@ export const en = {
   "บันทึกฉบับร่างแล้ว": "Draft saved",
   "ยังไม่แสดงบนหน้าเว็บ จนกว่าจะเผยแพร่": "It won't show on the site until it's published",
   "ส่งให้แอดมินตรวจแล้ว": "Sent for review",
-  "ผ่านแล้วจะขึ้นที่หน้าแรกนะ": "It will appear on the home page once approved",
+  "ผ่านแล้วจะขึ้นที่หน้าบทความนะ": "It will appear on the articles page once approved",
   "ส่งกลับให้ผู้เขียนแล้ว": "Sent back to the author",
   "ผู้เขียนจะเห็นข้อความของคุณ": "The author will see your note",
   "เผยแพร่บทความแล้ว": "Article published",
-  "ทุกคนอ่านได้ที่หน้าแรกเลย": "Everyone can read it on the home page",
+  "ทุกคนอ่านได้ที่หน้าบทความเลย": "Everyone can read it on the articles page",
   "บอกผู้เขียนหน่อยว่าอยากให้ปรับตรงไหน": "Tell the author what to change",
   "เลือกหมวดหมู่ก่อนนะ": "Please choose a category",
   "กรอกชื่อเรื่องก่อนนะ": "Please enter a title",

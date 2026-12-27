@@ -15,7 +15,7 @@ const CUSTOM = "custom";
 
 const choiceStyle = (isActive) =>
   `min-h-12 rounded-full border-2 px-4 font-hand text-[17px] font-bold transition motion-safe:active:scale-95 ${
-    isActive ? "border-leaf bg-sage" : "border-sage bg-white hover:bg-sage-light"
+    isActive ? "border-leaf bg-sage" : "border-sage bg-surface hover:bg-sage-light"
   }`;
 
 // ปุ่ม "เลี้ยงกาแฟนามิ" ท้ายเว็บ + กล่องเลือกจำนวนเงิน
@@ -32,7 +32,7 @@ function SupportDialog() {
         <Coffee className="size-5" aria-hidden="true" /> {t("เลี้ยงกาแฟนามิ")}
       </AlertDialogTrigger>
 
-      <AlertDialogContent className="max-h-[calc(100svh-2rem)] max-w-[calc(100%-2rem)] justify-items-center gap-4 overflow-y-auto rounded-3xl bg-white px-5 py-8 text-center sm:max-w-md sm:px-8">
+      <AlertDialogContent className="max-h-[calc(100svh-2rem)] max-w-[calc(100%-2rem)] justify-items-center gap-4 overflow-y-auto rounded-3xl bg-surface px-5 py-8 text-center sm:max-w-md sm:px-8">
         <AlertDialogCancel
           variant="ghost"
           aria-label={t("ปิด")}
@@ -78,7 +78,7 @@ function SupportDialog() {
               step="1"
               value={customAmount}
               onChange={(event) => setCustomAmount(event.target.value)}
-              className="mt-1.5 block h-12 w-full rounded-2xl border border-cocoa/15 bg-white px-4 text-base font-normal"
+              className="mt-1.5 block h-12 w-full rounded-2xl border border-cocoa/15 bg-surface px-4 text-base font-normal"
             />
           </label>
         )}

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 
 const SPACING = 48; // ขยับเมาส์ไปกี่ px ถึงจะร่วง 1 กลีบ
 const MAX_PETALS = 16; // มีพร้อมกันไม่เกินนี้ เครื่องจะได้ไม่ช้า
-const petalColors = ["bg-heart-fill", "bg-apricot", "bg-butter", "bg-blush"];
+const petalColors = ["bg-heart-fill", "bg-apricot", "bg-heart"];
 
 // กลีบดอกไม้ร่วงตามเมาส์ วางไว้ในกล่องไหน (กล่องนั้นต้องเป็น relative) ก็ร่วงเฉพาะในกล่องนั้น
 // จอสัมผัสและคนที่ตั้งเครื่องให้ลดการเคลื่อนไหวจะไม่มีกลีบ

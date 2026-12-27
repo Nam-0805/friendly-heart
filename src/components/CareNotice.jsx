@@ -23,7 +23,7 @@ function CareNotice({ type, onContinue, continueLabel }) {
           <button
             type="button"
             onClick={onContinue}
-            className="min-h-11 rounded-full border border-sage-dark bg-white px-5 text-sm font-semibold hover:bg-sage-light"
+            className="min-h-11 rounded-full border border-sage-dark bg-surface px-5 text-sm font-semibold hover:bg-sage-light"
           >
             {continueLabel}
           </button>

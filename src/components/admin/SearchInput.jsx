@@ -10,7 +10,7 @@ function SearchInput({ label, value, onChange }) {
         onChange={(event) => onChange(event.target.value)}
         aria-label={label}
         placeholder={label}
-        className="h-12 w-full rounded-full border border-cocoa/15 bg-white pr-5 pl-12 text-base placeholder:text-cocoa-soft"
+        className="h-12 w-full rounded-full border border-cocoa/15 bg-surface pr-5 pl-12 text-base placeholder:text-cocoa-soft"
       />
       <Search
         className="pointer-events-none absolute top-3.5 left-4 size-5 text-cocoa-soft"

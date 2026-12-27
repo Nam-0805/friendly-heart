@@ -21,7 +21,7 @@ function GardenNumbers() {
 
   return (
     <div className="mx-auto max-w-6xl px-6 pt-10">
-      <dl className="grid grid-cols-2 gap-y-7 rounded-[2rem] bg-white px-4 py-8 text-center shadow-sm md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-y-7 rounded-[2rem] bg-surface px-4 py-8 text-center shadow-sm md:grid-cols-4">
         {numbers.map(({ flower, value, label }) => (
           // ในโค้ดชื่อมาก่อนตัวเลข (ให้โปรแกรมอ่านหน้าจออ่านรู้เรื่อง) แล้วสลับด้วย flex-col-reverse
           <div key={label} className="flex flex-col-reverse items-center">

@@ -25,7 +25,7 @@ function StoryCard({
 
   if (isReported) {
     return (
-      <article {...cardProps} className="rounded-3xl bg-white p-5 shadow-sm outline-none">
+      <article {...cardProps} className="rounded-3xl bg-surface p-5 shadow-sm outline-none">
         <p role="status" className="text-[15px] leading-relaxed">
           {t("ขอบคุณที่ช่วยดูแลสวน เราซ่อนเรื่องนี้จากหน้าของคุณให้แล้ว")}
           <br />
@@ -41,7 +41,7 @@ function StoryCard({
   return (
     <article
       {...cardProps}
-      className={`relative flex scroll-mt-20 flex-col gap-3.5 rounded-3xl bg-white py-5 pr-4 pb-7 pl-16 shadow-sm outline-none md:py-6 md:pr-6 md:pb-8 md:pl-22 ${
+      className={`relative flex scroll-mt-20 flex-col gap-3.5 rounded-3xl bg-surface py-5 pr-4 pb-7 pl-16 shadow-sm outline-none md:py-6 md:pr-6 md:pb-8 md:pl-22 ${
         isHighlighted ? "ring-3 ring-sage-dark" : ""
       }`}
     >
@@ -85,7 +85,7 @@ function StoryCard({
         <img
           src={story.image}
           alt={t(story.imageAlt)}
-          className="max-h-105 w-full rounded-2xl object-cover"
+          className="max-h-105 w-full rounded-2xl object-cover dim-at-night"
         />
       )}
 
@@ -102,7 +102,7 @@ function StoryCard({
               className={`min-h-11 rounded-full border px-4 text-sm transition ${
                 isPressed
                   ? "border-heart bg-blush font-semibold"
-                  : "border-cocoa/15 bg-white hover:bg-cocoa/5"
+                  : "border-cocoa/15 bg-surface hover:bg-cocoa/5"
               }`}
             >
               {t(name)}

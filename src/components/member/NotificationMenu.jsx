@@ -44,7 +44,7 @@ function NotificationMenu() {
       <DropdownMenuContent
         align="end"
         collisionPadding={16}
-        className="w-88 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 text-cocoa"
+        className="w-88 max-w-[calc(100vw-2rem)] rounded-2xl bg-surface p-1.5 text-cocoa"
       >
         <DropdownMenuLabel className="px-3 py-2 text-base font-semibold text-cocoa">
           {t("การแจ้งเตือน")} <span className="text-sm font-normal text-cocoa-soft">{t("(ตัวอย่าง)")}</span>

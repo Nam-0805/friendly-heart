@@ -6,6 +6,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- ใส่โหมดกลางคืนก่อนวาดหน้า จะได้ไม่กะพริบขาว: ใช้ค่าที่เคยเลือก ถ้ายังไม่เคยเลือกใช้ตามที่เครื่องตั้งไว้ -->
+    <script>
+      (function () {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (error) {}
+        var isDark = theme ? theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
+    <style>
+      html.dark { background-color: #171131; }
+    </style>
     <title>Friendly Heart</title>
     <meta name="description" content="พื้นที่พักใจภาษาไทย หายใจช้า ๆ สัก 1 นาที อ่านบทความ และปลูกเรื่องดี ๆ เล็ก ๆ ไว้ในสวนด้วยกัน" />
 

@@ -40,7 +40,7 @@ function MemberLayout() {
           </nav>
         </aside>
 
-        <section className="min-w-0 rounded-3xl bg-white px-6 py-8 shadow-sm sm:px-10 sm:py-10">
+        <section className="min-w-0 rounded-3xl bg-surface px-6 py-8 shadow-sm sm:px-10 sm:py-10">
           <Outlet />
         </section>
       </div>

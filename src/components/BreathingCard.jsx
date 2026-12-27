@@ -5,18 +5,18 @@ import { useLanguage } from "@/language/LanguageContext";
 
 // ข้อความและหน้าตาวงกลมของแต่ละจังหวะ
 const phases = {
-  inhale: { label: "หายใจเข้า…", color: "bg-[#CFE8BC]", isBig: true },
-  hold: { label: "กลั้นไว้เบา ๆ", color: "bg-[#E2EFBE]", isBig: true },
-  exhale: { label: "หายใจออกช้า ๆ", color: "bg-[#F1D8CB]", isBig: false },
-  rest: { label: "พัก… ไม่ต้องทำอะไร", color: "bg-[#F1D3D3]", isBig: false },
+  inhale: { label: "หายใจเข้า…", color: "bg-breath-in", isBig: true },
+  hold: { label: "กลั้นไว้เบา ๆ", color: "bg-breath-hold", isBig: true },
+  exhale: { label: "หายใจออกช้า ๆ", color: "bg-breath-out", isBig: false },
+  rest: { label: "พัก… ไม่ต้องทำอะไร", color: "bg-breath-rest", isBig: false },
 };
-const stillCircle = { color: "bg-[#CFE8BC]", isBig: false }; // ตอนยังไม่เริ่ม หยุด หรือครบแล้ว
+const stillCircle = { color: "bg-breath-in", isBig: false }; // ตอนยังไม่เริ่ม หยุด หรือครบแล้ว
 
 const pill =
   "inline-flex min-h-12 items-center gap-2 rounded-full px-6 font-hand text-[17px] font-bold transition motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95";
 const greenPill = `${pill} bg-fern text-white hover:bg-fern-dark`;
-const whitePill = `${pill} bg-white`;
-const peachPill = `${pill} bg-[#FBE5DA] text-[#8A4B2F] hover:bg-[#F7D6C6]`;
+const whitePill = `${pill} bg-surface`;
+const peachPill = `${pill} bg-coral-light text-coral-dark hover:bg-coral`;
 
 function BreathingCard({ breathing }) {
   const { t } = useLanguage();
@@ -35,20 +35,20 @@ function BreathingCard({ breathing }) {
   function getDotColor(dot) {
     if (isDone || (isActive && dot < round)) return "bg-fern"; // รอบที่ผ่านแล้ว
     if (isActive && dot === round) return "bg-[#EFA083]"; // รอบนี้
-    return "bg-[#DFD6C0]";
+    return "bg-cocoa/20";
   }
 
   // ปุ่มแรกเป็นปุ่มเดิมที่เปลี่ยนหน้าที่ คนใช้คีย์บอร์ดกดแล้วจึงไม่หลุดตำแหน่ง
   let mainButton = { label: t("เริ่มหายใจ"), icon: Play, onClick: start, className: `${greenPill} min-h-14 px-9 text-lg` };
   if (isActive) {
-    mainButton = { label: t("หยุด"), icon: Square, onClick: stop, className: `${whitePill} text-[#A3295E] hover:bg-blush` };
+    mainButton = { label: t("หยุด"), icon: Square, onClick: stop, className: `${whitePill} text-berry hover:bg-blush` };
   } else if (isDone) {
     mainButton = { label: t("หายใจอีกรอบ"), icon: RotateCcw, onClick: start, className: peachPill };
   }
   const MainIcon = mainButton.icon;
 
   return (
-    <div className="flex flex-col items-center rounded-[2rem] bg-white/85 px-4 py-9 text-center shadow-sm">
+    <div className="flex flex-col items-center rounded-[2rem] bg-surface/85 px-4 py-9 text-center shadow-sm">
       {/* วงประ = ขอบเขตที่วงกลมจะขยายไปถึง */}
       <div className="grid size-60 place-items-center rounded-full border-2 border-dashed border-sage-dark/80 sm:size-72">
         {/* ขยาย-หด 4 วินาทีเท่ากับ 1 จังหวะ ส่วนตอนหยุดหรือเริ่มใหม่หดกลับใน 1 วินาที

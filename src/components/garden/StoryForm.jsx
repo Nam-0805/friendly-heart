@@ -86,7 +86,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
     <form
       id="plant"
       onSubmit={handleSubmit}
-      className="flex scroll-mt-20 flex-col gap-4 rounded-[2rem] bg-white p-5 shadow-md shadow-leaf/10 md:p-6"
+      className="flex scroll-mt-20 flex-col gap-4 rounded-[2rem] bg-surface p-5 shadow-md shadow-leaf/10 md:p-6"
     >
       <div className="flex items-center gap-3">
         {/* ดอกของเราลอยขึ้นลงเบา ๆ (ยังไม่เลือกดอก ใช้เดซี่เป็นตัวอย่าง) */}
@@ -115,7 +115,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
           maxLength={MAX_LENGTH}
           rows={4}
           placeholder={t("เล่าให้สวนฟังหน่อย… เช่น เช้านี้เห็นเมฆรูปกระต่ายน้อย")}
-          className="block w-full resize-none rounded-3xl border-2 border-cocoa/10 bg-peach/60 px-4 pt-3.5 pb-9 leading-relaxed transition placeholder:text-cocoa-soft focus:border-apricot focus:bg-white"
+          className="block w-full resize-none rounded-3xl border-2 border-cocoa/10 bg-peach/60 px-4 pt-3.5 pb-9 leading-relaxed transition placeholder:text-cocoa-soft focus:border-apricot focus:bg-surface"
         />
         <span className="absolute right-4 bottom-3 text-xs font-semibold text-cocoa-soft">
           {text.length}/{MAX_LENGTH}
@@ -129,7 +129,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             <button
               type="button"
               onClick={removeImage}
-              className="absolute top-2.5 right-2.5 min-h-11 rounded-full border border-sage-dark bg-white px-4 text-sm font-semibold hover:bg-sage-light"
+              className="absolute top-2.5 right-2.5 min-h-11 rounded-full border border-sage-dark bg-surface px-4 text-sm font-semibold hover:bg-sage-light"
             >
               {t("เอารูปออก")}
             </button>
@@ -153,7 +153,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             }}
             maxLength={120}
             placeholder={t("เช่น เมฆสีขาวรูปกระต่าย")}
-            className="-mt-1 min-h-12 w-full rounded-2xl border border-cocoa/15 bg-white px-4 placeholder:text-cocoa-soft focus:border-sage-dark"
+            className="-mt-1 min-h-12 w-full rounded-2xl border border-cocoa/15 bg-surface px-4 placeholder:text-cocoa-soft focus:border-sage-dark"
           />
         </div>
       )}
@@ -196,7 +196,7 @@ function StoryForm({ flowerId, onAddStory, onFindMine }) {
             disabled={anonymous}
             maxLength={30}
             placeholder={t("ชื่อของคุณ (ไม่ใส่ก็ได้)")}
-            className="min-h-11 w-full rounded-full border-2 border-cocoa/10 bg-white px-4 transition placeholder:text-cocoa-soft focus:border-apricot disabled:opacity-50 sm:w-auto sm:min-w-85 sm:flex-1"
+            className="min-h-11 w-full rounded-full border-2 border-cocoa/10 bg-surface px-4 transition placeholder:text-cocoa-soft focus:border-apricot disabled:opacity-50 sm:w-auto sm:min-w-85 sm:flex-1"
           />
         )}
         {/* ช่องเลือกไฟล์จริงซ่อนไว้ แล้วใช้ label เป็นปุ่มแทน (กด Tab ก็ยังใช้ได้) */}

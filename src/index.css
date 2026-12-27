@@ -32,6 +32,39 @@
   --color-petal: #FFF1F2;
   --color-peach: #FFF0E4;
 
+  --color-surface: #FFFFFF;  /* พื้นการ์ด ช่องกรอก และเมนู */
+  --color-bar: #FAF6EF;      /* แถบเมนูบนสุด */
+  --color-heading: #3B2E26;  /* หัวข้อ h1-h3 */
+  --color-danger: #B05568;   /* ปุ่มลบ */
+
+  /* การ์ดในมุมพักใจ: light = พื้นการ์ด, ชื่อเต็ม = ตัวหนังสือหรือของตกแต่ง */
+  --color-honey-light: #FBF0C4;
+  --color-honey: #F3DA7A;
+  --color-honey-dark: #7A5A12;
+  --color-berry-light: #F8D9E7;
+  --color-berry: #A3295E;
+  --color-grape-light: #E6DDF3;
+  --color-grape: #5B4387;
+  --color-mint: #DCEBD0;
+  --color-mint-light: #E3EFD8;
+  --color-coral-light: #FBE5DA;
+  --color-coral: #F7D6C6;
+  --color-coral-dark: #8A4B2F;
+
+  /* วงกลมหายใจ และพื้นหลังของแต่ละจังหวะ (top → end) */
+  --color-breath-in: #CFE8BC;
+  --color-breath-hold: #E2EFBE;
+  --color-breath-out: #F1D8CB;
+  --color-breath-rest: #F1D3D3;
+  --color-sky-in-top: #FBEBDD;
+  --color-sky-in-end: #F4E4C6;
+  --color-sky-hold-top: #F1F0D8;
+  --color-sky-hold-end: #DFECC4;
+  --color-sky-out-top: #FAD6C9;
+  --color-sky-out-end: #F3CBD3;
+  --color-sky-rest-top: #F4D3DA;
+  --color-sky-rest-end: #E3D2EE;
+
   /* สวนเรื่องดี ๆ: ทุ่งหญ้า ก้านดอก ป้ายไม้ */
   --color-meadow: #BFDB98;
   --color-dew: #F6F9EF;
@@ -46,6 +79,7 @@
   --animate-floaty: floaty 5s ease-in-out infinite;
   --animate-drift: drift 16s linear infinite both;
   --animate-petal: petal 1.9s ease-out both;
+  --animate-firefly: firefly 5s ease-in-out infinite;
   --animate-flutter: flutter 11s ease-in-out infinite;
   --animate-flap: flap 0.6s ease-in-out infinite alternate;
   @keyframes sway {
@@ -67,6 +101,11 @@
   @keyframes petal {
     from { transform: translate(-50%, -50%) rotate(0deg); opacity: 0.95; }
     to { transform: translate(calc(-50% + var(--drift)), 90px) rotate(220deg); opacity: 0; }
+  }
+  /* หิ่งห้อยกลางคืน: กะพริบช้า ๆ และลอยนิดเดียว */
+  @keyframes firefly {
+    0%, 100% { opacity: 0.15; transform: translate(0, 0); }
+    50% { opacity: 1; transform: translate(10px, -12px); }
   }
   @keyframes flutter {
     0%, 100% { transform: translate(0, 0) rotate(-6deg); }
@@ -210,38 +249,101 @@ body {
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* โหมดกลางคืน: เปลี่ยนแค่ค่าสีของตัวแปร component จึงใช้ชุดเดิมได้ทั้งหมด */
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  color-scheme: dark;
+
+  /* พื้น */
+  --color-paper: #171131;
+  --color-butter-light: #171131;
+  --color-petal: #1A1338;
+  --color-peach: #1D1542;
+  --color-cream: #1F1748;
+  --color-surface: #261D50;
+  --color-bar: #2C225C;
+  --color-dew: #221A48;
+
+  /* ตัวหนังสือ */
+  --color-heading: #B9EAAA;
+  --color-leaf: #B9EAAA;
+  --color-cocoa: #EAE4F7;
+  --color-cocoa-soft: #BDB2DE;
+  --color-rose: #F2A7C3;
+
+  /* ปุ่มและป้าย */
+  --color-sage: #3A6444;
+  --color-sage-dark: #44704A;
+  --color-sage-light: #2B443F;
+  --color-fern: #4A7C46;
+  --color-fern-dark: #568C51;
+  --color-butter: #6B5420;
+  --color-blush: #54305A;
+  --color-apricot: #8F5238;
+
+  /* สวน */
+  --color-meadow: #2C3B45;
+  --color-plank: #5A4632;
+  --color-soil: #7A6048;
+
+  /* มุมพักใจ */
+  --color-honey-light: #3B3148;
+  --color-honey: #5E4C25;
+  --color-honey-dark: #F5DC8B;
+  --color-berry-light: #43264F;
+  --color-berry: #F7A8CB;
+  --color-grape-light: #372A68;
+  --color-grape: #CDBBF5;
+  --color-mint: #263A44;
+  --color-mint-light: #2F4A3E;
+  --color-coral-light: #533247;
+  --color-coral: #623B52;
+  --color-coral-dark: #FBC9B4;
+  --color-breath-in: #35603F;
+  --color-breath-hold: #4A6034;
+  --color-breath-out: #6B4150;
+  --color-breath-rest: #55396B;
+  --color-sky-in-top: #2B2350;
+  --color-sky-in-end: #332A4A;
+  --color-sky-hold-top: #233447;
+  --color-sky-hold-end: #24403F;
+  --color-sky-out-top: #45284C;
+  --color-sky-out-end: #3F2450;
+  --color-sky-rest-top: #36245A;
+  --color-sky-rest-end: #2D2058;
+
+  /* component จาก shadcn */
+  --background: #171131;
+  --foreground: #EAE4F7;
+  --card: #261D50;
+  --card-foreground: #EAE4F7;
+  --popover: #261D50;
+  --popover-foreground: #EAE4F7;
+  --primary: #B9EAAA;
+  --primary-foreground: #171131;
+  --secondary: #2C225C;
+  --secondary-foreground: #EAE4F7;
+  --muted: #2C225C;
+  --muted-foreground: #BDB2DE;
+  --accent: #2B443F;
+  --accent-foreground: #EAE4F7;
+  --destructive: #F2A7C3;
+  --border: rgb(234 228 247 / 0.16);
+  --input: rgb(234 228 247 / 0.16);
+  --ring: #B9EAAA;
+}
+
+/* กลางคืน: รูปถ่ายและภาพวาดมืดลง 18% จะได้ไม่แสบตา / โลโก้สว่างขึ้นให้อ่านออกบนพื้นมืด */
+@utility dim-at-night {
+  .dark & { filter: brightness(0.82); }
+}
+@utility glow-at-night {
+  .dark & { filter: brightness(1.12); }
+}
+
+/* สลับกลางวัน-กลางคืน: ภาพเก่าค่อย ๆ จางเป็นภาพใหม่ทั้งหน้า (ดู src/lib/theme.js) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
 }
 
 @layer base {
@@ -253,6 +355,9 @@ body {
   }
   html {
     @apply font-sans;
+  }
+  h1, h2, h3 {
+    color: var(--color-heading);
   }
 }
 
@@ -290,3 +395,5 @@ body {
   font-size: 1.125rem;
 }
 .markdown blockquote p { margin-bottom: 0; }
+
+.markdown img { @apply dim-at-night; }

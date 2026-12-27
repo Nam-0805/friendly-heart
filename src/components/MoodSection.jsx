@@ -29,7 +29,7 @@ function MoodSection() {
               type="button"
               onClick={() => setSelectedId(isSelected ? null : mood.id)}
               aria-pressed={isSelected}
-              className={`flex flex-col items-center gap-3 rounded-3xl border bg-white px-2 py-6 transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 ${
+              className={`flex flex-col items-center gap-3 rounded-3xl border bg-surface px-2 py-6 transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 ${
                 isSelected ? "border-sage-dark shadow-md" : "border-transparent shadow-sm"
               }`}
             >
@@ -43,7 +43,7 @@ function MoodSection() {
       {/* ข้อความชวนทำ: แสดงเมื่อเลือกอารมณ์แล้ว */}
       <div aria-live="polite" className="mx-auto mt-6 max-w-2xl">
         {selectedMood && (
-          <div className="flex flex-col items-center gap-4 rounded-3xl bg-white p-6 shadow-sm sm:flex-row sm:text-left">
+          <div className="flex flex-col items-center gap-4 rounded-3xl bg-surface p-6 shadow-sm sm:flex-row sm:text-left">
             <p className="flex-1 leading-relaxed">{t(selectedMood.message)}</p>
             <MoodLink
               to={selectedMood.link.to}

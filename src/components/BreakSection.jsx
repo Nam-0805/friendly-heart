@@ -11,10 +11,10 @@ import { useLanguage } from "@/language/LanguageContext";
 
 // สีพื้นหลังของแต่ละจังหวะหายใจ
 const phaseColors = {
-  inhale: "from-[#FBEBDD] to-[#F4E4C6]", // ครีม
-  hold: "from-[#F1F0D8] to-[#DFECC4]", // เขียวอ่อน
-  exhale: "from-[#FAD6C9] to-[#F3CBD3]", // ชมพูพีช
-  rest: "from-[#F4D3DA] to-[#E3D2EE]", // ชมพูอมม่วง
+  inhale: "from-sky-in-top to-sky-in-end", // ครีม
+  hold: "from-sky-hold-top to-sky-hold-end", // เขียวอ่อน
+  exhale: "from-sky-out-top to-sky-out-end", // ชมพูพีช
+  rest: "from-sky-rest-top to-sky-rest-end", // ชมพูอมม่วง
 };
 
 function BreakSection() {

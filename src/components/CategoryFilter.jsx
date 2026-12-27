@@ -19,11 +19,11 @@ function CategoryFilter({ categories, selected, onSelect, label }) {
         <Select value={selected} onValueChange={onSelect}>
           <SelectTrigger
             aria-label={label}
-            className="w-full rounded-full border-cocoa/15 bg-white px-5 text-base text-cocoa shadow-none data-[size=default]:h-12"
+            className="w-full rounded-full border-cocoa/15 bg-surface px-5 text-base text-cocoa shadow-none data-[size=default]:h-12"
           >
             <SelectValue />
           </SelectTrigger>
-          <SelectContent position="popper" className="rounded-2xl bg-white p-1 text-cocoa">
+          <SelectContent position="popper" className="rounded-2xl bg-surface p-1 text-cocoa">
             {categories.map((category) => (
               <SelectItem
                 key={category}
@@ -55,7 +55,7 @@ function CategoryFilter({ categories, selected, onSelect, label }) {
               className={`min-h-11 rounded-full px-5 text-sm text-cocoa transition ${
                 isActive
                   ? "bg-sage font-semibold disabled:cursor-default"
-                  : "hover:bg-white/80"
+                  : "hover:bg-surface/80"
               }`}
             >
               {t(category)}

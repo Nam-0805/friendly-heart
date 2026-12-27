@@ -27,7 +27,7 @@ function LatestStories() {
       <div className="mt-6">
         <Carousel label={t("เรื่องดี ๆ ล่าสุดจากสวน")}>
           {stories.map((story) => (
-            <article key={story.id} className={`${cardStyle} flex-col bg-white p-6`}>
+            <article key={story.id} className={`${cardStyle} flex-col bg-surface p-6`}>
               <div className="flex items-center gap-3">
                 <img src={getFlowerImage(story.flower)} alt="" className="size-12 rounded-full bg-sage-light p-1" />
                 <div className="min-w-0 flex-1">
@@ -60,15 +60,15 @@ function LatestStories() {
 
           <Link
             to="/garden"
-            className={`${cardStyle} relative isolate flex-col items-center justify-center overflow-hidden bg-white p-6 text-center`}
+            className={`${cardStyle} relative isolate flex-col items-center justify-center overflow-hidden bg-surface p-6 text-center`}
           >
             <img
               src="/images/garden/meadow-mobile.webp"
               alt=""
               loading="lazy"
-              className="absolute inset-0 -z-10 size-full object-cover object-bottom"
+              className="absolute inset-0 -z-10 size-full object-cover object-bottom dim-at-night"
             />
-            <span className="flex flex-col items-center rounded-3xl bg-white/90 px-6 py-5">
+            <span className="flex flex-col items-center rounded-3xl bg-surface/90 px-6 py-5">
               <Sprout className="size-8 text-leaf" aria-hidden="true" />
               <span className="mt-2 font-hand text-2xl font-bold">{t("ไปเดินเล่นในสวน")}</span>
               <span className="mt-1 flex items-center gap-1.5 text-[15px] font-semibold text-leaf">

@@ -94,7 +94,7 @@ function PostPage() {
           <img
             src={post.image}
             alt=""
-            className="mt-3 h-56 w-full rounded-3xl object-cover sm:h-80 lg:h-[26rem]"
+            className="mt-3 h-56 w-full rounded-3xl object-cover dim-at-night sm:h-80 lg:h-[26rem]"
           />
         )}
 
@@ -129,7 +129,7 @@ function PostPage() {
             <CommentForm onRequireLogin={requireLogin} />
           </div>
 
-          <aside className="rounded-3xl bg-white p-6 lg:sticky lg:top-24">
+          <aside className="rounded-3xl bg-surface p-6 lg:sticky lg:top-24">
             <div className="flex items-center gap-3 border-b border-cocoa/10 pb-4">
               <span className="grid size-12 place-items-center rounded-full bg-sage/50">
                 <UserRound className="size-6" aria-hidden="true" />

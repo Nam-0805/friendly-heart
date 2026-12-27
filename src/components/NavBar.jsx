@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/auth/AuthContext";
 import LanguageSwitch from "./LanguageSwitch";
+import ThemeSwitch from "./ThemeSwitch";
 import AccountMenuItems from "./member/AccountMenuItems";
 import Avatar from "./member/Avatar";
 import NotificationMenu from "./member/NotificationMenu";
@@ -34,8 +35,8 @@ function NavBar() {
   const isActive = (menu) => menu.to === pathname;
 
   return (
-    <header className="sticky top-0 z-30 border-b border-cocoa/10 bg-paper/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
+    <header className="sticky top-0 z-30 border-b border-cocoa/10 bg-bar/90 backdrop-blur">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6">
         {/* ซ้าย: โลโก้ */}
         <Link to="/" className="flex min-h-11 shrink-0 items-center gap-2 transition motion-safe:hover:-translate-y-0.5">
           <img src={logo} alt="" className="h-10 w-auto" />
@@ -63,8 +64,9 @@ function NavBar() {
           ))}
         </nav>
 
-        {/* ขวา: ค้นหา (พาไปช่องค้นหาบทความ) + การแจ้งเตือน + บัญชี + ภาษา */}
-        <div className="flex shrink-0 items-center gap-1 text-sm text-cocoa-soft">
+        {/* ขวา: กลางวัน/กลางคืน + ค้นหา (พาไปช่องค้นหาบทความ) + การแจ้งเตือน + บัญชี + ภาษา */}
+        <div className="flex shrink-0 items-center gap-0.5 text-sm text-cocoa-soft sm:gap-1">
+          <ThemeSwitch />
           <Link
             to="/articles#search"
             aria-label={t("ค้นหาบทความ")}
@@ -82,7 +84,7 @@ function NavBar() {
                   <span className="max-w-28 truncate">{user.name}</span>
                   <ChevronDown className="size-4" aria-hidden="true" />
                 </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-60 rounded-2xl bg-white p-1.5 text-cocoa">
+                <DropdownMenuContent align="end" className="w-60 rounded-2xl bg-surface p-1.5 text-cocoa">
                   <AccountMenuItems />
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -118,7 +120,7 @@ function NavBar() {
             >
               <Menu className="size-6" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-64 rounded-2xl bg-white p-1.5 text-cocoa">
+            <DropdownMenuContent align="end" className="w-64 rounded-2xl bg-surface p-1.5 text-cocoa">
               {menus.map((menu) => (
                 <DropdownMenuItem
                   key={menu.label}

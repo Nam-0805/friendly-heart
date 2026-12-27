@@ -6,8 +6,8 @@ import { useLanguage } from "@/language/LanguageContext";
 
 // สีของการ์ดแต่ละแบบ
 const themes = {
-  green: { card: "bg-[#DCEBD0]", title: "text-leaf", button: "bg-fern hover:bg-fern-dark" },
-  purple: { card: "bg-[#E6DDF3]", title: "text-[#5B4387]", button: "bg-[#7A5FB0] hover:bg-[#694F9D]" },
+  green: { card: "bg-mint", title: "text-leaf", button: "bg-fern hover:bg-fern-dark" },
+  purple: { card: "bg-grape-light", title: "text-grape", button: "bg-[#7A5FB0] hover:bg-[#694F9D]" },
 };
 
 // การ์ดสุ่มเพื่อนของวันนี้ ใช้ได้ทั้งสัตว์และดอกไม้ ต่างกันแค่ข้อมูลที่ส่งเข้ามา
@@ -22,7 +22,7 @@ function CompanionCard({ title, question, friends, theme }) {
 
       <div
         aria-live="polite"
-        className="mt-4 grid min-h-72 flex-1 place-items-center rounded-3xl bg-white/90 p-5 text-center"
+        className="mt-4 grid min-h-72 flex-1 place-items-center rounded-3xl bg-surface/90 p-5 text-center"
       >
         {friend ? (
           // key เปลี่ยน = วาดใหม่ เพื่อนตัวใหม่จึงค่อย ๆ ปรากฏทุกครั้งที่สุ่ม

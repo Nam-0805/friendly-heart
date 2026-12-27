@@ -32,7 +32,7 @@ const activities = [
     text: "เรื่องสั้น ๆ อบอุ่น ๆ อ่านตอนจิบอะไรอุ่น ๆ ก็ดี",
     label: "เปิดอ่าน",
     to: "/articles",
-    color: "from-white",
+    color: "from-surface",
     photo: "/images/posts/letter.jpg",
   },
   {
@@ -65,7 +65,7 @@ function ActivitySection() {
           <li key={title}>
             <Link
               to={to}
-              className={`relative flex h-full flex-col items-center overflow-hidden rounded-[2rem] bg-linear-to-b ${color} to-white pb-7 text-center shadow-sm transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1`}
+              className={`relative flex h-full flex-col items-center overflow-hidden rounded-[2rem] bg-linear-to-b ${color} to-surface pb-7 text-center shadow-sm transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1`}
             >
               {isSoon && (
                 <span className="absolute top-4 right-4 rounded-full bg-sage px-3 py-1 text-xs font-semibold">
@@ -73,7 +73,7 @@ function ActivitySection() {
                 </span>
               )}
               <span aria-hidden="true" className="grid h-44 w-full shrink-0 place-items-center">
-                {photo ? <img src={photo} alt="" loading="lazy" className="size-full h-44 object-cover" /> : art}
+                {photo ? <img src={photo} alt="" loading="lazy" className="h-44 w-full object-cover dim-at-night" /> : art}
               </span>
               <span className="mt-4 px-5 font-hand text-2xl font-bold">{t(title)}</span>
               <span className="mt-2 px-6 text-[15px] leading-relaxed text-balance text-cocoa-soft">{t(text)}</span>

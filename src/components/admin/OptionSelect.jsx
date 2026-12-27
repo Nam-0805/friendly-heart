@@ -15,12 +15,12 @@ function OptionSelect({ value, onChange, options, placeholder, className, ...tri
   return (
     <Select value={value} onValueChange={onChange}>
       <SelectTrigger
-        className={`w-full bg-white text-base text-cocoa shadow-none data-[size=default]:h-12 data-placeholder:text-cocoa-soft ${className}`}
+        className={`w-full bg-surface text-base text-cocoa shadow-none data-[size=default]:h-12 data-placeholder:text-cocoa-soft ${className}`}
         {...triggerProps}
       >
         <SelectValue placeholder={placeholder} />
       </SelectTrigger>
-      <SelectContent position="popper" className="rounded-2xl bg-white p-1 text-cocoa">
+      <SelectContent position="popper" className="rounded-2xl bg-surface p-1 text-cocoa">
         {options.map((option) => (
           <SelectItem
             key={option.value}
