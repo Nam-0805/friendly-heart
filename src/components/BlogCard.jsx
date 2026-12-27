@@ -1,13 +1,27 @@
-import { useState } from "react";
 import { CalendarDays, Flower2, Heart, UserRound } from "lucide-react";
 import { Link } from "react-router";
+import { useAuth } from "@/auth/AuthContext";
+import { usePostLike } from "@/lib/usePostLike";
 
-function BlogCard({ id, image, category, title, description, author, date, coverColor = "bg-butter/60" }) {
-  const [saved, setSaved] = useState(false);
+function BlogCard({
+  id,
+  image,
+  category,
+  title,
+  description,
+  author,
+  date,
+  likes,
+  onRequireLogin,
+  coverColor = "bg-butter/60",
+}) {
+  const { user } = useAuth();
+  const { isLiked, totalLikes, toggle } = usePostLike(id, likes);
   const postUrl = `/post/${id}`; // หน้าอ่านบทความเต็ม
 
   return (
-    <article className="flex w-full max-w-md flex-col overflow-hidden md:max-w-none rounded-3xl border border-cocoa/10 bg-white">
+    // ชี้เมาส์แล้วการ์ดลอยขึ้นเล็กน้อยพร้อมเงานุ่ม ๆ
+    <article className="flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-cocoa/10 bg-white transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 md:max-w-none">
       {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล (alt ว่าง เพราะชื่อเรื่องอยู่ใต้รูปแล้ว)
           กดรูปไปหน้าอ่านได้ แต่ให้คีย์บอร์ดข้ามไป เพราะชื่อเรื่องเป็นลิงก์เดียวกันอยู่แล้ว */}
       <Link
@@ -46,12 +60,15 @@ function BlogCard({ id, image, category, title, description, author, date, cover
           </span>
           <button
             type="button"
-            onClick={() => setSaved(!saved)}
-            aria-pressed={saved}
-            aria-label={saved ? `เลิกบันทึก ${title}` : `บันทึก ${title}`}
-            className="-mr-2 ml-auto grid size-11 place-items-center rounded-full hover:bg-cocoa/5"
+            onClick={user ? toggle : onRequireLogin}
+            aria-pressed={isLiked}
+            aria-label={`กดหัวใจให้ ${title} ตอนนี้มี ${totalLikes} ดวง`}
+            className={`ml-auto flex min-h-11 items-center gap-1.5 rounded-full px-4 font-semibold text-cocoa transition motion-safe:active:scale-95 ${
+              isLiked ? "bg-blush" : "bg-peach hover:bg-blush"
+            }`}
           >
-            <Heart className={`size-5 text-[#D98C9A] ${saved ? "fill-[#F4A9B5]" : "fill-none"}`} />
+            <Heart className={`size-4.5 text-rose ${isLiked ? "fill-heart-fill" : ""}`} aria-hidden="true" />
+            {totalLikes}
           </button>
         </div>
       </div>

@@ -4,8 +4,10 @@ import { Link } from "react-router";
 import BlogCard from "./BlogCard";
 import CategoryFilter from "./CategoryFilter";
 import SearchBox from "./SearchBox";
+import LoginDialog from "./post/LoginDialog";
 import { getCategories } from "@/api/categories";
 import { getPosts } from "@/api/posts";
+import { getFlowerImage } from "@/data/flowers";
 import { formatDate } from "@/lib/formatDate";
 
 // โจทย์กำหนด 6 แต่ตอนนี้มีบทความแค่ 6 เรื่อง จึงใช้ 4 ให้มีปุ่ม View more
@@ -27,6 +29,8 @@ function ArticleSection() {
   const [isLoading, setIsLoading] = useState(true); // เปิดหน้ามาก็กำลังโหลดเลย
   const [hasError, setHasError] = useState(false);
   const [retryCount, setRetryCount] = useState(0); // เพิ่มเลขนี้ = สั่งให้โหลดใหม่
+
+  const [isLoginOpen, setIsLoginOpen] = useState(false); // กดหัวใจแต่ยังไม่ได้เข้าสู่ระบบ
 
   useEffect(() => {
     getCategories().then((list) => setCategories([ALL_CATEGORIES, ...list.map(({ name }) => name)]));
@@ -74,7 +78,7 @@ function ArticleSection() {
   }
 
   return (
-    <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 py-20">
+    <section id="articles" className="relative mx-auto max-w-6xl scroll-mt-20 px-6 pt-20 pb-32">
       {/* หัวข้อ */}
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div>
@@ -112,6 +116,8 @@ function ArticleSection() {
             description={post.description}
             author={post.author}
             date={formatDate(post.date)}
+            likes={post.likes}
+            onRequireLogin={() => setIsLoginOpen(true)}
             coverColor={coverColors[index % coverColors.length]}
           />
         ))}
@@ -150,12 +156,28 @@ function ArticleSection() {
           <button
             type="button"
             onClick={() => setPage(page + 1)}
-            className="min-h-11 px-4 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+            className="inline-flex min-h-14 items-center gap-2.5 rounded-full bg-white px-8 font-hand text-lg font-bold text-leaf shadow-sm transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-0.5 motion-safe:active:scale-95"
           >
             View more
+            <img src={getFlowerImage("daisy")} alt="" className="size-6 drop-shadow-[0_1px_1.5px_rgb(59_46_38/0.35)]" />
           </button>
         </div>
       )}
+
+      {/* ชวนไปสวนต่อ */}
+      {posts.length > 0 && !isLoading && (
+        <p className="mt-8 text-center text-[15px] text-cocoa-soft">
+          อ่านจบแล้วอยากแบ่งเรื่องดี ๆ บ้างไหม{" "}
+          <Link
+            to="/garden"
+            className="inline-flex min-h-11 items-center font-semibold text-leaf underline decoration-apricot decoration-2 underline-offset-6 hover:text-cocoa"
+          >
+            ไปปลูกในสวนกัน
+          </Link>
+        </p>
+      )}
+
+      <LoginDialog open={isLoginOpen} onOpenChange={setIsLoginOpen} />
     </section>
   );
 }

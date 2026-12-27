@@ -58,6 +58,18 @@ export async function getPostById(postId, { signal } = {}) {
   return post?.status === "published" ? post : undefined;
 }
 
+// หัวใจที่แต่ละคนกด เช่น { "nami@example.com": [1, 3] } รีเฟรชแล้วหาย เพราะยังไม่มี Backend
+const likedPosts = {};
+
+export const hasLiked = (email, postId) => (likedPosts[email] ?? []).includes(postId);
+
+// กดแล้วกดซ้ำ = เอาหัวใจออก / คืนค่าว่าตอนนี้กดหัวใจอยู่ไหม
+export function toggleLike(email, postId) {
+  const mine = likedPosts[email] ?? [];
+  likedPosts[email] = mine.includes(postId) ? mine.filter((id) => id !== postId) : [...mine, postId];
+  return hasLiked(email, postId);
+}
+
 // ---------- สำหรับสมาชิกและแอดมิน: เห็นบทความที่ยังไม่เผยแพร่ด้วย ----------
 
 export async function getAdminPosts() {

@@ -1,7 +1,7 @@
-import { useState } from "react";
 import { Copy, Heart } from "lucide-react";
 import { toast } from "sonner";
 import { useAuth } from "@/auth/AuthContext";
+import { usePostLike } from "@/lib/usePostLike";
 
 // lucide ไม่มีโลโก้แบรนด์แล้ว จึงเก็บเส้น SVG ไว้เอง
 const FacebookIcon = <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />;
@@ -17,11 +17,9 @@ const TwitterIcon = (
 );
 
 // แถบใต้บทความ: กดหัวใจ (ต้องเข้าสู่ระบบ) / คัดลอกลิงก์ / แชร์
-function PostActions({ likes, onRequireLogin }) {
+function PostActions({ postId, likes, onRequireLogin }) {
   const { user } = useAuth();
-  const [hasLiked, setHasLiked] = useState(false); // ยังไม่มี Backend จึงจำไว้แค่ในหน้านี้
-  const isLiked = Boolean(user) && hasLiked;
-  const totalLikes = likes + (isLiked ? 1 : 0);
+  const { isLiked, totalLikes, toggle } = usePostLike(postId, likes);
 
   // ลิงก์ของหน้านี้ ไม่เอาส่วน # ต่อท้าย
   const pageUrl = window.location.origin + window.location.pathname;
@@ -47,7 +45,7 @@ function PostActions({ likes, onRequireLogin }) {
     <div className="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-3xl bg-cocoa/5 p-3">
       <button
         type="button"
-        onClick={user ? () => setHasLiked(!hasLiked) : onRequireLogin}
+        onClick={user ? toggle : onRequireLogin}
         aria-pressed={isLiked}
         aria-label={`กดหัวใจให้บทความนี้ ตอนนี้มี ${totalLikes} ดวง`}
         className="flex min-h-11 items-center gap-2 rounded-full border border-cocoa/15 bg-white px-6 font-semibold hover:bg-blush"
