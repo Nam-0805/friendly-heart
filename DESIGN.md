@@ -112,7 +112,7 @@ components:
 
 **Creative North Star: "The Sunny Garden Path"**
 
-Friendly Heart feels like walking slowly through a warm morning garden. The visit starts in a field of blooming flowers (the animated Hero), then moves through small, quiet stops: a mood check-in, a one-minute breathing corner, gentle articles, and a garden of good stories. Each section is a stop on the path. The background colors shift softly from one to the next like light changing through the day: butter light, then petal pink, peach, butter light again, petal pink and peach. Nothing shouts. Every stop asks for only one small action.
+Friendly Heart feels like walking slowly through a warm morning garden. The visit starts in front of a painted meadow (the Hero), then moves through small, quiet stops: a mood check-in, things to do, good stories from the garden, a card to pick, and gentle articles. At night the same garden is lit by the moon. Each section is a stop on the path. The background colors shift softly from one to the next like light changing through the day: butter light, then petal pink, peach, butter light again, petal pink and peach. Nothing shouts. Every stop asks for only one small action.
 
 The look is warm, soft and friendly but still grown-up. Pastel surfaces sit on warm off-white paper. Text is always warm cocoa brown, never pure black. Headings are written in a rounded hand-written Thai font, as if a kind friend wrote them. Long text and controls use a clean, highly readable Thai sans so the page stays calm and easy to scan.
 
@@ -155,10 +155,19 @@ A warm garden palette: sage for growth and action, blush and heart-pink for care
 - **Soft Cocoa** (#6A5A4E): secondary text: subtitles, hints, captions, author/date, counters.
 - **White** (#FFFFFF): cards, inputs and unselected chips, often at 60–90% so the pastel behind shows through.
 
-### Named Rules
-**The Warm Ink Rule.** All text is cocoa (#3B2E26) or soft cocoa (#6A5A4E). Never use pure black or cold gray.
+### Night
+Night mode is the same set of components with different values: `.dark` in `src/index.css` overrides the color tokens.
+- **Night Sky** (#171131): page background. **Menu** (#2C225C): NavBar. **Night card** (#261D50): the `surface` token, which is white by day.
+- **Moonlit Green** (#B9EAAA): the `heading` and `leaf` tokens, so headings and links match.
+- Text is pale lilac (#EAE4F7, secondary #BDB2DE); sage buttons turn deep green (#3A6444) with light text.
+- Photos and paintings use `dim-at-night` (18% darker). The meadow gets a moon, stars and slow fireflies (`NightSky.jsx`).
 
-**The Changing Light Rule.** Each full-width section uses a vertical gradient whose last color equals the next section's first color (home: butter-light → petal → peach → butter-light → peach; garden: paper → peach; Footer: peach → cream), so section edges never show a hard line.
+### Named Rules
+**The Token Rule.** Use a token (`bg-surface`, `text-heading`, `bg-honey-light` …), never `bg-white` or a raw hex, unless the color must stay the same day and night.
+
+**The Warm Ink Rule.** By day all text is cocoa (#3B2E26) or soft cocoa (#6A5A4E). Never use pure black or cold gray.
+
+**The Changing Light Rule.** Each full-width section uses a vertical gradient whose last color equals the next section's first color (home: paper → peach at the end; break: petal → peach; articles: butter-light → peach; garden: paper → peach; Footer: peach → cream), so section edges never show a hard line.
 
 **The Sage Means Go Rule.** Sage fill is reserved for the main action and the selected state. Don't use it for decoration.
 
@@ -171,7 +180,7 @@ Both are loaded from Google Fonts in `index.html` (Mali 400/600/700, IBM Plex Sa
 
 ### Hierarchy
 - **Display** (Mali 600, 2.25rem mobile → 3rem → 3.75rem desktop, line-height 1.4): Hero headline only.
-- **Headline** (Mali 700, 1.875rem → 2.25rem at md, line-height 1.25): section titles (วันนี้ใจเป็นยังไงบ้าง?, มุมพักใจ 1 นาที, บทความ, สวนเรื่องดี ๆ).
+- **Headline** (Mali 700, 1.875rem → 2.25rem at md, line-height 1.25): section titles (วันนี้รู้สึกยังไงบ้าง, มุมพักใจ 1 นาที, บทความ, สวนเรื่องดี ๆ).
 - **Title** (Mali 600–700, 1.125–1.25rem, line-height 1.375): card titles, the quote text, the story form heading, breathing-circle text.
 - **Body** (IBM Plex Sans Thai 400, 1rem, line-height 1.625): story text, mood messages, Hero subtitle (1.125rem at md).
 - **Label** (IBM Plex Sans Thai 600, 0.875rem): buttons, chips, nav links, section subtitles (400 weight, soft cocoa).
@@ -243,8 +252,8 @@ Soft, round and inviting; never sharp or loud.
 - **Checkbox:** native, 16px, sage-dark accent color.
 
 ### Navigation
-- **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; bold text links in soft cocoa in the middle (lg+), each a 44px pill: Fern (#5F8F52) with white text when active, pale sage with leaf text and a 2px rise on hover; on the home page the highlight follows the section being read. The search icon links to the article search box. Logged out: a bold leaf เข้าสู่ระบบ link and a Fern สมัครสมาชิก pill with white text. Logged in: a bell (small rose dot when something is unread, no number) and the user's avatar and name, which open the account menu (`AccountMenuItems.jsx`). Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the account items and a "สายด่วนสุขภาพจิต 1323" call link.
-- **Footer:** peach fading to cream, three columns from md (full logo, disclaimer and credit / link list titled เดินชมสวน / white 1323 hotline card with a large bold number), closed by a row of the first eight garden flowers.
+- **NavBar:** sticky, 64px tall, translucent paper with blur. Logo icon + Mali brand name in rose on the left; bold text links in soft cocoa in the middle (lg+), each a 44px pill: Fern (#5F8F52) with white text when active, pale sage with leaf text and a 2px rise on hover. There is no Home link; the logo goes home. The search icon links to the search box on `/articles`. The day/night switch (`ThemeSwitch.jsx`) names the mode it changes to: a night-blue pill by day, a yellow one at night, icon only below xl; the page cross-fades in 0.6s. Logged out: a bold leaf เข้าสู่ระบบ link and a Fern สมัครสมาชิก pill with white text. Logged in: a bell (small rose dot when something is unread, no number) and the user's avatar and name, which open the account menu (`AccountMenuItems.jsx`). Below lg, a 44px menu button opens a shadcn `DropdownMenu` (white, 18px radius, 44px items) with the section links, the account items and a "สายด่วนสุขภาพจิต 1323" call link.
+- **Footer:** peach fading to cream, three columns from md (full logo, disclaimer and credit / link list titled เดินชมสวน / white 1323 hotline card with a large bold number), closed by a row of the first eight garden flowers. A butter pill under the credit opens the support dialog (`SupportDialog.jsx`).
 
 - **Article page (`PostPage.jsx`):** cover on top, a reading column with the Markdown body (`.markdown` in `index.css`: Mali headings, leaf bullets and links, blush quote box), and a white author card beside it (below the comments on phones). Under the text, a tray holds the like, copy-link and share pills.
 - **Login dialog (`LoginDialog.jsx`):** white shadcn `AlertDialog` shown when a visitor tries to like or comment. A sage pill leads to sign up and a text link to log in; closing returns focus to the control that opened it.
@@ -255,14 +264,16 @@ Soft, round and inviting; never sharp or loud.
 - **Not Found page:** rose alert icon, short Mali heading and one sage pill back to the home page.
 
 ### Signature Components
-- **Garden meadow (`GardenPage.jsx`, `components/garden/`):** a painted flower-meadow landscape, the only place this style is used. Each story stands in it as one flat, round-petalled SVG flower with a white name pill above it (butter for the visitor's own); positions come from `gardenField.js`. Flowers sway, and one butterfly and a few petals drift past (hidden with reduced motion). The grass fades into `bg-garden` (paper → peach). Under the field, the pills ตอนนี้ / 10 / 100 / 500 / 1,000 fill it with simulated flowers (`FlowerSimulation.jsx`, a canvas); the default is always the real field, and a note says which flowers are simulated.
+- **Garden meadow (`GardenPage.jsx`, `components/garden/`):** a painted flower-meadow landscape, shared only with the home Hero. Each story stands in it as one flat, round-petalled SVG flower with a white name pill above it (butter for the visitor's own); positions come from `gardenField.js`. Flowers sway, and one butterfly and a few petals drift past (hidden with reduced motion). The grass fades into `bg-garden` (paper → peach). Under the field, the pills ตอนนี้ / 10 / 100 / 500 / 1,000 fill it with simulated flowers (`FlowerSimulation.jsx`, a canvas); the default is always the real field, and a note says which flowers are simulated.
 - **Garden story form (`StoryForm.jsx`):** the visitor's flower floats gently beside the title, a peach text area holds the counter, topics are apricot chips, and the submit button is full width. All text stays cocoa. Buttons and signs on this page use Mali, an exception to the Hand-and-Print Rule.
 - **Story card (`StoryCard.jsx`):** the writer's flower sits on a stem that runs down the left side into a mound of soil; replies are pale green notes joined to the stem by leaves.
 - **Care notice (`CareNotice.jsx`):** appears before sending. Crisis: petal card, heart border, a sage "โทร 1323" button, and a quiet button to continue anyway. Harsh words: cream note asking for a kinder wording. Never red, never scolding.
-- **Flower Field (Hero):** a canvas of pastel flowers and grass that bloom outward from the center and sway in a gentle wind, with a cream fade at the top so the headline stays readable. Shows a still, fully bloomed field when reduced motion is on.
+- **Painted Hero (`HeroSection.jsx`):** the garden painting with a cream wash behind the text (night blue at night) and a few flowers that float slowly.
+- **Home stops:** `GardenNumbers` (four counted numbers), `ActivitySection` (four cards that rise on hover), `LatestStories` (the shared Carousel; each card opens that story in the garden), `PickCardSection` (three cards to turn over), `FeaturedArticles` (one large `BlogCard` whose image fills the card, two small ones).
+- **Petal Trail (`PetalTrail.jsx`):** a few petals fall behind the mouse on the home page and over the garden painting. Mouse only, never blocks clicks, off with reduced motion.
 - **Breathing Circle (`BreathingCard.jsx`, `useBreathing.js`):** box breathing, 4 rounds (64 seconds) of four 4-second phases: inhale (grows), hold, exhale (shrinks), rest, each counting 4 to 1 inside a dashed ring. The circle and the whole section background cross-fade per phase: cream, pale green, peach pink, pinkish lilac. Round dots, stop and restart; the end suggests the garden or articles. With reduced motion the circle keeps its size.
 - **Mood Faces:** hand-drawn SVG faces on pastel circles, one per mood (เหนื่อย, กังวล, เหงา, เศร้า, …).
-- **Flower Scatter (section backgrounds):** below the hero, small still flower heads (the hero's flower set, weighted toward pink and white) are scattered behind the content: a full-width band under the mood faces, heaps in the four corners of the break section (bottom corners only on mobile), light columns down both sides of the articles (xl and up), and another band at the end of the articles before the footer. Positions are seeded, so the pattern is the same on every visit. All of it is `aria-hidden` and clipped by the section wrapper.
+- **Flower Scatter (section backgrounds):** small still flower heads (weighted toward pink and white) are scattered behind the content: heaps in the four corners of the break section (bottom corners only on mobile), light columns down both sides of the articles page (xl and up), kept inside the empty margin. Positions are seeded, so the pattern is the same on every visit. All of it is `aria-hidden` and clipped by the section wrapper.
 
 ## Do's and Don'ts
 
@@ -276,7 +287,7 @@ Soft, round and inviting; never sharp or loud.
 - **Do** keep tap targets at least 44px tall for main buttons and filters, and use `aria-pressed` for toggle chips.
 - **Do** show keyboard focus with the global 2px leaf outline (`:focus-visible`, 2px offset); never remove it with `outline-none`.
 - **Do** mark features that are not built yet as disabled with a "เร็ว ๆ นี้" badge instead of dead links.
-- **Do** respect `prefers-reduced-motion` for every animation (flower field, breathing circle, hover rise).
+- **Do** respect `prefers-reduced-motion` for every animation (floating flowers, mouse petals, fireflies, breathing circle, hover rise).
 - **Do** keep the disclaimer and the 1323 hotline visible in the Footer.
 
 ### Don't:
