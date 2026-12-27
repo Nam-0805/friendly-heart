@@ -56,6 +56,33 @@ export const en = {
   "ขอบคุณที่บอกกันนะ ถ้ารู้สึกหนักเกินไป คุยกับผู้เชี่ยวชาญได้ที่สายด่วนสุขภาพจิต 1323 ตลอด 24 ชั่วโมง":
     "Thank you for telling us. If it feels too heavy, you can talk to a professional on Thailand's mental health hotline, 1323, at any hour.",
 
+  "ดึกแล้ว พักผ่อนบ้างนะ": "It's late. Get some rest.",
+  "เรื่องดี ๆ ในสวน": "good stories in the garden",
+  "บทความพักใจ": "gentle reads",
+  "ดอกไม้ให้เลือกปลูก": "flowers to plant",
+  "เพื่อนสัตว์ในมุมพักใจ": "animal friends in the break corner",
+  "วันนี้อยากทำอะไรดี?": "What would feel good today?",
+  "หายใจช้า ๆ ไปกับวงกลม ให้ใจเต้นเบาลงสักนิด": "Breathe slowly with the circle and let your heart settle a little",
+  "เรื่องเล็ก ๆ ที่ทำให้ยิ้มวันนี้ ปลูกเป็นดอกไม้ในสวน": "Plant a small thing that made you smile as a flower in the garden",
+  "ไปปลูกกัน": "Let's plant",
+  "อ่านบทความช้า ๆ": "Read slowly",
+  "เรื่องสั้น ๆ อบอุ่น ๆ อ่านตอนจิบอะไรอุ่น ๆ ก็ดี": "Short, warm reads that go well with a hot drink",
+  "เปิดอ่าน": "Open",
+  "ของเล็ก ๆ ที่ช่วยให้ใจอุ่นขึ้น": "Little things that warm the heart",
+  "แวะดูก่อน": "Take a peek",
+  "เรื่องดี ๆ ล่าสุดจากสวน": "Latest from the garden",
+  "เลื่อนดูเพลิน ๆ": "Scroll and enjoy",
+  "อ่านในสวน": "Read in the garden",
+  "อ่านเรื่องของ {author} ในสวน": "Read {author}'s story in the garden",
+  "ไปเดินเล่นในสวน": "Stroll in the garden",
+  "ยังมีดอกไม้รออยู่": "More flowers are waiting",
+  "การ์ดกำลังใจสุ่ม": "Pick a kind word",
+  "จิ้มการ์ดหนึ่งใบที่ใจเรียกร้องดูสิ": "Tap the card your heart is drawn to",
+  "สำหรับเธอ": "For you",
+  "เปิดการ์ดใบที่ {number}": "Open card {number}",
+  "บทความแนะนำ": "Recommended reads",
+  "ดูบทความทั้งหมด": "All articles",
+
   // ---------- ช้อปปิ้งฮีลใจ ----------
   "ช้อปปิ้งฮีลใจ": "Feel-good shopping",
   "เรากำลังเลือกของเล็ก ๆ ที่ช่วยให้ใจอุ่นขึ้น เปิดเมื่อไหร่จะบอกตรงนี้นะ":

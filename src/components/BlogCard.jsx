@@ -15,6 +15,7 @@ function BlogCard({
   likes,
   onRequireLogin,
   coverColor = "bg-butter/60",
+  isLarge = false, // การ์ดใหญ่ในหน้าแรก: รูปขยายจนเต็มความสูงที่เหลือ
 }) {
   const { t } = useLanguage();
   const { user } = useAuth();
@@ -23,30 +24,36 @@ function BlogCard({
 
   return (
     // ชี้เมาส์แล้วการ์ดลอยขึ้นเล็กน้อยพร้อมเงานุ่ม ๆ
-    <article className="flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-cocoa/10 bg-white transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 md:max-w-none">
+    <article
+      className={`flex w-full max-w-md flex-col overflow-hidden rounded-3xl border border-cocoa/10 bg-white transition duration-300 hover:shadow-[0_10px_30px_rgb(84_102_64/0.18)] motion-safe:hover:-translate-y-1 md:max-w-none ${
+        isLarge ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : ""
+      }`}
+    >
       {/* ปก: มีรูปโชว์รูป ไม่มีรูปโชว์ดอกไม้บนพื้นพาสเทล (alt ว่าง เพราะชื่อเรื่องอยู่ใต้รูปแล้ว)
           กดรูปไปหน้าอ่านได้ แต่ให้คีย์บอร์ดข้ามไป เพราะชื่อเรื่องเป็นลิงก์เดียวกันอยู่แล้ว */}
       <Link
         to={postUrl}
         tabIndex={-1}
         aria-hidden="true"
-        className={`flex h-44 items-center justify-center overflow-hidden ${coverColor}`}
+        className={`relative flex min-h-44 items-center justify-center overflow-hidden ${coverColor} ${
+          isLarge ? "md:min-h-80 lg:flex-1" : ""
+        }`}
       >
         {image ? (
-          <img src={image} alt="" className="h-full w-full object-cover" />
+          <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
         ) : (
           <Flower2 className="size-14 text-cocoa-soft" strokeWidth={1.2} aria-hidden="true" />
         )}
       </Link>
 
       {/* เนื้อหา */}
-      <div className="flex flex-1 flex-col p-6">
+      <div className={`flex flex-col p-6 ${isLarge ? "" : "flex-1"}`}>
         {category && (
           <span className="mb-4 self-start rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
             {t(category)}
           </span>
         )}
-        <h3 className="line-clamp-2 font-hand text-xl font-semibold leading-snug">
+        <h3 className={`line-clamp-2 font-hand leading-snug font-semibold ${isLarge ? "text-xl md:text-3xl" : "text-xl"}`}>
           <Link to={postUrl} className="underline-offset-4 hover:underline">
             {title}
           </Link>

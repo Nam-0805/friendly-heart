@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import PetalTrail from "@/components/PetalTrail";
 import FieldBreeze from "./FieldBreeze";
 import FlowerInField from "./FlowerInField";
 import FlowerSimulation from "./FlowerSimulation";
@@ -56,6 +57,7 @@ function GardenField({ stories, isMine, openId, onOpen, onRead, onFindMine, hasN
         />
 
         <FieldBreeze />
+        <PetalTrail />
 
         <div className="absolute inset-x-4 top-10 z-10 flex flex-col items-center text-center md:top-14">
           <h1 className="font-hand text-[42px] leading-tight font-bold md:text-[64px]">{t("สวนเรื่องดี ๆ")}</h1>
