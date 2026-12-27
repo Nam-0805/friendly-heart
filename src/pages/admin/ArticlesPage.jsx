@@ -15,6 +15,7 @@ import StatusBadge from "@/components/admin/StatusBadge";
 import { postStatuses } from "@/data/postStatuses";
 import { useLoad } from "@/lib/useLoad";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { useLanguage } from "@/language/LanguageContext";
 
 const ALL = "all"; // ไม่กรองเรื่องนั้น
 
@@ -38,6 +39,7 @@ async function loadArticles(email) {
 
 // หน้าจัดการบทความ: /admin/articles
 function ArticlesPage() {
+  const { t } = useLanguage();
   const { user } = useAuth();
   const { data, hasError, reload } = useLoad(loadArticles, user.email);
   const [keyword, setKeyword] = useState("");
@@ -45,12 +47,12 @@ function ArticlesPage() {
   const [category, setCategory] = useState(ALL);
   const [postToDelete, setPostToDelete] = useState(null); // บทความที่กำลังถามยืนยันว่าจะลบ
   const [isConfirming, setIsConfirming] = useState(false);
-  usePageTitle("จัดการบทความ");
+  usePageTitle(t("จัดการบทความ"));
 
   if (!data) return <LoadMessage hasError={hasError} onRetry={reload} />;
 
   const categoryOptions = [
-    { value: ALL, label: "ทุกหมวดหมู่" },
+    { value: ALL, label: t("ทุกหมวดหมู่") },
     ...data.categories.map(({ name }) => ({ value: name, label: name })),
   ];
 
@@ -72,16 +74,16 @@ function ArticlesPage() {
 
   return (
     <>
-      <AdminHeader title="จัดการบทความ">
+      <AdminHeader title={t("จัดการบทความ")}>
         <Link to="/admin/articles/new" className={primaryButton}>
-          <Plus className="size-4" aria-hidden="true" /> สร้างบทความ
+          <Plus className="size-4" aria-hidden="true" /> {t("สร้างบทความ")}
         </Link>
       </AdminHeader>
 
       <div className="px-6 py-8 lg:px-12">
         {pendingCount > 0 && status !== "pending" && (
           <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 rounded-2xl bg-sky px-5 py-2">
-            <p>มี {pendingCount} บทความรอตรวจ</p>
+            <p>{t("มี {count} บทความรอตรวจ", { count: pendingCount })}</p>
             <button
               type="button"
               onClick={() => {
@@ -90,22 +92,22 @@ function ArticlesPage() {
               }}
               className="min-h-11 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
             >
-              แสดงเฉพาะที่รอตรวจ
+              {t("แสดงเฉพาะที่รอตรวจ")}
             </button>
           </div>
         )}
         <div className="flex flex-col gap-3 md:flex-row md:justify-between">
-          <SearchInput label="ค้นหาชื่อบทความ" value={keyword} onChange={setKeyword} />
+          <SearchInput label={t("ค้นหาชื่อบทความ")} value={keyword} onChange={setKeyword} />
           <div className="grid grid-cols-2 gap-3 md:w-88">
             <OptionSelect
-              aria-label="กรองตามสถานะ"
+              aria-label={t("กรองตามสถานะ")}
               value={status}
               onChange={setStatus}
               options={statusOptions}
               className="rounded-full border-cocoa/15 px-5"
             />
             <OptionSelect
-              aria-label="กรองตามหมวดหมู่"
+              aria-label={t("กรองตามหมวดหมู่")}
               value={category}
               onChange={setCategory}
               options={categoryOptions}
@@ -115,19 +117,19 @@ function ArticlesPage() {
         </div>
 
         <p role="status" className="mt-6 text-sm text-cocoa-soft">
-          {visiblePosts.length} บทความ
+          {t("{count} บทความ", { count: visiblePosts.length })}
         </p>
 
         {visiblePosts.length > 0 ? (
-          <div className="mt-2 overflow-hidden rounded-3xl border border-cocoa/10 bg-white">
+          <div className="mt-2 overflow-hidden rounded-3xl border border-cocoa/10 bg-surface">
             {/* หัวตาราง (มือถือซ่อน เพราะข้อมูลเรียงลงมาแทน) */}
             <div
               aria-hidden="true"
               className={`hidden gap-4 border-b border-cocoa/10 px-6 py-3 text-sm text-cocoa-soft md:grid ${columns}`}
             >
-              <span>ชื่อบทความ</span>
-              <span>หมวดหมู่</span>
-              <span>สถานะ</span>
+              <span>{t("ชื่อบทความ")}</span>
+              <span>{t("หมวดหมู่")}</span>
+              <span>{t("สถานะ")}</span>
             </div>
             <ul>
               {visiblePosts.map((post) => (
@@ -145,12 +147,12 @@ function ArticlesPage() {
                       post.title
                     )}
                     {post.authorEmail && (
-                      <span className="block text-sm font-normal text-cocoa-soft">โดย {post.author}</span>
+                      <span className="block text-sm font-normal text-cocoa-soft">{t("โดย {author}", { author: post.author })}</span>
                     )}
                   </h2>
                   {/* มือถือ: หมวดกับสถานะอยู่บรรทัดเดียวใต้ชื่อ / จอใหญ่: contents ทำให้แยกเป็น 2 คอลัมน์ */}
                   <div className="row-start-2 mt-1.5 flex flex-wrap items-center gap-2 text-sm md:contents">
-                    <span className="break-words">{post.category ?? "ไม่มีหมวด"}</span>
+                    <span className="break-words">{t(post.category ?? "ไม่มีหมวด")}</span>
                     <span>
                       <StatusBadge status={post.status} />
                     </span>
@@ -170,18 +172,18 @@ function ArticlesPage() {
             </ul>
           </div>
         ) : (
-          <div className="mt-2 rounded-3xl border border-cocoa/10 bg-white px-6 py-14 text-center text-cocoa-soft">
+          <div className="mt-2 rounded-3xl border border-cocoa/10 bg-surface px-6 py-14 text-center text-cocoa-soft">
             {data.posts.length === 0 ? (
-              <p>ยังไม่มีบทความ กดสร้างบทความเพื่อเริ่มเรื่องแรกได้เลย</p>
+              <p>{t("ยังไม่มีบทความ กดสร้างบทความเพื่อเริ่มเรื่องแรกได้เลย")}</p>
             ) : (
               <>
-                <p>ไม่พบบทความที่ตรงกับที่ค้นหา</p>
+                <p>{t("ไม่พบบทความที่ตรงกับที่ค้นหา")}</p>
                 <button
                   type="button"
                   onClick={clearFilters}
                   className="mt-2 min-h-11 px-4 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
                 >
-                  ล้างตัวกรอง
+                  {t("ล้างตัวกรอง")}
                 </button>
               </>
             )}

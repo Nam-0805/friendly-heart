@@ -7,7 +7,7 @@ function AuthCard({ children, isFullHeight }) {
         isFullHeight ? "min-h-screen" : "min-h-[70vh]"
       }`}
     >
-      <div className="w-full max-w-lg rounded-3xl bg-white px-6 py-10 shadow-sm sm:px-12">
+      <div className="w-full max-w-lg rounded-3xl bg-surface px-6 py-10 shadow-sm sm:px-12">
         {children}
       </div>
     </main>

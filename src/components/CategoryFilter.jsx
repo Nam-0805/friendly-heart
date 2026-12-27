@@ -5,11 +5,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ตัวกรองหมวด ใช้ซ้ำได้ทั้งส่วนบทความและสวนเรื่องดี ๆ
 // - มือถือ: Dropdown (Select ของ shadcn) เปลี่ยนหมวดผ่าน onValueChange
 // - จอ md ขึ้นไป: ปุ่มเรียงกันในถาด ปุ่มที่เลือกอยู่สีเข้มกว่าถาดและกดซ้ำไม่ได้ (disabled)
 function CategoryFilter({ categories, selected, onSelect, label }) {
+  const { t } = useLanguage();
   return (
     <>
       {/* มือถือ: Dropdown */}
@@ -17,18 +19,18 @@ function CategoryFilter({ categories, selected, onSelect, label }) {
         <Select value={selected} onValueChange={onSelect}>
           <SelectTrigger
             aria-label={label}
-            className="w-full rounded-full border-cocoa/15 bg-white px-5 text-base text-cocoa shadow-none data-[size=default]:h-12"
+            className="w-full rounded-full border-cocoa/15 bg-surface px-5 text-base text-cocoa shadow-none data-[size=default]:h-12"
           >
             <SelectValue />
           </SelectTrigger>
-          <SelectContent position="popper" className="rounded-2xl bg-white p-1 text-cocoa">
+          <SelectContent position="popper" className="rounded-2xl bg-surface p-1 text-cocoa">
             {categories.map((category) => (
               <SelectItem
                 key={category}
                 value={category}
                 className="min-h-11 rounded-xl pl-3 text-base focus:bg-sage-light"
               >
-                {category}
+                {t(category)}
               </SelectItem>
             ))}
           </SelectContent>
@@ -53,10 +55,10 @@ function CategoryFilter({ categories, selected, onSelect, label }) {
               className={`min-h-11 rounded-full px-5 text-sm text-cocoa transition ${
                 isActive
                   ? "bg-sage font-semibold disabled:cursor-default"
-                  : "hover:bg-white/80"
+                  : "hover:bg-surface/80"
               }`}
             >
-              {category}
+              {t(category)}
             </button>
           );
         })}
