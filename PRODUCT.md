@@ -46,7 +46,7 @@ Visitors come on phones and desktops, often in a short pause during the day. Mai
 ## Evidence on Hand
 
 - Article cards: `public/posts.json` with images in `public/images/posts/` (sample content), loaded over HTTP with axios in `src/api/posts.js`.
-- Moods and suggestions: `src/data/moods.js`. Quotes: `src/data/quotes.js`. Animal and flower friends: `src/data/companions.js`.
+- Moods and suggestions: `src/data/moods.js`. Languages: Thai is the source text in the code, wrapped in `t("...")`; English lives in `src/language/en.js`, and article translations in the `en` field of `public/posts.json`. The choice is remembered in localStorage. Text typed by users is never translated, and editing an article drops its old translation. Quotes: `src/data/quotes.js`. Animal and flower friends: `src/data/companions.js`.
 - Garden stories, tags and reactions: `src/data/stories.js` (sample stories, not real user posts, labelled "ตัวอย่าง"). Flower names: `src/data/flowers.js`; flower and meadow art: `public/images/garden/`.
 - `public/images/posts/letter.jpg`: CC0 photo by Kristin Hardwick on StockSnap.
 - No real users, testimonials, statistics or partnerships yet. Do not invent them.

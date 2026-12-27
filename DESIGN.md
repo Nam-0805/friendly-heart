@@ -186,7 +186,7 @@ Both are loaded from Google Fonts in `index.html` (Mali 400/600/700, IBM Plex Sa
 - **Section rhythm:** 80px top and bottom padding per section; 40px between a section heading and its content; 24px between cards.
 - **Headings:** centered for the calm, guided stops (Mood, Break); left-aligned for browsable lists (Articles, Stories) with a "see all" link on the right.
 - **Grids:** Mood faces 3 columns on mobile, 6 from md. Break section: breathing card centered (max 672px), then one horizontal row of equal-height cards (82vw, max 360px) inside 1152px. Articles 1 column (centered, max 448px) on mobile, 2 from md. Garden page: one column, plus the signpost (200px) from lg and the care column (276px) from xl.
-- **Breakpoints:** Tailwind defaults: sm 640px, md 768px, lg 1024px. The desktop menu appears from lg; the brand text appears from sm.
+- **Breakpoints:** Tailwind defaults: sm 640px, md 768px, lg 1024px. The desktop menu appears from xl (1280px), so both languages fit on one line; the brand text appears from sm.
 - **Anchors:** sections use `scroll-mt-20` so the sticky 64px NavBar never covers a heading.
 
 ## Elevation & Depth
@@ -232,6 +232,7 @@ Soft, round and inviting; never sharp or loud.
 - **Content card:** white (or 60–90% white), 22px radius, 24px padding, Rest shadow. Blog cards have a 176px cover on top (image, or a pastel cover with a thin flower icon), a 10% cocoa border, and a peach heart pill with the like count; on hover they rise 4px with a soft green-grey shadow. The "View more" button under them is a white pill in Mali with a daisy, followed by a line inviting readers to the garden.
 - **Break corner cards:** grounding card (#FBF0C4) with five tick rows (ticked: pale sage, struck through, Fern check) and a running count; quote card (#F8D9E7) with a white panel, a cosmos and a pink shuffle pill. Animal card (#DCEBD0, Fern pill) and flower card (#E6DDF3, violet #7A5FB0 pill) draw a friend for today from 20 animals (`companions.js`) or 24 flowers (`flowers.js`, shared with the garden): picture, name, meaning and one kind line, never the same one twice in a row. Card titles are tuned to each card's color.
 - **Carousel (`Carousel.jsx`):** a native horizontal scroller with snap and no autoplay. Edges fade only on the side that still has cards. Round white 48px arrows overlap the edges at mid-height from md and sit under the cards on phones; at an end the arrow dims.
+- **Language switch (`LanguageSwitch.jsx`):** plain text pair ไทย / ENG at the right end of the NavBar on every screen size (and in the admin panel). The language in use is bold cocoa, the other soft cocoa; 44px targets.
 - **Flower pages (`FlowerPages.jsx`):** the garden's 24 flowers in 3 swipeable pages of 8 (4 × 2), with 44px arrows and page dots below. It opens on the page of the current flower. Shares `useCarousel.js` with the carousel.
 - **Mood button:** a card-like button with a drawn mood face (56px), rising on hover, a grown-sage border and Lift shadow when selected.
 
