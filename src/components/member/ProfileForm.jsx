@@ -4,12 +4,14 @@ import { useAuth } from "@/auth/AuthContext";
 import { validateProfile } from "@/auth/validate";
 import FormField from "@/components/auth/FormField";
 import AvatarPicker from "./AvatarPicker";
+import { useLanguage } from "@/language/LanguageContext";
 
 const MAX_BIO = 120;
 
 // ฟอร์มโปรไฟล์ ใช้ทั้งหน้าสมาชิกและหน้าแอดมิน (แอดมินมีช่องแนะนำตัวเพิ่ม)
 // id: ให้ปุ่มบันทึกที่อยู่นอกฟอร์มส่งฟอร์มนี้ได้ด้วย <button form="id"> / children = ปุ่มในฟอร์ม
 function ProfileForm({ id, hasBio, children }) {
+  const { t } = useLanguage();
   const { user, updateProfile } = useAuth();
   // form คือฉบับร่าง แก้ได้เรื่อย ๆ ข้อมูลจริงใน user จะเปลี่ยนเมื่อกดบันทึก
   const [form, setForm] = useState({
@@ -35,7 +37,7 @@ function ProfileForm({ id, hasBio, children }) {
 
     const firstError = Object.keys(newErrors)[0];
     if (firstError) document.getElementById(firstError).focus();
-    else toast.success("บันทึกโปรไฟล์แล้ว", { description: "ข้อมูลของคุณอัปเดตเรียบร้อย" });
+    else toast.success(t("บันทึกโปรไฟล์แล้ว"), { description: t("ข้อมูลของคุณอัปเดตเรียบร้อย") });
   }
 
   return (
@@ -46,7 +48,7 @@ function ProfileForm({ id, hasBio, children }) {
         onChange={(avatar) => setForm((current) => ({ ...current, avatar }))}
       />
       <FormField
-        label="ชื่อ"
+        label={t("ชื่อ")}
         name="name"
         autoComplete="name"
         maxLength={50}
@@ -55,7 +57,7 @@ function ProfileForm({ id, hasBio, children }) {
         error={errors.name}
       />
       <FormField
-        label="ชื่อผู้ใช้"
+        label={t("ชื่อผู้ใช้")}
         name="username"
         autoComplete="username"
         autoCapitalize="none"
@@ -63,15 +65,15 @@ function ProfileForm({ id, hasBio, children }) {
         onChange={handleChange}
         error={errors.username}
       />
-      <FormField label="อีเมล (แก้ไขไม่ได้)" name="email" type="email" value={user.email} disabled />
+      <FormField label={t("อีเมล (แก้ไขไม่ได้)")} name="email" type="email" value={user.email} disabled />
       {hasBio && (
         <FormField
-          label={`แนะนำตัว (ไม่เกิน ${MAX_BIO} ตัวอักษร)`}
+          label={t("แนะนำตัว (ไม่เกิน {MAX_BIO} ตัวอักษร)", { MAX_BIO })}
           name="bio"
           multiline
           rows={4}
           maxLength={MAX_BIO}
-          placeholder="เล่าเรื่องของคุณสั้น ๆ"
+          placeholder={t("เล่าเรื่องของคุณสั้น ๆ")}
           value={form.bio}
           onChange={handleChange}
         />

@@ -7,8 +7,10 @@ import CommentForm from "@/components/post/CommentForm";
 import LoginDialog from "@/components/post/LoginDialog";
 import PostActions from "@/components/post/PostActions";
 import { formatDate } from "@/lib/formatDate";
+import { localPost } from "@/lib/localPost";
 import { usePageTitle } from "@/lib/usePageTitle";
 import NotFoundPage from "./NotFoundPage";
+import { useLanguage } from "@/language/LanguageContext";
 
 // ปกติ ReactMarkdown ตัดลิงก์แปลก ๆ ทิ้งเพื่อความปลอดภัย เราเปิดเพิ่มแค่ลิงก์โทรออก (tel:) สำหรับสายด่วน
 const allowTel = (url) => (url.startsWith("tel:") ? url : defaultUrlTransform(url));
@@ -20,8 +22,10 @@ function MarkdownLink({ href, children }) {
 
 // หน้าอ่านบทความ: /post/:postId
 function PostPage() {
+  const { lang, t } = useLanguage();
   const { postId } = useParams(); // เช่น /post/3 จะได้ postId = "3"
-  const [post, setPost] = useState(null);
+  const [originalPost, setPost] = useState(null);
+  const post = localPost(originalPost, lang);
   const [status, setStatus] = useState("loading"); // loading | success | notFound | error
   const [retryCount, setRetryCount] = useState(0); // เพิ่มเลขนี้ = สั่งให้โหลดใหม่
   const [isLoginOpen, setIsLoginOpen] = useState(false);
@@ -47,7 +51,7 @@ function PostPage() {
 
   usePageTitle(post?.title);
 
-  if (status === "notFound") return <NotFoundPage message="ไม่มีบทความนี้ในสวนของเรา" />;
+  if (status === "notFound") return <NotFoundPage message={t("ไม่มีบทความนี้ในสวนของเรา")} />;
 
   if (status !== "success") {
     return (
@@ -59,13 +63,13 @@ function PostPage() {
           </div>
         ) : (
           <div role="alert">
-            <p>โหลดบทความไม่สำเร็จ ลองใหม่อีกครั้งนะ</p>
+            <p>{t("โหลดบทความไม่สำเร็จ ลองใหม่อีกครั้งนะ")}</p>
             <button
               type="button"
               onClick={() => setRetryCount(retryCount + 1)}
               className="mt-3 min-h-11 rounded-full bg-sage px-6 text-sm font-semibold text-cocoa hover:bg-sage-dark"
             >
-              ลองใหม่
+              {t("ลองใหม่")}
             </button>
           </div>
         )}
@@ -79,10 +83,10 @@ function PostPage() {
     <main className="bg-stories">
       <div className="mx-auto max-w-6xl px-6 pt-6 pb-20">
         <Link
-          to="/#articles"
+          to="/articles"
           className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-leaf underline-offset-4 hover:underline"
         >
-          <ArrowLeft className="size-4" aria-hidden="true" /> บทความทั้งหมด
+          <ArrowLeft className="size-4" aria-hidden="true" /> {t("บทความทั้งหมด")}
         </Link>
 
         {/* แอดมินไม่ใส่รูปปกก็ได้ ถ้าไม่มีก็ข้ามไป */}
@@ -90,7 +94,7 @@ function PostPage() {
           <img
             src={post.image}
             alt=""
-            className="mt-3 h-56 w-full rounded-3xl object-cover sm:h-80 lg:h-[26rem]"
+            className="mt-3 h-56 w-full rounded-3xl object-cover dim-at-night sm:h-80 lg:h-[26rem]"
           />
         )}
 
@@ -101,11 +105,11 @@ function PostPage() {
               <div className="flex flex-wrap items-center gap-3 text-sm">
                 {post.category && (
                   <span className="rounded-full bg-sage/50 px-3 py-1 text-xs font-semibold">
-                    {post.category}
+                    {t(post.category)}
                   </span>
                 )}
                 <time dateTime={post.date} className="text-cocoa-soft">
-                  {formatDate(post.date)}
+                  {formatDate(post.date, lang)}
                 </time>
               </div>
               <h1 className="mt-4 font-hand text-3xl leading-snug font-bold md:text-4xl md:leading-snug">
@@ -121,27 +125,27 @@ function PostPage() {
               </div>
             </article>
 
-            <PostActions likes={post.likes} onRequireLogin={requireLogin} />
+            <PostActions postId={post.id} likes={post.likes} onRequireLogin={requireLogin} />
             <CommentForm onRequireLogin={requireLogin} />
           </div>
 
-          <aside className="rounded-3xl bg-white p-6 lg:sticky lg:top-24">
+          <aside className="rounded-3xl bg-surface p-6 lg:sticky lg:top-24">
             <div className="flex items-center gap-3 border-b border-cocoa/10 pb-4">
               <span className="grid size-12 place-items-center rounded-full bg-sage/50">
                 <UserRound className="size-6" aria-hidden="true" />
               </span>
               <div>
-                <p className="text-xs text-cocoa-soft">ผู้เขียน</p>
+                <p className="text-xs text-cocoa-soft">{t("ผู้เขียน")}</p>
                 <p className="font-hand text-lg font-semibold">{post.author}</p>
               </div>
             </div>
             {post.author === "Nami" && (
               <p className="mt-4 text-sm leading-relaxed text-cocoa-soft">
-                คนทำ Friendly Heart พื้นที่เล็ก ๆ ที่ชวนทุกคนมาค่อย ๆ พักใจ
+                {t("คนทำ Friendly Heart พื้นที่เล็ก ๆ ที่ชวนทุกคนมาค่อย ๆ พักใจ")}
               </p>
             )}
             <p className="mt-3 text-sm leading-relaxed text-cocoa-soft">
-              บทความเป็นกำลังใจจากเพื่อนคนหนึ่ง ไม่ได้แทนคำแนะนำจากผู้เชี่ยวชาญนะ
+              {t("บทความเป็นกำลังใจจากเพื่อนคนหนึ่ง ไม่ได้แทนคำแนะนำจากผู้เชี่ยวชาญนะ")}
             </p>
           </aside>
         </div>

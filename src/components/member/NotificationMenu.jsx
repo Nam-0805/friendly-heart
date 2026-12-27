@@ -11,9 +11,11 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { mockNotifications } from "@/data/notifications";
 import Avatar from "./Avatar";
+import { useLanguage } from "@/language/LanguageContext";
 
 // กระดิ่งบน NavBar: กดดูรายการแจ้งเตือน กดแต่ละรายการแล้วไปที่บทความนั้น
 function NotificationMenu() {
+  const { t } = useLanguage();
   const [notifications, setNotifications] = useState(mockNotifications);
   const unreadCount = notifications.filter((item) => !item.isRead).length;
 
@@ -29,7 +31,7 @@ function NotificationMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={unreadCount > 0 ? `การแจ้งเตือน ยังไม่ได้อ่าน ${unreadCount} รายการ` : "การแจ้งเตือน"}
+        aria-label={unreadCount > 0 ? t("การแจ้งเตือน ยังไม่ได้อ่าน {unreadCount} รายการ", { unreadCount }) : t("การแจ้งเตือน")}
         className="relative grid size-11 place-items-center rounded-full text-cocoa-soft hover:bg-cocoa/5 hover:text-cocoa"
       >
         <Bell className="size-5" aria-hidden="true" />
@@ -42,10 +44,10 @@ function NotificationMenu() {
       <DropdownMenuContent
         align="end"
         collisionPadding={16}
-        className="w-88 max-w-[calc(100vw-2rem)] rounded-2xl bg-white p-1.5 text-cocoa"
+        className="w-88 max-w-[calc(100vw-2rem)] rounded-2xl bg-surface p-1.5 text-cocoa"
       >
         <DropdownMenuLabel className="px-3 py-2 text-base font-semibold text-cocoa">
-          การแจ้งเตือน <span className="text-sm font-normal text-cocoa-soft">(ตัวอย่าง)</span>
+          {t("การแจ้งเตือน")} <span className="text-sm font-normal text-cocoa-soft">{t("(ตัวอย่าง)")}</span>
         </DropdownMenuLabel>
 
         {notifications.map((item) => (
@@ -58,12 +60,12 @@ function NotificationMenu() {
             <Link to={`/post/${item.postId}`}>
               <Avatar className="size-10" />
               <span className="min-w-0 flex-1 leading-relaxed">
-                <strong className="font-semibold">{item.name}</strong> {item.action} “{item.postTitle}”
-                <span className="block text-cocoa-soft">{item.time}</span>
+                <strong className="font-semibold">{t(item.name)}</strong> {t(item.action)} “{t(item.postTitle)}”
+                <span className="block text-cocoa-soft">{t(item.time)}</span>
               </span>
               {!item.isRead && (
                 <span className="mt-2 size-2 shrink-0 rounded-full bg-rose">
-                  <span className="sr-only">ยังไม่ได้อ่าน</span>
+                  <span className="sr-only">{t("ยังไม่ได้อ่าน")}</span>
                 </span>
               )}
             </Link>
@@ -77,7 +79,7 @@ function NotificationMenu() {
               onSelect={markAllAsRead}
               className="min-h-11 justify-center rounded-xl font-semibold text-leaf focus:bg-sage-light"
             >
-              ทำเครื่องหมายว่าอ่านแล้วทั้งหมด
+              {t("ทำเครื่องหมายว่าอ่านแล้วทั้งหมด")}
             </DropdownMenuItem>
           </>
         )}

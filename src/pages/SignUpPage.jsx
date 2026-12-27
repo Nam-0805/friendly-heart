@@ -6,16 +6,18 @@ import { validateSignUp } from "@/auth/validate";
 import AuthCard from "@/components/auth/AuthCard";
 import FormField from "@/components/auth/FormField";
 import { usePageTitle } from "@/lib/usePageTitle";
+import { useLanguage } from "@/language/LanguageContext";
 
 // หน้าสมัครสมาชิก: /signup
 function SignUpPage() {
+  const { t } = useLanguage();
   const { user, signUp } = useAuth();
   const location = useLocation(); // location.state.from = หน้าที่กดมา ส่งต่อให้หน้าเข้าสู่ระบบ
   const navigate = useNavigate();
   const [form, setForm] = useState({ name: "", username: "", email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [isSuccess, setIsSuccess] = useState(false);
-  usePageTitle("สมัครสมาชิก");
+  usePageTitle(t("สมัครสมาชิก"));
 
   // ใช้ฟังก์ชันเดียวกับทุกช่อง: name ของ input บอกว่ากำลังแก้ช่องไหน
   function handleChange(event) {
@@ -45,8 +47,8 @@ function SignUpPage() {
         <div className="flex flex-col items-center text-center">
           <CircleCheck className="size-16 text-leaf" strokeWidth={1.5} aria-hidden="true" />
           <div role="status">
-            <h1 className="mt-6 font-hand text-3xl font-bold">สมัครสมาชิกสำเร็จ</h1>
-            <p className="mt-3 text-cocoa-soft">ยินดีต้อนรับนะ {form.name.trim()} เข้าสู่ระบบได้เลย</p>
+            <h1 className="mt-6 font-hand text-3xl font-bold">{t("สมัครสมาชิกสำเร็จ")}</h1>
+            <p className="mt-3 text-cocoa-soft">{t("ยินดีต้อนรับนะ {name} เข้าสู่ระบบได้เลย", { name: form.name.trim() })}</p>
           </div>
           <button
             type="button"
@@ -54,7 +56,7 @@ function SignUpPage() {
             onClick={() => navigate("/login", { state: { ...location.state, email: form.email.trim() } })}
             className="mt-8 min-h-12 rounded-full bg-sage px-8 font-semibold hover:bg-sage-dark"
           >
-            ไปต่อ
+            {t("ไปต่อ")}
           </button>
         </div>
       </AuthCard>
@@ -63,17 +65,17 @@ function SignUpPage() {
 
   return (
     <AuthCard>
-      <h1 className="text-center font-hand text-3xl font-bold">สมัครสมาชิก</h1>
+      <h1 className="text-center font-hand text-3xl font-bold">{t("สมัครสมาชิก")}</h1>
       <p className="mt-6 rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
-        ตอนนี้เป็นระบบทดลอง บัญชีจะหายเมื่อรีเฟรชหน้าเว็บ อย่าใช้รหัสผ่านจริงของคุณนะ
+        {t("ตอนนี้เป็นระบบทดลอง บัญชีจะหายเมื่อรีเฟรชหน้าเว็บ อย่าใช้รหัสผ่านจริงของคุณนะ")}
       </p>
 
       {/* noValidate: ปิดข้อความเตือนของเบราว์เซอร์ ใช้ข้อความภาษาไทยของเราแทน */}
       <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
         <FormField
-          label="ชื่อ"
+          label={t("ชื่อ")}
           name="name"
-          placeholder="ชื่อที่อยากให้เราเรียก"
+          placeholder={t("ชื่อที่อยากให้เราเรียก")}
           autoComplete="name"
           maxLength={50}
           value={form.name}
@@ -81,9 +83,9 @@ function SignUpPage() {
           error={errors.name}
         />
         <FormField
-          label="ชื่อผู้ใช้"
+          label={t("ชื่อผู้ใช้")}
           name="username"
-          placeholder="ภาษาอังกฤษ เช่น sunny_day"
+          placeholder={t("ภาษาอังกฤษ เช่น sunny_day")}
           autoComplete="username"
           autoCapitalize="none"
           value={form.username}
@@ -91,7 +93,7 @@ function SignUpPage() {
           error={errors.username}
         />
         <FormField
-          label="อีเมล"
+          label={t("อีเมล")}
           name="email"
           type="email"
           placeholder="name@example.com"
@@ -101,10 +103,10 @@ function SignUpPage() {
           error={errors.email}
         />
         <FormField
-          label="รหัสผ่าน"
+          label={t("รหัสผ่าน")}
           name="password"
           type="password"
-          placeholder="อย่างน้อย 8 ตัว"
+          placeholder={t("อย่างน้อย 8 ตัว")}
           autoComplete="new-password"
           value={form.password}
           onChange={handleChange}
@@ -114,18 +116,18 @@ function SignUpPage() {
           type="submit"
           className="mt-2 min-h-12 w-full rounded-full bg-sage px-8 font-semibold hover:bg-sage-dark"
         >
-          สมัครสมาชิก
+          {t("สมัครสมาชิก")}
         </button>
       </form>
 
       <p className="mt-6 text-center text-cocoa-soft">
-        มีบัญชีอยู่แล้ว?{" "}
+        {t("มีบัญชีอยู่แล้ว?")}{" "}
         <Link
           to="/login"
           state={location.state}
           className="inline-block py-2 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
         >
-          เข้าสู่ระบบ
+          {t("เข้าสู่ระบบ")}
         </Link>
       </p>
     </AuthCard>

@@ -18,9 +18,10 @@ async function loadPosts(config) {
 // มีคำค้นอยู่ในชื่อเรื่อง คำโปรย หรือเนื้อหาไหม (ตัวเล็ก-ตัวใหญ่ถือว่าเหมือนกัน)
 function hasKeyword(post, keyword) {
   const text = keyword.toLowerCase();
-  return [post.title, post.description, post.content].some((part) =>
-    part.toLowerCase().includes(text)
-  );
+  // ค้นในฉบับแปลภาษาอังกฤษด้วย (ถ้ามี)
+  return [post, post.en ?? {}]
+    .flatMap(({ title, description, content }) => [title, description, content])
+    .some((part) => part?.toLowerCase().includes(text));
 }
 
 // ---------- สำหรับคนอ่าน: เห็นเฉพาะบทความที่เผยแพร่แล้ว ----------
@@ -58,10 +59,28 @@ export async function getPostById(postId, { signal } = {}) {
   return post?.status === "published" ? post : undefined;
 }
 
-// ---------- สำหรับแอดมิน: เห็นฉบับร่างด้วย ----------
+// หัวใจที่แต่ละคนกด เช่น { "nami@example.com": [1, 3] } รีเฟรชแล้วหาย เพราะยังไม่มี Backend
+const likedPosts = {};
+
+export const hasLiked = (email, postId) => (likedPosts[email] ?? []).includes(postId);
+
+// กดแล้วกดซ้ำ = เอาหัวใจออก / คืนค่าว่าตอนนี้กดหัวใจอยู่ไหม
+export function toggleLike(email, postId) {
+  const mine = likedPosts[email] ?? [];
+  likedPosts[email] = mine.includes(postId) ? mine.filter((id) => id !== postId) : [...mine, postId];
+  return hasLiked(email, postId);
+}
+
+// ---------- สำหรับสมาชิกและแอดมิน: เห็นบทความที่ยังไม่เผยแพร่ด้วย ----------
 
 export async function getAdminPosts() {
   return loadPosts();
+}
+
+// บทความที่สมาชิกคนนี้เขียน (บทความใน posts.json ไม่มี authorEmail จึงไม่ใช่ของใคร)
+export async function getMyPosts(email) {
+  const allPosts = await loadPosts();
+  return allPosts.filter((post) => post.authorEmail === email);
 }
 
 // postId จาก URL เป็นตัวหนังสือ จึงแปลง id เป็นตัวหนังสือก่อนเทียบ
@@ -79,7 +98,17 @@ export async function createPost(newPost) {
 
 export async function updatePost(id, changes) {
   const allPosts = await loadPosts();
-  posts = allPosts.map((post) => (post.id === id ? { ...post, ...changes } : post));
+  posts = allPosts.map((post) => {
+    if (post.id !== id) return post;
+    // เพิ่งได้เผยแพร่: นับวันที่ของบทความจากวันนี้
+    const isNewlyPublished = changes.status === "published" && post.status !== "published";
+    const date = isNewlyPublished ? new Date().toISOString() : post.date;
+    // แก้ข้อความแล้ว คำแปลเดิมไม่ตรงกับต้นฉบับ จึงเอาออก
+    const isTextChanged = ["title", "description", "content"].some(
+      (key) => key in changes && changes[key] !== post[key]
+    );
+    return { ...post, ...changes, date, en: isTextChanged ? undefined : post.en };
+  });
 }
 
 export async function deletePost(id) {

@@ -4,12 +4,14 @@ import { useAuth } from "@/auth/AuthContext";
 import { validateResetPassword } from "@/auth/validate";
 import FormField from "@/components/auth/FormField";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import { useLanguage } from "@/language/LanguageContext";
 
 const emptyForm = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
 // ฟอร์มเปลี่ยนรหัสผ่าน ใช้ทั้งหน้าสมาชิกและหน้าแอดมิน
 // id: ให้ปุ่มที่อยู่นอกฟอร์มส่งฟอร์มนี้ได้ / children = ปุ่มในฟอร์ม
 function ResetPasswordForm({ id, children }) {
+  const { t } = useLanguage();
   const { isCurrentPassword, changePassword } = useAuth();
   const [form, setForm] = useState(emptyForm);
   const [errors, setErrors] = useState({});
@@ -27,7 +29,7 @@ function ResetPasswordForm({ id, children }) {
 
     const newErrors = validateResetPassword(form);
     if (Object.keys(newErrors).length === 0 && !isCurrentPassword(form.currentPassword)) {
-      newErrors.currentPassword = "รหัสผ่านปัจจุบันไม่ถูกต้อง";
+      newErrors.currentPassword = t("รหัสผ่านปัจจุบันไม่ถูกต้อง");
     }
     setErrors(newErrors);
 
@@ -40,18 +42,18 @@ function ResetPasswordForm({ id, children }) {
   function handleConfirm() {
     changePassword(form.newPassword);
     setForm(emptyForm);
-    toast.success("เปลี่ยนรหัสผ่านแล้ว", { description: "ครั้งหน้าใช้รหัสผ่านใหม่ได้เลยนะ" });
+    toast.success(t("เปลี่ยนรหัสผ่านแล้ว"), { description: t("ครั้งหน้าใช้รหัสผ่านใหม่ได้เลยนะ") });
   }
 
   return (
     <>
       <p className="rounded-2xl bg-butter/40 px-4 py-3 text-sm leading-relaxed">
-        ตอนนี้เป็นระบบทดลอง อย่าใช้รหัสผ่านจริงของคุณนะ รีเฟรชหน้าเว็บแล้วจะกลับเป็นเหมือนเดิม
+        {t("ตอนนี้เป็นระบบทดลอง อย่าใช้รหัสผ่านจริงของคุณนะ รีเฟรชหน้าเว็บแล้วจะกลับเป็นเหมือนเดิม")}
       </p>
 
       <form id={id} onSubmit={handleSubmit} noValidate className="mt-8 space-y-5">
         <FormField
-          label="รหัสผ่านปัจจุบัน"
+          label={t("รหัสผ่านปัจจุบัน")}
           name="currentPassword"
           type="password"
           autoComplete="current-password"
@@ -60,20 +62,20 @@ function ResetPasswordForm({ id, children }) {
           error={errors.currentPassword}
         />
         <FormField
-          label="รหัสผ่านใหม่"
+          label={t("รหัสผ่านใหม่")}
           name="newPassword"
           type="password"
-          placeholder="อย่างน้อย 8 ตัว"
+          placeholder={t("อย่างน้อย 8 ตัว")}
           autoComplete="new-password"
           value={form.newPassword}
           onChange={handleChange}
           error={errors.newPassword}
         />
         <FormField
-          label="ยืนยันรหัสผ่านใหม่"
+          label={t("ยืนยันรหัสผ่านใหม่")}
           name="confirmPassword"
           type="password"
-          placeholder="พิมพ์รหัสผ่านใหม่อีกครั้ง"
+          placeholder={t("พิมพ์รหัสผ่านใหม่อีกครั้ง")}
           autoComplete="new-password"
           value={form.confirmPassword}
           onChange={handleChange}
@@ -85,9 +87,9 @@ function ResetPasswordForm({ id, children }) {
       <ConfirmDialog
         open={isConfirming}
         onOpenChange={setIsConfirming}
-        title="เปลี่ยนรหัสผ่านเลยไหม?"
-        description="ครั้งหน้าต้องใช้รหัสผ่านใหม่ในการเข้าสู่ระบบนะ"
-        confirmLabel="เปลี่ยนรหัสผ่าน"
+        title={t("เปลี่ยนรหัสผ่านเลยไหม?")}
+        description={t("ครั้งหน้าต้องใช้รหัสผ่านใหม่ในการเข้าสู่ระบบนะ")}
+        confirmLabel={t("เปลี่ยนรหัสผ่าน")}
         onConfirm={handleConfirm}
       />
     </>
