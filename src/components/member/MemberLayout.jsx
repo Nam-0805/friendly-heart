@@ -3,7 +3,7 @@ import { useAuth } from "@/auth/AuthContext";
 import { memberMenus } from "@/data/memberMenus";
 import Avatar from "./Avatar";
 
-// โครงของหน้าสมาชิก (อยู่ใน RequireLogin จึงมี user แน่นอน): Sidebar อยู่ซ้าย ส่วน <Outlet /> คือหน้าที่เลือก (โปรไฟล์ / เปลี่ยนรหัสผ่าน)
+// โครงของหน้าสมาชิก (อยู่ใน RequireLogin จึงมี user แน่นอน): Sidebar อยู่ซ้าย ส่วน <Outlet /> คือหน้าที่เลือก (โปรไฟล์ / บทความของฉัน / เปลี่ยนรหัสผ่าน)
 function MemberLayout() {
   const { user } = useAuth();
 
@@ -20,14 +20,14 @@ function MemberLayout() {
           </div>
 
           {/* มือถือ: เมนูเรียงแนวนอน / จอใหญ่: เรียงลงมาเป็น Sidebar */}
-          <nav aria-label="เมนูสมาชิก" className="mt-5 flex gap-2 md:flex-col">
+          <nav aria-label="เมนูสมาชิก" className="mt-5 flex flex-wrap gap-2 md:flex-col">
             {memberMenus.map(({ label, to, icon: Icon }) => (
               // NavLink รู้เองว่าอยู่หน้านี้ไหม (isActive) และใส่ aria-current ให้
               <NavLink
                 key={to}
                 to={to}
                 className={({ isActive }) =>
-                  `flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm md:flex-none md:justify-start ${
+                  `flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full px-4 text-sm whitespace-nowrap md:flex-none md:justify-start ${
                     isActive ? "bg-sage font-semibold" : "text-cocoa-soft hover:bg-cocoa/5 hover:text-cocoa"
                   }`
                 }

@@ -10,12 +10,13 @@ import HomePage from "./pages/HomePage";
 import PostPage from "./pages/PostPage";
 import SignUpPage from "./pages/SignUpPage";
 import LoginPage from "./pages/LoginPage";
+import ArticleFormPage from "./pages/ArticleFormPage";
+import MyArticlesPage from "./pages/MyArticlesPage";
 import ProfilePage from "./pages/ProfilePage";
 import ResetPasswordPage from "./pages/ResetPasswordPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import AdminProfilePage from "./pages/admin/AdminProfilePage";
 import AdminResetPasswordPage from "./pages/admin/AdminResetPasswordPage";
-import ArticleFormPage from "./pages/admin/ArticleFormPage";
 import ArticlesPage from "./pages/admin/ArticlesPage";
 import CategoriesPage from "./pages/admin/CategoriesPage";
 import CategoryFormPage from "./pages/admin/CategoryFormPage";
@@ -33,10 +34,13 @@ const siteRoutes = {
       element: <RequireLogin />,
       children: [
         {
-          // หน้าสมาชิก: ซ้อน MemberLayout อีกชั้น จึงมี Sidebar เหมือนกันทั้งสองหน้า
+          // หน้าสมาชิก: ซ้อน MemberLayout อีกชั้น จึงมี Sidebar เหมือนกันทุกหน้า
           element: <MemberLayout />,
           children: [
             { path: "/profile", element: <ProfilePage /> },
+            { path: "/my-articles", element: <MyArticlesPage /> },
+            { path: "/my-articles/new", element: <ArticleFormPage key="new" /> },
+            { path: "/my-articles/:postId/edit", element: <ArticleFormPage key="edit" /> },
             { path: "/reset-password", element: <ResetPasswordPage /> },
           ],
         },
@@ -47,18 +51,18 @@ const siteRoutes = {
 };
 
 // แผงแอดมิน: มี Sidebar ของตัวเอง ไม่มี NavBar กับ Footer (path ข้างในต่อท้าย /admin)
-// ตอนนี้ทุกคนที่เข้าสู่ระบบเปิดได้ วันหลังมี Backend ค่อยเช็กว่าเป็นแอดมินจริงไหม
+// เปิดได้เฉพาะบัญชีที่ role เป็น admin
 const adminRoutes = {
   path: "/admin",
-  element: <RequireLogin loginPath="/admin/login" />,
+  element: <RequireLogin adminOnly />,
   children: [
     {
       element: <AdminLayout />,
       children: [
         { index: true, element: <Navigate to="/admin/articles" replace /> },
         { path: "articles", element: <ArticlesPage /> },
-        { path: "articles/new", element: <ArticleFormPage key="new" /> },
-        { path: "articles/:postId/edit", element: <ArticleFormPage key="edit" /> },
+        { path: "articles/new", element: <ArticleFormPage key="new" isAdmin /> },
+        { path: "articles/:postId/edit", element: <ArticleFormPage key="edit" isAdmin /> },
         { path: "categories", element: <CategoriesPage /> },
         { path: "categories/new", element: <CategoryFormPage key="new" /> },
         { path: "categories/:categoryId/edit", element: <CategoryFormPage key="edit" /> },

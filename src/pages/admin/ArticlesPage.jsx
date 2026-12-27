@@ -3,6 +3,7 @@ import { Plus } from "lucide-react";
 import { Link } from "react-router";
 import { getCategories } from "@/api/categories";
 import { getAdminPosts } from "@/api/posts";
+import { useAuth } from "@/auth/AuthContext";
 import AdminHeader from "@/components/admin/AdminHeader";
 import { primaryButton } from "@/components/admin/buttonStyles";
 import DeleteArticleDialog from "@/components/admin/DeleteArticleDialog";
@@ -11,6 +12,7 @@ import OptionSelect from "@/components/admin/OptionSelect";
 import RowActions from "@/components/admin/RowActions";
 import SearchInput from "@/components/admin/SearchInput";
 import StatusBadge from "@/components/admin/StatusBadge";
+import { postStatuses } from "@/data/postStatuses";
 import { useLoad } from "@/lib/useLoad";
 import { usePageTitle } from "@/lib/usePageTitle";
 
@@ -18,22 +20,26 @@ const ALL = "all"; // ไม่กรองเรื่องนั้น
 
 const statusOptions = [
   { value: ALL, label: "ทุกสถานะ" },
-  { value: "published", label: "เผยแพร่แล้ว" },
-  { value: "draft", label: "ฉบับร่าง" },
+  ...Object.entries(postStatuses).map(([value, label]) => ({ value, label })),
 ];
 
 // ความกว้างแต่ละคอลัมน์ (ชื่อเรื่อง / หมวด / สถานะ / ปุ่ม) ใช้ทั้งหัวตารางและทุกแถว จึงตรงกัน
 const columns = "md:grid-cols-[minmax(0,1fr)_8rem_8rem_5.5rem]";
 
-async function loadArticles() {
-  const posts = await getAdminPosts();
+async function loadArticles(email) {
+  const allPosts = await getAdminPosts();
   const categories = await getCategories();
+  // ฉบับร่างของสมาชิกคนอื่นยังเป็นเรื่องส่วนตัว แอดมินเห็นเมื่อเขาส่งมาให้ตรวจ
+  const posts = allPosts.filter(
+    (post) => post.status !== "draft" || !post.authorEmail || post.authorEmail === email
+  );
   return { posts, categories };
 }
 
 // หน้าจัดการบทความ: /admin/articles
 function ArticlesPage() {
-  const { data, hasError, reload } = useLoad(loadArticles);
+  const { user } = useAuth();
+  const { data, hasError, reload } = useLoad(loadArticles, user.email);
   const [keyword, setKeyword] = useState("");
   const [status, setStatus] = useState(ALL);
   const [category, setCategory] = useState(ALL);
@@ -47,6 +53,8 @@ function ArticlesPage() {
     { value: ALL, label: "ทุกหมวดหมู่" },
     ...data.categories.map(({ name }) => ({ value: name, label: name })),
   ];
+
+  const pendingCount = data.posts.filter((post) => post.status === "pending").length;
 
   // ต้องตรงทุกเงื่อนไขที่เลือกไว้
   const visiblePosts = data.posts.filter(
@@ -71,6 +79,21 @@ function ArticlesPage() {
       </AdminHeader>
 
       <div className="px-6 py-8 lg:px-12">
+        {pendingCount > 0 && status !== "pending" && (
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-x-4 rounded-2xl bg-sky px-5 py-2">
+            <p>มี {pendingCount} บทความรอตรวจ</p>
+            <button
+              type="button"
+              onClick={() => {
+                clearFilters();
+                setStatus("pending");
+              }}
+              className="min-h-11 font-semibold text-leaf underline underline-offset-4 hover:text-cocoa"
+            >
+              แสดงเฉพาะที่รอตรวจ
+            </button>
+          </div>
+        )}
         <div className="flex flex-col gap-3 md:flex-row md:justify-between">
           <SearchInput label="ค้นหาชื่อบทความ" value={keyword} onChange={setKeyword} />
           <div className="grid grid-cols-2 gap-3 md:w-88">
@@ -112,14 +135,17 @@ function ArticlesPage() {
                   key={post.id}
                   className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 even:bg-paper md:px-6 md:py-2 ${columns}`}
                 >
-                  <h2 className="line-clamp-2 leading-relaxed font-semibold break-words">
-                    {/* เผยแพร่แล้วกดชื่อไปดูหน้าจริงได้ ฉบับร่างยังไม่มีหน้าให้ดู */}
+                  <h2 className="leading-relaxed font-semibold break-words">
+                    {/* เผยแพร่แล้วกดชื่อไปดูหน้าจริงได้ สถานะอื่นยังไม่มีหน้าให้ดู */}
                     {post.status === "published" ? (
                       <Link to={`/post/${post.id}`} className="underline-offset-4 hover:underline">
                         {post.title}
                       </Link>
                     ) : (
                       post.title
+                    )}
+                    {post.authorEmail && (
+                      <span className="block text-sm font-normal text-cocoa-soft">โดย {post.author}</span>
                     )}
                   </h2>
                   {/* มือถือ: หมวดกับสถานะอยู่บรรทัดเดียวใต้ชื่อ / จอใหญ่: contents ทำให้แยกเป็น 2 คอลัมน์ */}
@@ -161,7 +187,6 @@ function ArticlesPage() {
             )}
           </div>
         )}
-
       </div>
 
       <DeleteArticleDialog

@@ -58,10 +58,16 @@ export async function getPostById(postId, { signal } = {}) {
   return post?.status === "published" ? post : undefined;
 }
 
-// ---------- สำหรับแอดมิน: เห็นฉบับร่างด้วย ----------
+// ---------- สำหรับสมาชิกและแอดมิน: เห็นบทความที่ยังไม่เผยแพร่ด้วย ----------
 
 export async function getAdminPosts() {
   return loadPosts();
+}
+
+// บทความที่สมาชิกคนนี้เขียน (บทความใน posts.json ไม่มี authorEmail จึงไม่ใช่ของใคร)
+export async function getMyPosts(email) {
+  const allPosts = await loadPosts();
+  return allPosts.filter((post) => post.authorEmail === email);
 }
 
 // postId จาก URL เป็นตัวหนังสือ จึงแปลง id เป็นตัวหนังสือก่อนเทียบ
@@ -79,7 +85,13 @@ export async function createPost(newPost) {
 
 export async function updatePost(id, changes) {
   const allPosts = await loadPosts();
-  posts = allPosts.map((post) => (post.id === id ? { ...post, ...changes } : post));
+  posts = allPosts.map((post) => {
+    if (post.id !== id) return post;
+    // เพิ่งได้เผยแพร่: นับวันที่ของบทความจากวันนี้
+    const isNewlyPublished = changes.status === "published" && post.status !== "published";
+    const date = isNewlyPublished ? new Date().toISOString() : post.date;
+    return { ...post, ...changes, date };
+  });
 }
 
 export async function deletePost(id) {

@@ -1,26 +1,40 @@
 import { useState } from "react";
 import { ChevronRight } from "lucide-react";
+import { toast } from "sonner";
+import { addStory, deleteStory, getStories } from "@/api/stories";
+import { useAuth } from "@/auth/AuthContext";
+import ConfirmDialog from "./ConfirmDialog";
 import StoryForm from "./StoryForm";
 import StoryCard from "./StoryCard";
 import CategoryFilter from "./CategoryFilter";
-import { initialStories, storyTags } from "../data/stories";
+import { storyTags } from "../data/stories";
 
 const PREVIEW_COUNT = 3; // จำนวนเรื่องที่โชว์ก่อนกด "ดูทั้งหมด"
 
 function GoodStoriesSection() {
-  const [stories, setStories] = useState(initialStories);
+  const { user } = useAuth();
+  const [stories, setStories] = useState(getStories);
   const [selected, setSelected] = useState("ทั้งหมด");
   const [showAll, setShowAll] = useState(false);
+  const [storyToDelete, setStoryToDelete] = useState(null);
+  const [isConfirming, setIsConfirming] = useState(false);
 
   const filters = ["ทั้งหมด", ...storyTags.map((item) => item.name)];
   const filtered =
     selected === "ทั้งหมด" ? stories : stories.filter((story) => story.tag === selected);
   const shown = showAll ? filtered : filtered.slice(0, PREVIEW_COUNT);
 
-  // เรื่องใหม่ไปอยู่บนสุด (สร้าง array ใหม่ ไม่แก้ของเดิม)
   function handleAddStory(newStory) {
-    setStories([newStory, ...stories]);
+    setStories(addStory(newStory));
     setSelected("ทั้งหมด");
+  }
+
+  // เรื่องที่เขียนเอง: คนที่ไม่ได้เข้าสู่ระบบ authorEmail เป็น null (เรื่องตัวอย่างไม่มีค่านี้เลย)
+  const isMine = (story) => story.authorEmail === (user?.email ?? null);
+
+  function handleDelete() {
+    setStories(deleteStory(storyToDelete.id));
+    toast.success("ลบเรื่องแล้ว");
   }
 
   return (
@@ -56,7 +70,16 @@ function GoodStoriesSection() {
               tag={story.tag}
               author={story.author}
               text={story.text}
+              avatar={story.avatar}
               reactions={story.reactions}
+              onDelete={
+                isMine(story)
+                  ? () => {
+                      setStoryToDelete(story);
+                      setIsConfirming(true);
+                    }
+                  : undefined
+              }
             />
           ))}
         </div>
@@ -77,6 +100,16 @@ function GoodStoriesSection() {
           </button>
         </div>
       )}
+
+      <ConfirmDialog
+        open={isConfirming}
+        onOpenChange={setIsConfirming}
+        title="ลบเรื่องนี้ไหม?"
+        description="เรื่องของคุณจะหายไปจากสวน"
+        confirmLabel="ลบ"
+        onConfirm={handleDelete}
+        isDanger
+      />
     </section>
   );
 }

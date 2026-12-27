@@ -1,12 +1,12 @@
 import { useState } from "react";
 import { AuthContext } from "./AuthContext";
-import { demoAccount } from "./demoAccount";
+import { demoAdmin, demoMember } from "./demoAccounts";
 
 // ระบบสมาชิกจำลอง (ยังไม่มี Backend): เก็บบัญชีไว้ใน state เท่านั้น รีเฟรชแล้วหาย
 // ตั้งใจไม่เก็บลง localStorage เพราะรหัสผ่านไม่ควรถูกเก็บไว้ในเบราว์เซอร์
 // วันหลังมี Backend: เปลี่ยน signUp กับ logIn ให้ส่ง Request ไปหา Server แทน
 function AuthProvider({ children }) {
-  const [accounts, setAccounts] = useState([demoAccount]);
+  const [accounts, setAccounts] = useState([demoAdmin, demoMember]);
   const [userEmail, setUserEmail] = useState(null); // อีเมลของคนที่เข้าสู่ระบบอยู่ null = ยังไม่ได้เข้าสู่ระบบ
 
   // หาข้อมูลผู้ใช้จากรายการบัญชี แก้โปรไฟล์แล้วทุกหน้าจึงเห็นข้อมูลใหม่ทันที
@@ -19,6 +19,7 @@ function AuthProvider({ children }) {
         email: account.email,
         avatar: account.avatar,
         bio: account.bio,
+        role: account.role,
       }
     : null;
 
@@ -40,6 +41,7 @@ function AuthProvider({ children }) {
       password,
       avatar: null,
       bio: "",
+      role: "member", // สมัครเองได้เป็นสมาชิกเท่านั้น
     };
 
     const errors = {};

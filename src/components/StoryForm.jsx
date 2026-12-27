@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useAuth } from "@/auth/AuthContext";
 import { storyTags } from "../data/stories";
 
 const MAX_LENGTH = 500;
 
 // ฟอร์มเขียนเรื่องดี ๆ: ส่งเรื่องใหม่กลับไปให้ Component แม่ผ่าน prop onAddStory
 function StoryForm({ onAddStory }) {
+  const { user } = useAuth(); // เข้าสู่ระบบอยู่จะใช้ชื่อและรูปของสมาชิก ไม่ได้เข้าก็เขียนได้
   const [tag, setTag] = useState("ความสุขเล็ก ๆ");
   const [text, setText] = useState("");
   const [anonymous, setAnonymous] = useState(false);
@@ -18,7 +20,9 @@ function StoryForm({ onAddStory }) {
     onAddStory({
       id: Date.now(),
       tag,
-      author: anonymous ? "ไม่ระบุชื่อ" : "คุณ",
+      author: anonymous ? "ไม่ระบุชื่อ" : (user?.name ?? "คุณ"),
+      avatar: anonymous ? null : user?.avatar,
+      authorEmail: user?.email ?? null, // ไว้เช็กว่าเรื่องนี้เป็นของใคร ไม่แสดงบนหน้าเว็บ
       text: text.trim(),
       reactions: {},
     });
@@ -89,7 +93,7 @@ function StoryForm({ onAddStory }) {
       </button>
 
       <p className="mt-3 text-xs text-cocoa-soft">
-        ใจดีต่อกัน ไม่ตัดสิน · ตอนนี้เรื่องของคุณจะอยู่แค่ในหน้านี้ และหายไปเมื่อรีเฟรชหน้าเว็บ
+        ใจดีต่อกัน ไม่ตัดสิน · ตอนนี้มีแค่คุณที่เห็นเรื่องนี้ และจะหายไปเมื่อรีเฟรชหน้าเว็บ
       </p>
     </form>
   );
