@@ -14,6 +14,7 @@ export function useCarousel() {
 
   // ดูว่าอยู่ชิ้นที่เท่าไร และยังเลื่อนไปทางไหนได้อีก
   function checkScroll() {
+    if (!trackRef.current) return; // เปลี่ยนหน้าไปแล้ว แต่การเลื่อนครั้งสุดท้ายเพิ่งแจ้งมา
     const { scrollLeft, scrollWidth, clientWidth } = trackRef.current;
     const left = scrollLeft > 8;
     const right = scrollLeft < scrollWidth - clientWidth - 8;

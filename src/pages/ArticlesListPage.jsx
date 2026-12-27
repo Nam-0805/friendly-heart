@@ -11,8 +11,8 @@ function ArticlesListPage() {
   return (
     <main className="relative overflow-hidden bg-articles">
       {/* ดอกไม้โปรยบาง ๆ ตามขอบซ้าย-ขวา (เฉพาะจอกว้างที่มีที่ว่างข้างการ์ด) */}
-      <FlowerScatter count={26} seed={6} className="inset-y-10 left-0 hidden w-36 xl:block" />
-      <FlowerScatter count={26} seed={7} className="inset-y-10 right-0 hidden w-36 xl:block" />
+      <FlowerScatter count={26} seed={6} className="inset-y-10 left-0 hidden w-18 xl:block 2xl:w-36" />
+      <FlowerScatter count={26} seed={7} className="inset-y-10 right-0 hidden w-18 xl:block 2xl:w-36" />
       <ArticleSection />
     </main>
   );
