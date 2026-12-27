@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useAuth } from "@/auth/AuthContext";
+import CareNotice from "@/components/CareNotice";
 import Avatar from "@/components/member/Avatar";
+import { checkText } from "@/lib/checkText";
 
 // ช่องแสดงความคิดเห็น
 // ยังไม่เข้าสู่ระบบ: พิมพ์ไม่ได้ (readOnly) และแจ้งตั้งแต่แตะช่อง ไม่ใช่ปล่อยให้พิมพ์จนเสร็จก่อน
@@ -9,13 +11,23 @@ function CommentForm({ onRequireLogin }) {
   const { user } = useAuth();
   const [text, setText] = useState("");
   const [comments, setComments] = useState([]);
+  const [notice, setNotice] = useState(null); // ผลตรวจข้อความ: "crisis" / "harsh" / null
 
   function handleSubmit(event) {
     event.preventDefault(); // ไม่ให้หน้าเว็บรีโหลด
     if (!user) return onRequireLogin();
     if (!text.trim()) return;
+
+    // ข้อความที่ส่อว่าไม่ไหว หรืออาจทำร้ายใจคนอื่น: ขึ้นกล่องก่อน ยังไม่ส่ง
+    const problem = checkText(text);
+    setNotice(problem);
+    if (!problem) sendComment();
+  }
+
+  function sendComment() {
     setComments([{ id: Date.now(), name: user.name, avatar: user.avatar, text: text.trim() }, ...comments]);
     setText("");
+    setNotice(null);
   }
 
   function handleKeyDown(event) {
@@ -38,13 +50,21 @@ function CommentForm({ onRequireLogin }) {
           id="comment"
           rows={4}
           value={text}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => {
+            setText(event.target.value);
+            setNotice(null); // แก้ข้อความแล้ว ปิดกล่องเดิม ค่อยตรวจใหม่ตอนกดส่ง
+          }}
           readOnly={!user}
           onClick={user ? undefined : onRequireLogin}
           onKeyDown={handleKeyDown}
           placeholder="อ่านแล้วรู้สึกยังไงบ้าง"
           className="mt-3 block w-full resize-none rounded-2xl border border-cocoa/15 bg-white p-4 placeholder:text-cocoa-soft"
         />
+        {notice && (
+          <div className="mt-3">
+            <CareNotice type={notice} onContinue={sendComment} continueLabel="ส่งความคิดเห็นนี้ต่อ" />
+          </div>
+        )}
         <div className="mt-3 flex items-center justify-end gap-4">
           {user && (
             <p className="text-sm text-cocoa-soft">ตอนนี้ความคิดเห็นจะอยู่แค่ในหน้านี้ ออกจากหน้าแล้วหายไป</p>
