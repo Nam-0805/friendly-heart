@@ -2,6 +2,7 @@ import { Heart, Phone } from "lucide-react";
 import { Link } from "react-router";
 import { flowers, getFlowerImage } from "@/data/flowers";
 import logo from "../assets/logo-full.webp";
+import SupportDialog from "./SupportDialog";
 import { useLanguage } from "@/language/LanguageContext";
 
 const footerLinks = [
@@ -28,6 +29,9 @@ function Footer() {
           <p className="mt-4 flex items-center gap-1.5 text-sm font-medium">
             Made with <Heart className="size-4 fill-heart text-heart" aria-label="love" /> by Nami
           </p>
+          <div className="mt-4">
+            <SupportDialog />
+          </div>
         </div>
 
         {/* ลิงก์ */}

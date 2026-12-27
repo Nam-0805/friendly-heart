@@ -20,6 +20,16 @@ export const en = {
   "สายด่วนสุขภาพจิต": "Mental health hotline (Thailand)",
   "โทร 1323": "Call 1323",
   "ตลอด 24 ชั่วโมง โทรฟรีทั่วประเทศ": "24 hours a day, free anywhere in Thailand",
+  "เลี้ยงกาแฟนามิ": "Buy Nami a coffee",
+  "ช่วยค่าดูแลเว็บเล็ก ๆ นี้ได้ตามสะดวก ไม่เลี้ยงก็ใช้ได้ทุกอย่างเหมือนเดิมนะ":
+    "Help look after this little site if you'd like. Everything stays free to use either way.",
+  "เลือกจำนวนเงิน": "Choose an amount",
+  "{baht} บาท": "{baht} baht",
+  "ระบุเอง": "Other",
+  "จำนวนเงิน (บาท)": "Amount (baht)",
+  "QR พร้อมเพย์ {baht} บาท กำลังเตรียมอยู่ ตอนนี้ยังโอนไม่ได้นะ":
+    "The PromptPay QR for {baht} baht is on its way. You can't transfer yet.",
+  "QR พร้อมเพย์กำลังเตรียมอยู่ ตอนนี้ยังโอนไม่ได้นะ": "The PromptPay QR is on its way. You can't transfer yet.",
   "การแจ้งเตือน": "Notifications",
   "ปิดการแจ้งเตือน": "Close notification",
   "ปิด": "Close",
